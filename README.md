@@ -9,7 +9,7 @@ Live address: https://masukundani-png.github.io/
 - `styles.css`: styling
 
 ## Updating
-- **CV:** add `Khumbulani_Masuku_CV.pdf` to the root. Use a public version without referees, ID details or date of birth.
+- **CV:** replace `Khumbulani_Masuku_CV.pdf`. Keep it a public version without referees, phone numbers, ID details or date of birth.
 - **Screenshots:** add images to an `images/` folder, then replace a placeholder `<div>` with `<img src="images/name.png" alt="Description">`. Remove all names, student numbers and other personal data first.
 
 ## Publishing with GitHub CLI
