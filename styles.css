@@ -27,3 +27,15 @@ footer { border-top: 1px solid var(--rule); padding: 2.5rem 0 4rem; font-size: .
 footer a { margin-right: 1.25rem; }
 @media (max-width: 480px) { header { padding-top: 3rem; } section { padding: 2.5rem 0; } }
 @media print { header, section { padding: 1.5rem 0; } .shot { display: none; } }
+header.sub { padding: 2rem 0 2.5rem; }
+header.sub nav { margin: 0 0 2.5rem; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+h4 { font-size: .875rem; margin: 1rem 0 .4rem; }
+ol { padding-left: 1.25rem; }
+pre { background: #EFEFF2; border: 1px solid var(--rule); padding: .9rem 1rem; overflow-x: auto; font-size: .8125rem; line-height: 1.55; margin-top: .75rem; }
+pre.wrap { white-space: pre-wrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+.grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+.grid span { display: block; font-size: .875rem; margin-top: .35rem; }
+#bank-job .shot img { max-width: 420px; }

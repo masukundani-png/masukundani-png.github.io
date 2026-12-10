@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Web apps, data models and games, with screenshots and instructions.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sub">
+    <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
+    <h1>Projects</h1>
+    <p class="summary">Personal and learning projects, built with AI coding assistants. I set the requirements, direct the work and check the results. Screenshots show demo or public data. Source code is private; ask me for a walkthrough.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="web">
+      <h2 id="web">Web applications</h2>
+      <article id="water-meter">
+        <h3>Water meter reading and billing</h3>
+        <p class="meta">Python, FastAPI, PostgreSQL, Expo (React Native), GPT-4o</p>
+        <p>A prototype that reads meter photos with a vision model, flags suspicious readings for a person to review, and produces bills.</p>
+        <figure class="shot">
+          <img src="images/water-meter.jpg" alt="Admin dashboard showing reading counts, a 14-day chart and the latest readings (simulated data)" width="1280" height="800" loading="lazy">
+          <figcaption>Admin dashboard showing reading counts, a 14-day chart and the latest readings (simulated data)</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Sign in to the admin dashboard.</li><li>Open the review queue and accept or correct each flagged reading.</li><li>Run billing to create statements.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>cd backend
+pip install -r requirements.txt
+# set IMAGE_KEY, SECRET_KEY and OCR_MODE=mock (see the project README)
+python seed_demo.py
+uvicorn app.main:app</code></pre>
+        </details>
+      </article>
+      <article id="thriftly">
+        <h3>Emakethe: second-hand marketplace</h3>
+        <p class="meta">Node.js, SQLite, Render</p>
+        <p>A marketplace for Eswatini where anyone can open a shop, sell at a fixed price or by auction, and take offers.</p>
+        <figure class="shot">
+          <img src="images/thriftly.jpg" alt="Marketplace home page with categories, filters and demo listings" width="1280" height="800" loading="lazy">
+          <figcaption>Marketplace home page with categories, filters and demo listings</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Browse or filter by category, condition and price.</li><li>Sign up and open a shop.</li><li>List an item for a fixed price or as an auction.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>cd thriftly
+node seed.js
+node server.js</code></pre>
+        </details>
+      </article>
+      <article id="snap-events">
+        <h3>SnapEvents: event photo sales</h3>
+        <p class="meta">Node.js, Express, SQLite or PostgreSQL, Stripe</p>
+        <p>Runners and guests find their photos by race number or face match, then pay to download them without a watermark.</p>
+        <figure class="shot">
+          <img src="images/snap-events.jpg" alt="Demo event page with search by race number, face match or browsing" width="1280" height="800" loading="lazy">
+          <figcaption>Demo event page with search by race number, face match or browsing</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Open an event.</li><li>Search by race number, or choose Find me by face.</li><li>Select photos and check out.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>npm install
+node seed-demo.js
+npm start</code></pre>
+        </details>
+      </article>
+      <article id="ttk">
+        <h3>TTK: online store you can install on a phone</h3>
+        <p class="meta">HTML, CSS, JavaScript (installable web app)</p>
+        <p>A store prototype in English and siSwati with seller accounts, collection points and business pricing.</p>
+        <figure class="shot">
+          <img src="images/ttk.jpg" alt="Store home page with sale banners and product categories" width="1280" height="800" loading="lazy">
+          <figcaption>Store home page with sale banners and product categories</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Shop by category or search.</li><li>Switch between English and siSwati at the top.</li><li>Check out and choose a collection point.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>powershell -File serve.ps1</code></pre>
+        </details>
+      </article>
+    </section>
+    <section aria-labelledby="data">
+      <h2 id="data">Data and modelling</h2>
+      <article id="petrol-outlook">
+        <h3>Petrol price outlook</h3>
+        <p class="meta">Python, Streamlit</p>
+        <p>A dashboard of the South African petrol price, its 12-month likely range and what R100 buys. It reports that the model does no better than assuming the price stays the same.</p>
+        <figure class="shot">
+          <img src="images/petrol-outlook.jpg" alt="Petrol price history with a 12-month forecast range" width="1280" height="900" loading="lazy">
+          <figcaption>Petrol price history with a 12-month forecast range</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Read the headline figures.</li><li>Switch between Forecast, Buying power and Food basket.</li><li>Check the reliability note before trusting the centre line.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>pip install -r requirements.txt
+python -m pytest
+streamlit run app.py</code></pre>
+        </details>
+      </article>
+      <article id="house-prices">
+        <h3>South African house price models</h3>
+        <p class="meta">Python, scikit-learn, Streamlit</p>
+        <p>A learning project comparing simple models. Split by time, a straight line fitted from 2000 had 4% test error. Fitted on all years it had 40%.</p>
+        <figure class="shot">
+          <img src="images/house-prices.jpg" alt="Price index with straight-line and log-linear forecasts after the train and test split. Source: Bank for International Settlements via FRED" width="768" height="576" loading="lazy">
+          <figcaption>Price index with straight-line and log-linear forecasts after the train and test split. Source: Bank for International Settlements via FRED</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Move the slider to price a house by size (invented example data).</li><li>Open Price index trend for the real national index.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>python -m pip install -r requirements.txt
+python -m pytest
+python -m streamlit run app/app.py</code></pre>
+        </details>
+      </article>
+      <article id="monte-carlo">
+        <h3>Monte Carlo business simulation</h3>
+        <p class="meta">Python, Matplotlib</p>
+        <p>Simulates 10,000 possible first years of a small shop to show the spread of profit, not one best guess. All inputs are assumptions.</p>
+        <figure class="shot">
+          <img src="images/monte-carlo.jpg" alt="Histogram of simulated first-year profit with the break-even line" width="840" height="480" loading="lazy">
+          <figcaption>Histogram of simulated first-year profit with the break-even line</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Change the assumed customers, spend and stock cost.</li><li>Run the script and read the share of years below break-even.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>python business_simulation.py</code></pre>
+        </details>
+      </article>
+    </section>
+    <section aria-labelledby="games">
+      <h2 id="games">Games and learning</h2>
+      <article id="moodle-quest">
+        <h3>Moodle Quest</h3>
+        <p class="meta">One HTML file</p>
+        <p>A browser game that teaches students to use the Moodle learning platform through short levels with realistic tasks.</p>
+        <figure class="shot">
+          <img src="images/moodle-quest.jpg" alt="Level 1, where the player must submit a lab report before the deadline" width="1280" height="800" loading="lazy">
+          <figcaption>Level 1, where the player must submit a lab report before the deadline</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Start Level 1.</li><li>Complete the objective at the top of each level.</li><li>Finish with the timed final exam.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>Open moodle-quest.html in a browser.</code></pre>
+        </details>
+      </article>
+      <article id="bank-job">
+        <h3>Bank Job</h3>
+        <p class="meta">HTML5 Canvas, Capacitor, GitHub Actions</p>
+        <p>A climbing arcade game: collect coins, dodge boulders and reach the vault. Built for Android.</p>
+        <figure class="shot">
+          <img src="images/bank-job.jpg" alt="Two phone screenshots: the first level and a boss level" width="1280" height="1257" loading="lazy">
+          <figcaption>Two phone screenshots: the first level and a boss level</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Move and climb with the arrow buttons.</li><li>Press JUMP to clear boulders.</li><li>Reach the portal at the top.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>Open www/index.html in a browser.</code></pre>
+        </details>
+      </article>
+      <article id="brick-breaker">
+        <h3>Brick Breaker</h3>
+        <p class="meta">JavaScript, Canvas, Capacitor</p>
+        <p>A brick breaker with normal and maze modes, power-ups and unit-tested game physics.</p>
+        <figure class="shot">
+          <img src="images/brick-breaker.jpg" alt="Level 1 in play with rows of bricks, ball and paddle" width="1280" height="800" loading="lazy">
+          <figcaption>Level 1 in play with rows of bricks, ball and paddle</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Choose Normal or Maze.</li><li>Move with the mouse, touch or arrow keys.</li><li>Press Space to launch.</li></ol>
+          <h4>How to run it</h4>
+          <pre><code>npm start</code></pre>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+  </footer>
+</body>
+</html>

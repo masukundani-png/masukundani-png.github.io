@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt engineering | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Prompt patterns with real examples: grounded answers, structured output and briefing a coding assistant.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="sub">
+    <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
+    <h1>Prompt engineering</h1>
+    <p class="summary">A prompt is the instruction given to an AI model. A clear one makes the answer more predictable and easier to check. These are patterns I use, with what each rule is for.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="examples">
+      <h2 id="examples">Prompts in my projects</h2>
+      <article id="grounded">
+        <h3>Answer only from the documents</h3>
+        <p class="meta">Local Notebook: a private question-and-answer app over your own files</p>
+        <pre class="wrap"><code>You answer questions using ONLY the numbered sources provided.
+Cite sources inline like [1] or [2].
+If the sources do not contain the answer, say you could not find it in the documents.
+Do not use outside knowledge.</code></pre>
+        <dl><dt>What</dt><dd>Retrieval-augmented generation: the app finds the most relevant passages and gives only those to the model.</dd><dt>Why</dt><dd>Without limits a model can answer from memory or invent facts. Citations let the reader check each claim.</dd><dt>How</dt><dd>A role and a hard limit, a citation format, and a stated way out when the answer is missing.</dd></dl>
+      </article>
+      <article id="structured">
+        <h3>Return data a program can read</h3>
+        <p class="meta">Water meter reading from a photo (wording slightly shortened)</p>
+        <pre class="wrap"><code>You read residential water meters in Eswatini.
+Return JSON only: {&quot;meter_id&quot;: string|null, &quot;reading_m3&quot;: integer|null,
+&quot;account_number&quot;: string|null, &quot;confidence&quot;: number 0-1}.
+- meter_id: the alphanumeric serial number printed on the meter.
+- reading_m3: ONLY the black-dial whole cubic-metre digits. Ignore the red
+  decimal / litre digits entirely. Null if unreadable.
+- account_number: 9-digit account number if visible, else null.
+Never guess; use null and low confidence when the image is blurry.</code></pre>
+        <dl><dt>What</dt><dd>The model looks at a photo and returns fixed fields as JSON, a structured text format.</dd><dt>Why</dt><dd>A wrong meter reading becomes a wrong bill, so a blank is safer than a guess.</dd><dt>How</dt><dd>Name every field and type, say what to ignore, and allow null. The code then checks each reading and sends doubtful ones to a person.</dd><dt>Limit</dt><dd>Accuracy on real meter photos has not been measured yet.</dd></dl>
+      </article>
+    </section>
+
+    <section aria-labelledby="briefing">
+      <h2 id="briefing">Briefing an AI coding assistant</h2>
+      <article>
+        <p>A template for asking an assistant to build or fix something.</p>
+        <pre class="wrap"><code>Goal: what should be true when you finish.
+Context: who uses it, what exists already, which files matter.
+Constraints: what must not change; no secrets or real personal data.
+Done when: the checks that must pass.
+Before editing: read the code and tell me your assumptions.
+When finished: say what you verified and what you could not.</code></pre>
+      </article>
+    </section>
+
+    <section aria-labelledby="checklist">
+      <h2 id="checklist">Checklist</h2>
+      <ul>
+        <li><strong>Be specific.</strong> State the task, the audience and the output format.</li>
+        <li><strong>Give a way out.</strong> Tell the model what to do when it does not know.</li>
+        <li><strong>Check in code.</strong> A prompt is a request, not a guarantee.</li>
+        <li><strong>Test with examples,</strong> including bad input such as a blurry photo or a question the documents cannot answer.</li>
+        <li><strong>Protect data.</strong> Do not send secrets or personal information a task does not need.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+  </footer>
+</body>
+</html>
