@@ -74,22 +74,6 @@ A browser game that teaches students to use the Moodle learning platform through
 
 <img src="images/moodle-quest.jpg" alt="Level 1, where the player must submit a lab report before the deadline" width="600">
 
-#### Bank Job
-
-A climbing arcade game: collect coins, dodge boulders and reach the vault. Built for Android.
-
-*HTML5 Canvas, Capacitor, GitHub Actions*
-
-<img src="images/bank-job.jpg" alt="Two phone screenshots: the first level and a boss level" width="600">
-
-#### Brick Breaker
-
-A brick breaker with normal and maze modes, power-ups and unit-tested game physics.
-
-*JavaScript, Canvas, Capacitor*
-
-<img src="images/brick-breaker.jpg" alt="Level 1 in play with rows of bricks, ball and paddle" width="600">
-
 ## Maintaining this site
 
 Static HTML and CSS with no build step. GitHub Pages publishes from `main`.

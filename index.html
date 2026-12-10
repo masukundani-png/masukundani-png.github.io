@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Khumbulani Lindani Masuku | Portfolio</title>
   <meta name="description" content="Khumbulani Lindani Masuku: project manager and finance professional. Programme delivery, finance operations and BI reporting.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Khumbulani Lindani Masuku | Portfolio">
+  <meta property="og:description" content="Khumbulani Lindani Masuku: project manager and finance professional. Programme delivery, finance operations and BI reporting.">
+  <meta property="og:url" content="https://masukundani-png.github.io/">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khumbulani Lindani Masuku, Project Manager | Finance &amp; Operations | Data &amp; BI Reporting">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Khumbulani Lindani Masuku | Portfolio">
+  <meta name="twitter:description" content="Khumbulani Lindani Masuku: project manager and finance professional. Programme delivery, finance operations and BI reporting.">
+  <meta name="twitter:image" content="https://masukundani-png.github.io/images/preview.png">
+  <meta name="twitter:image:alt" content="Khumbulani Lindani Masuku, Project Manager | Finance &amp; Operations | Data &amp; BI Reporting">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,12 +27,18 @@
     <p class="title">Project Manager | Finance &amp; Operations | Data &amp; BI Reporting</p>
     <p class="meta">Johannesburg, South Africa / Lozitha, Eswatini</p>
     <p class="summary">Project manager and finance professional with an MCom in Investment Management and 9+ years of programme delivery experience at the University of Johannesburg. Experienced in managing multi-million-rand budgets, large-scale hardware logistics for 9,000+ students, and automated BI reporting systems.</p>
-    <nav aria-label="Contact">
+    <ul class="stats" aria-label="Key results">
+      <li><strong>9,000+</strong> students</li>
+      <li><strong>18%</strong> lower logistics costs</li>
+      <li><strong>about 30 hours</strong> saved a month</li>
+      <li><strong>25%</strong> faster procurement turnaround</li>
+    </ul>
+    <nav class="home" aria-label="Contact and pages">
+      <a class="btn" href="./Khumbulani_Masuku_CV.pdf" download>Download CV</a>
+      <a class="btn" href="mailto:masukundani@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a>
       <a href="projects.html">Projects</a>
       <a href="prompt-engineering.html">Prompt engineering</a>
-      <a href="mailto:masukundani@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a>
-      <a href="./Khumbulani_Masuku_CV.pdf" download>Download CV</a>
     </nav>
   </header>
 
@@ -32,13 +52,26 @@
         <dt>Context</dt>
         <dd>Managed allocation, delivery and validation registers for 9,000+ students across multiple sites while supervising a team of 3 to 5 staff.</dd>
         <dt>Action</dt>
-        <dd>Designed live Power BI dashboards connected to SharePoint, Power Automate and Power Apps for real-time stock, exception and delivery tracking.</dd>
+        <dd>Designed live Power BI dashboards connected to SharePoint, Power Automate and Power Apps for real-time stock, exception and delivery tracking. Designed and helped code the device distribution system the programme uses.</dd>
         <dt>Outcome</dt>
         <dd>Reduced logistical costs by 18% through vendor engagement and operational optimisation, and established governance controls and procurement committee award submissions.</dd>
         </dl>
-        <figure class="shot">
-          <div role="img" aria-label="Placeholder for Device allocation dashboard">Screenshot to follow</div>
-          <figcaption>Device allocation dashboard (dummy data)</figcaption>
+        <figure class="flow">
+          <ol>
+            <li>Supplier sourcing</li>
+            <li>RFQ</li>
+            <li>Quotation comparison</li>
+            <li>Committee presentation</li>
+            <li>Stock control</li>
+            <li class="control">
+              <p>Control: Exceptions and escalation</p>
+              <ol>
+                <li>Delivery tracking</li>
+                <li>Validation registers</li>
+              </ol>
+            </li>
+          </ol>
+          <figcaption>Device distribution process. Exceptions and escalation is the control across delivery and validation.</figcaption>
         </figure>
       </article>
       <article>
@@ -68,7 +101,7 @@
         <p class="meta">Academic publication, 2022</p>
         <dl>
         <dt>Paper</dt>
-        <dd><cite>Technical Trading Rules Profitability and Dynamic Risk Premiums of Cryptocurrency Exchange Rates</cite>, <i>Journal of Capital Markets Studies</i> (2022).</dd>
+        <dd><a href="https://doi.org/10.1108/JCMS-10-2021-0030"><cite>Technical trading rules' profitability and dynamic risk premiums of cryptocurrency exchange rates</cite></a>, with T. J. Gopane. <i>Journal of Capital Markets Studies</i>, Vol. 6 No. 1, pp. 6 to 32 (2022).</dd>
         <dt>Focus</dt>
         <dd>Empirical econometric analysis of dynamic risk premiums and algorithmic trading rule performance.</dd>
         </dl>
@@ -77,11 +110,11 @@
 
     <section aria-labelledby="projects">
       <h2 id="projects">Software and Data Projects</h2>
+      <p class="lead">I use these projects to practise turning business problems into working systems.</p>
       <div class="grid">
         <a href="projects.html#water-meter"><img src="images/water-meter.jpg" alt="" loading="lazy"><span>Water meter billing</span></a>
         <a href="projects.html#thriftly"><img src="images/thriftly.jpg" alt="" loading="lazy"><span>Marketplace</span></a>
         <a href="projects.html#petrol-outlook"><img src="images/petrol-outlook.jpg" alt="" loading="lazy"><span>Petrol price outlook</span></a>
-        <a href="projects.html#moodle-quest"><img src="images/moodle-quest.jpg" alt="" loading="lazy"><span>Moodle Quest</span></a>
       </div>
       <p><a href="projects.html">All projects with instructions</a> | <a href="prompt-engineering.html">Prompt engineering</a></p>
     </section>

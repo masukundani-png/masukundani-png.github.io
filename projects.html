@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Khumbulani Lindani Masuku</title>
-  <meta name="description" content="Web apps, data models and games, with screenshots and instructions.">
+  <meta name="description" content="Web apps, data models and a learning game, with screenshots and instructions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Web apps, data models and a learning game, with screenshots and instructions.">
+  <meta property="og:url" content="https://masukundani-png.github.io/projects.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khumbulani Lindani Masuku, Project Manager | Finance &amp; Operations | Data &amp; BI Reporting">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects | Khumbulani Lindani Masuku">
+  <meta name="twitter:description" content="Web apps, data models and a learning game, with screenshots and instructions.">
+  <meta name="twitter:image" content="https://masukundani-png.github.io/images/preview.png">
+  <meta name="twitter:image:alt" content="Khumbulani Lindani Masuku, Project Manager | Finance &amp; Operations | Data &amp; BI Reporting">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,12 +43,6 @@
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Sign in to the admin dashboard.</li><li>Open the review queue and accept or correct each flagged reading.</li><li>Run billing to create statements.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>cd backend
-pip install -r requirements.txt
-# set IMAGE_KEY, SECRET_KEY and OCR_MODE=mock (see the project README)
-python seed_demo.py
-uvicorn app.main:app</code></pre>
         </details>
       </article>
       <article id="thriftly">
@@ -49,10 +57,6 @@ uvicorn app.main:app</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Browse or filter by category, condition and price.</li><li>Sign up and open a shop.</li><li>List an item for a fixed price or as an auction.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>cd thriftly
-node seed.js
-node server.js</code></pre>
         </details>
       </article>
       <article id="snap-events">
@@ -67,10 +71,6 @@ node server.js</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Open an event.</li><li>Search by race number, or choose Find me by face.</li><li>Select photos and check out.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>npm install
-node seed-demo.js
-npm start</code></pre>
         </details>
       </article>
       <article id="ttk">
@@ -85,8 +85,6 @@ npm start</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Shop by category or search.</li><li>Switch between English and siSwati at the top.</li><li>Check out and choose a collection point.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>powershell -File serve.ps1</code></pre>
         </details>
       </article>
     </section>
@@ -104,10 +102,6 @@ npm start</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Read the headline figures.</li><li>Switch between Forecast, Buying power and Food basket.</li><li>Check the reliability note before trusting the centre line.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>pip install -r requirements.txt
-python -m pytest
-streamlit run app.py</code></pre>
         </details>
       </article>
       <article id="house-prices">
@@ -122,10 +116,6 @@ streamlit run app.py</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Move the slider to price a house by size (invented example data).</li><li>Open Price index trend for the real national index.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>python -m pip install -r requirements.txt
-python -m pytest
-python -m streamlit run app/app.py</code></pre>
         </details>
       </article>
       <article id="monte-carlo">
@@ -140,8 +130,6 @@ python -m streamlit run app/app.py</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Change the assumed customers, spend and stock cost.</li><li>Run the script and read the share of years below break-even.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>python business_simulation.py</code></pre>
         </details>
       </article>
     </section>
@@ -159,40 +147,6 @@ python -m streamlit run app/app.py</code></pre>
           <summary>Instructions</summary>
           <h4>How to use it</h4>
           <ol><li>Start Level 1.</li><li>Complete the objective at the top of each level.</li><li>Finish with the timed final exam.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>Open moodle-quest.html in a browser.</code></pre>
-        </details>
-      </article>
-      <article id="bank-job">
-        <h3>Bank Job</h3>
-        <p class="meta">HTML5 Canvas, Capacitor, GitHub Actions</p>
-        <p>A climbing arcade game: collect coins, dodge boulders and reach the vault. Built for Android.</p>
-        <figure class="shot">
-          <img src="images/bank-job.jpg" alt="Two phone screenshots: the first level and a boss level" width="1280" height="1257" loading="lazy">
-          <figcaption>Two phone screenshots: the first level and a boss level</figcaption>
-        </figure>
-        <details>
-          <summary>Instructions</summary>
-          <h4>How to use it</h4>
-          <ol><li>Move and climb with the arrow buttons.</li><li>Press JUMP to clear boulders.</li><li>Reach the portal at the top.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>Open www/index.html in a browser.</code></pre>
-        </details>
-      </article>
-      <article id="brick-breaker">
-        <h3>Brick Breaker</h3>
-        <p class="meta">JavaScript, Canvas, Capacitor</p>
-        <p>A brick breaker with normal and maze modes, power-ups and unit-tested game physics.</p>
-        <figure class="shot">
-          <img src="images/brick-breaker.jpg" alt="Level 1 in play with rows of bricks, ball and paddle" width="1280" height="800" loading="lazy">
-          <figcaption>Level 1 in play with rows of bricks, ball and paddle</figcaption>
-        </figure>
-        <details>
-          <summary>Instructions</summary>
-          <h4>How to use it</h4>
-          <ol><li>Choose Normal or Maze.</li><li>Move with the mouse, touch or arrow keys.</li><li>Press Space to launch.</li></ol>
-          <h4>How to run it</h4>
-          <pre><code>npm start</code></pre>
         </details>
       </article>
     </section>
