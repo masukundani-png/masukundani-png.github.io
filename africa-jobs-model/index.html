@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Africa Jobs &amp; Growth Model: Government-Led Investment</title>
+<meta name="claude:search" content="An interactive scenario calculator that estimates how a government-led public investment programme changes GDP growth and unemployment over ten years. Pick a country preset or enter your own figures, set the budget and how it is split across five job-creating channels, and read the results as charts and a yearly table. Light, simple layout; also called a policy simulator or jobs multiplier model.">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d2328; --muted:#5f6b73; --line:#dcdad2;
+  --accent:#0f766e; --accent-soft:#d9efec; --base:#7b848b; --warn:#b45309;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:22px 20px 8px;max-width:1180px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--muted);max-width:760px}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px}
+.field{margin-bottom:10px}
+.field label{display:block;font-weight:600;font-size:13.5px}
+.field small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.3}
+.pair{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;margin-top:3px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{width:100%;padding:5px 7px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+select{padding:7px}
+.alloc{display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;margin-bottom:6px;font-size:13px}
+.alloc span.pct{text-align:right;font-weight:600;color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:700;margin:2px 0}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.good .v{color:var(--accent)}
+.kpi.warn .v{color:var(--warn)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+details summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.adv th,.adv td{padding:4px 5px}
+.adv input[type=number]{width:70px}
+.adv td:first-child{white-space:normal;min-width:150px}
+button{font:inherit;padding:7px 12px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:12.5px;color:var(--muted)}
+.note li{margin-bottom:3px}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:6px 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Africa Jobs &amp; Growth Model</h1>
+  <p>A simple scenario tool for government-led investment. Choose a country (or enter your own figures), set the public budget and where it goes, and see the effect on GDP growth, unemployment, jobs and debt over ten years.</p>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h2>1. Country</h2>
+      <div class="field"><label for="preset">Start from a preset</label>
+        <select id="preset"></select>
+        <small>Dropdown tags: \u25CF national survey, \u25D0 institutional or modelled, \u25CB placeholder.</small>
+        <div id="dqBadge" style="margin-top:6px"></div>
+        <small id="presetNote">Preset figures are rough, rounded placeholders. Replace them with the latest official statistics before using results.</small></div>
+      <div id="countryFields"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Government programme</h2>
+      <div id="progFields"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Where the money goes</h2>
+      <div id="allocFields"></div>
+      <div class="bar" id="allocBar"></div>
+      <div class="note">Sliders are relative weights; they are rescaled to add up to 100%.</div>
+    </div>
+
+    <div class="card">
+      <details class="adv">
+        <summary>Advanced: change channel assumptions</summary>
+        <p class="note">Defaults are generic, round-number assumptions. Replace them with figures from your own country's programmes (e.g. public works, roads, subsidy schemes) where you have them.</p>
+        <div class="tbl"><table id="advTable"></table></div>
+        <div class="row"><button class="ghost" id="resetAdv">Reset assumptions</button></div>
+      </details>
+    </div>
+  </div>
+
+  <div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="charts">
+      <div class="card"><h2>Unemployment rate</h2><div id="chartU"></div></div>
+      <div class="card"><h2>GDP growth (per year)</h2><div id="chartG"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Jobs supported by channel (year 10)</h2>
+      <div class="bar" id="jobBar"></div>
+      <div class="legend" id="jobLegend"></div>
+    </div>
+
+    <div class="card">
+      <h2>Year by year</h2>
+      <div class="tbl"><table id="yearTable"></table></div>
+      <div class="row"><button id="copyCsv">Copy table as CSV</button><span class="note" id="copyMsg" style="align-self:center"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>How it works, and its limits</h2>
+      <ul class="note">
+        <li><b>Spending</b> = budget (% of GDP) split across five channels, ramping up over the first years.</li>
+        <li><b>Jobs</b> = spending × jobs per US$1m × local cost adjustment × state delivery capacity, plus indirect private-sector jobs. The adjustment scales the generic jobs-per-dollar figures by GDP per worker (reference set in the programme panel, default US$10,000, limited to between ×0.5 and ×3), because a job costs less to fund where wages are low. Part of last year's jobs carry over (retention): high for skills and industry, zero for public works.</li>
+        <li><b>Additionality</b> trims jobs that would have existed anyway or that draw people into the labour force rather than off the unemployed list.</li>
+        <li><b>Baseline</b> (no programme) = your growth rate, with employment growing at <i>elasticity × GDP growth</i> while the labour force grows by its own rate. A baseline where unemployment rises means growth alone is not keeping pace.</li>
+        <li><b>GDP</b> = baseline plus an immediate multiplier on spending and a lasting return on cumulative investment (roads, power, factories keep producing).</li>
+        <li><b>Debt</b> = the share of net cost that is borrowed, compounding at the interest rate, after tax recouped from extra GDP. It shows only the programme's own added debt.</li>
+        <li><b>Not modelled:</b> inflation, exchange rates, crowding-out of private investment, leakage to imports, corruption beyond the single capacity factor, and shocks. Treat outputs as scenario comparisons, not forecasts.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var H = 10; // horizon in years
+
+/* ---------- presets (rounded, approximate, illustrative) ---------- */
+var PRESETS = {
+  za:{name:"South Africa",dq:"A",   lf:25.4,u:33.7,gdp:455, g:1.1, lfg:1.5, el:0.6, tax:25.1, intr:9,  cap:55,
+    src:"Official: Stats SA QLFS Q3 2026 (employed 16.8m + unemployed 8.6m = labour force 25.4m; official rate 33.7%); Stats SA real GDP growth 2025 = 1.1%; National Treasury 2025 Budget Review (gross tax revenue 25.1% of GDP). My estimates, not official: GDP of about US$455bn (R8.0tn, backed out of Treasury's tax figures, converted at an assumed ~R17.5 per US$), labour force growth, employment elasticity, interest rate and state capacity."},
+  na:{name:"Namibia",dq:"A",        lf:0.87,u:36.9,gdp:15.4,g:1.7, lfg:2.5, el:0.5, tax:31, intr:8,  cap:55,
+    src:"Official: Namibia Statistics Agency Labour Force Survey 2023, released Jan 2025 (labour force 867,247 = 546,805 employed + 320,442 unemployed; rate 36.9%); NSA 2025 national accounts (nominal GDP N$269.8bn; real growth 1.7%); 2026/27 Budget (revenue N$89.8bn, about 31% of GDP; interest N$16.2bn). Derived or assumed by me: GDP in US$ (about US$15.4bn at an assumed N$17.5 per US$, the rand peg); interest rate of about 8% (interest bill over estimated debt); labour force growth, employment elasticity and state capacity. Revenue includes SACU transfers that do not rise with growth, so the model overstates the tax recouped from extra GDP. The 2023 survey may have been superseded; check for a newer one."},
+  bw:{name:"Botswana",dq:"A",       lf:1.02,u:21.0,gdp:20,  g:1.5, lfg:2.0, el:0.5, tax:25, intr:7,  cap:60,
+    src:"Official: Statistics Botswana Multi-Topic Household Survey 2024/25, preliminary (unemployment 21.0%; 804,663 employed + 213,437 unemployed = labour force about 1.02m, my sum); Statistics Botswana Q4 2025 GDP (nominal P67.6bn for the quarter; real GDP down 5.4% on a year earlier); 2026/27 Budget (revenue P77.2bn, with SACU P26.8bn). My estimates, not official: GDP about US$20bn (four times the Q4 nominal figure, at an assumed P13.5 per US$); baseline growth 1.5% (2025 was about -0.7% per the African Development Bank, not an official figure; this assumes a diamond-led recovery); revenue about 25% of GDP (budget revenue over estimated GDP, includes SACU); interest rate, labour force growth, elasticity and state capacity. Sources disagree: an earlier quarterly survey showed 27.6%, and the discouraged jobseekers (about 89,000) are outside the 21.0% rate."},
+  sz:{name:"Eswatini",dq:"B",       lf:0.41,u:33.5,gdp:5.2, g:3.0, lfg:2.0, el:0.5, tax:27, intr:8,  cap:50,
+    src:"Official: Eswatini Integrated Labour Force Survey 2025, released June 2026 (unemployment 33.5%, down from 35.4% in 2023; ILO and Ministry of Labour); IMF (nominal GDP about US$5.2bn; real growth 4.9% in 2025). My estimates, not official: labour force of about 0.41m (derived from the survey participation rate of about 50% and my estimate of the working-age population, as I did not find the headcount); baseline growth 3.0% (2025 growth of 4.9% was boosted by large investment projects, so I used a lower ten-year baseline); revenue about 27% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  ls:{name:"Lesotho",dq:"A",        lf:0.79,u:30.1,gdp:2.6, g:1.4, lfg:1.5, el:0.5, tax:25, intr:7,  cap:45,
+    src:"Official: Lesotho Bureau of Statistics 2024 Labour Force Survey, released July 2025 (labour force 786,298 = 549,722 employed + 236,576 unemployed; unemployment 30.1%, up from 22.5% in 2019; 84% of jobs are informal); World Bank nominal GDP about US$2.6bn for 2025 (IMF-based figures run higher, about US$2.8bn; I found no official maloti figure); real growth 1.4% in 2025 (IMF and African Development Bank). My estimates, not official: tax revenue about 25% of GDP excluding SACU transfers (which are about 18% to 20% of GDP and do not rise with growth), interest rate, labour force growth, elasticity and state capacity."},
+  zw:{name:"Zimbabwe",dq:"A",       lf:4.02,u:20.7,gdp:49.6,g:4.6, lfg:2.5, el:0.4, tax:15.9,intr:12, cap:35,
+    src:"Official: ZIMSTAT Quarterly Labour Force Survey Q2 2025 (labour force 4,020,125, employed 3,186,598, ages 16+); the 20.7% rate is my calculation from those counts and matches ZIMSTAT Q4 2023, so check the Q2 2025 headline; IMF 2025 nominal GDP about US$49.6bn (ZIMSTAT-cited census figure US$52.3bn); real growth for 2025 estimated at 6.0% to 7.6% depending on source; revenue 15.9% of GDP is from the African Development Bank, not Treasury. Baseline growth 4.6% is the IMF projection for 2026. My estimates: interest rate, labour force growth, elasticity and state capacity. The official labour force excludes much informal activity, so the true jobs gap is not captured."},
+  ao:{name:"Angola",dq:"A",         lf:10.9,u:20.1,gdp:115, g:1.9, lfg:3.0, el:0.3, tax:20, intr:12, cap:35,
+    src:"Official: Angola INE Employment Survey Q4 2025 (unemployment 20.1%; 2.2 million unemployed, which implies a labour force of about 10.9m, my arithmetic). INE annual 2025 unemployment is quoted at 28.3% in some reports, which does not match, so check the INE release. IMF Dec 2025: growth about 1.9% for 2025 (oil output down; non-oil growth about 5%). I did NOT find the nominal GDP level, so US$100bn is still my placeholder. Tax revenue, interest rate, labour force growth, elasticity (low, since oil is capital-intensive) and state capacity are my estimates. LATEST UPDATE: nominal GDP US$115bn (IMF WEO Oct 2025 via Statista; other sources range from US$80bn World Bank to US$128bn), replacing my US$100bn placeholder."},
+  zm:{name:"Zambia",dq:"A",         lf:8.0, u:9.9, gdp:28.9,  g:5.2, lfg:3.0, el:0.4, tax:20, intr:13, cap:45,
+    src:"Official: ZamStats rate of 9.9% as reported in 2026 (12.6% in the 2022 Labour Force Survey; about 76% of jobs informal). ILOSTAT shows 4.85% strict and 19% with underemployment. Growth of 5.2% for 2025 is the IMF figure (AfDB later revised it to 3.8%). Nominal GDP US$28.9bn is from an aggregator, not ZamStats. Labour force of about 8.0m is also an aggregator figure. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  mw:{name:"Malawi",dq:"B",         lf:8.0, u:20, gdp:12,  g:1.9, lfg:2.8, el:0.5, tax:15, intr:20, cap:35,
+    src:"Official or institutional: strict ILO unemployment is only about 5.1%; the broad definition is about 20% (African Development Bank), which I used because it better reflects the jobs gap; youth 23% to 26%. World Bank real growth 1.9% in 2025 (AfDB 2.7%). Nominal GDP US$11bn to US$13bn depending on the source (I used 12). I found no National Statistical Office labour force count, so a labour force of about 8.0m is my estimate. Also my estimates: tax revenue 15% of GDP, interest rate (high), labour force growth, elasticity and state capacity."},
+  mz:{name:"Mozambique",dq:"B",     lf:13,  u:7,  gdp:22.5,g:1.5, lfg:2.8, el:0.3, tax:24, intr:15, cap:35,
+    src:"Official or institutional: unemployment about 7% (AfDB; the World Bank modelled figure is 3.8%; over 80% of the labour force works informally). IMF 2025 real growth about -0.5%, with a rebound of 4.7% in Q4 2025, and nominal GDP about US$22bn to US$23bn. I set baseline growth at 1.5%, assuming recovery after the 2025 contraction. I found no INE labour force count, so a labour force of about 13m is my estimate. Also my estimates: tax revenue 24% of GDP, interest rate, labour force growth, elasticity (low, since gas projects are capital-intensive) and state capacity."},
+  tz:{name:"Tanzania",dq:"B",       lf:29,  u:9,  gdp:92,  g:5.9, lfg:3.0, el:0.5, tax:13, intr:9,  cap:45,
+    src:"Official: Tanzania rebased national accounts (2026): 2025 real growth 5.9% and nominal GDP about US$92bn for Mainland Tanzania (Bank of Tanzania puts the combined figure at about US$95.9bn). NOT verified in this search, so check them: unemployment of about 9% (my recollection of the 2020/21 Integrated Labour Force Survey), labour force of about 29m (my estimate from population and participation). Also my estimates: tax revenue 13% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  cd:{name:"DR Congo",dq:"C",       lf:39.2,  u:15, gdp:70.8,  g:5.6, lfg:3.0, el:0.3, tax:14, intr:10, cap:25,
+    src:"Institutional: IMF 2025 real growth 5.6% (AfDB 5.5%). World Bank nominal GDP US$70.75bn for 2024, which I used. The World Bank modelled unemployment is only 4.4%; I found no national survey, so 15% remains my stand-in for the jobs gap including underemployment, and a labour force of about 35m is also my estimate. These two are the weakest numbers here. Tax revenue 14% of GDP, interest rate, labour force growth, elasticity (low, since mining is capital-intensive) and state capacity are my estimates. LATEST UPDATE: labour force 39.2m for 2025 (an aggregator citing modelled data; ILO had 28.8m in 2017), replacing my 35m. World Bank modelled unemployment is 4.4% to 5.3%, so my 15% jobs-gap figure is still a stand-in."},
+  mg:{name:"Madagascar",dq:"B",     lf:14,  u:6.6,gdp:18,  g:3.1, lfg:2.5, el:0.5, tax:11, intr:10, cap:30,
+    src:"Official or institutional: IMF real growth 3.1% in 2025 (AfDB 3.2%); nominal GDP about US$17bn to US$19bn (I used 18); unemployment 6.6% (AfDB; the ILO-modelled rate is only 3%), with about 95% of jobs informal, so underemployment matters more than unemployment. I found no INSTAT labour force count, so a labour force of about 14m is my estimate. Also my estimates: tax revenue 11% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  mu:{name:"Mauritius",dq:"A",      lf:0.59,u:6.0,gdp:16.1,g:3.2, lfg:0.3, el:0.1, tax:22, intr:5,  cap:70,
+    src:"Official: Statistics Mauritius labour force of about 589,200 and participation of 59.4% (September 2025, via Trading Economics); IMF 2025 unemployment 6.0% (quarterly series 5.6% to 5.9%) and nominal GDP about US$16.07bn; AfDB real growth 3.2% in 2025 (another source says 4.0%). My estimates, not official: tax revenue 22% of GDP, interest rate, labour force growth (ageing, so low), employment elasticity (set low at 0.1 because the labour force is nearly static; at 0.5 the baseline would drive unemployment to its floor) and state capacity."},
+  ug:{name:"Uganda",dq:"A",         lf:16,  u:12.2,gdp:69,  g:6.3, lfg:3.0, el:0.4, tax:14, intr:14, cap:45,
+    src:"Official: UBOS Labour Market Survey 2025 (unemployment 12.2%, youth 17.9%, job distress including underutilisation 41.6%, 89.2% of jobs informal); FY2025/26 nominal GDP about US$69bn and real growth 6.3% to 6.4% (Ministry of Finance, IMF). My estimates, not official: labour force of about 16m (the UBOS count was not in my results), tax revenue 14% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  rw:{name:"Rwanda",dq:"A",         lf:6.0, u:15.6,gdp:16.2,g:7.0, lfg:2.8, el:0.4, tax:23, intr:10, cap:65,
+    src:"Official: NISR Labour Force Survey Q3 2026 (unemployment 15.6%, up from 13.4% in Q2; labour underutilisation 61.8%); NISR 2025 real growth 9.4% and GDP per head US$1,156; nominal GDP of about US$16.1bn to US$16.4bn (World Bank and IMF; NISR gives it in francs, Frw 23,387bn). My estimates: baseline growth set at 7.0% (the 9.4% in 2025 was an unusually strong year), a labour force of about 6.0m, tax revenue 23% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  sn:{name:"Senegal",dq:"A",        lf:5.5, u:23.3,gdp:37.3,g:2.2, lfg:2.8, el:0.5, tax:20, intr:6.5,cap:50,
+    src:"Official: ANSD unemployment 23.3% in Q4 2025 (19% to 22% in the first three quarters); ANSD 2025 real growth 6.7%, but only 2.2% outside oil and gas, which I used as the baseline because hydrocarbons create few jobs; World Bank 2025 nominal GDP about US$37.3bn. My estimates: a labour force of about 5.5m (not found), tax revenue 20% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  ci:{name:"Cote d Ivoire",dq:"A",  lf:11,  u:12.1,  gdp:89,  g:6.3, lfg:2.5, el:0.35,tax:14, intr:6.5,cap:55,
+    src:"National survey: INS ERI-ESI 2017, combined unemployment and time-related underemployment 12.1% (strict rate 2.8% in ENSESI 2016; composite labour underutilisation 27.8%). I used the combined rate so the jobs gap is not understated; the table was partly garbled in my source, so please verify against the INS report. Institutional: IMF 2025 growth 6.3%; GDP about US$89bn (aggregator). Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates. Labour force of about 11m is also my estimate."},
+  ml:{name:"Mali",dq:"A",           lf:6.9, u:17,  gdp:22,  g:5.0, lfg:3.0, el:0.3, tax:17, intr:6.5,cap:30,
+    src:"National survey: INSTAT 2024 labour bulletin (labour force 6.9m, participation 58.3%, strict unemployment only 2.4%). For the jobs gap I used 17%, the combined unemployment and time-related underemployment rate from Afrobarometer survey analysis (2022), which is NOT an INSTAT figure. IMF 2025 growth about 5.0%; GDP about US$22bn is my arithmetic. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  bf:{name:"Burkina Faso",dq:"A",   lf:9.9, u:19.2,  gdp:27.1,  g:5.0, lfg:3.0, el:0.3, tax:18, intr:6.5,cap:30,
+    src:"National survey: INSD ERI-ESI 2018, combined unemployment and time-related underemployment 19.2% (women 30.7%). The strict rate in the latest INSD ENES survey is about 6.5% to 7.2% (2025), and INSD says it is a poor guide to the labour market. IMF 2025 nominal GDP US$27.1bn and real growth 5.0% (World Bank 5.3%). Labour force of about 9.9m is a modelled estimate. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  ne:{name:"Niger",dq:"A",          lf:9.0, u:29.8,  gdp:22,  g:6.7, lfg:3.5, el:0.3, tax:11, intr:6.5,cap:30,
+    src:"National survey: INS ERI-ESI 2017, combined unemployment and underemployment 29.8% (strict ILO rate 7.9%); INS's 2025 youth bulletin shows a strict youth rate of 25.5%. IMF 2026 projected growth 6.7% (oil-driven); nominal GDP CFAF 12,683bn converted at an assumed CFAF 575 per US$ to about US$22bn. A labour force of about 9m is my estimate. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  gn:{name:"Guinea",dq:"A",         lf:5.5, u:4.8,  gdp:25.3,g:7.4, lfg:2.8, el:0.2, tax:14, intr:12, cap:30,
+    src:"National survey: INS Guinea, unemployment 4.8% in 2018/19 (5.2% in 2014; underemployment 12.8% in 2012). This is the strict rate, so the jobs gap is understated and the baseline sits near the 2% floor, so I lowered elasticity to 0.2. World Bank 2025 growth 7.4% (bauxite-led); GDP about US$25.3bn (Dec 2024). Labour force of about 5.5m is my estimate. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  sl:{name:"Sierra Leone",dq:"B",   lf:2.9, u:3.2,  gdp:7.3, g:4.4, lfg:2.5, el:0.2, tax:14, intr:20, cap:35,
+    src:"National survey and modelled: the 2014 Labour Force Survey (Statistics Sierra Leone with the World Bank) is the last full survey; the World Bank modelled strict rate is about 3.2% in 2025. This understates the jobs gap (2004 census underutilisation was 27.5%), and the baseline sits near the 2% floor, so I lowered elasticity to 0.2. IMF 2025 growth about 4.4%; GDP US$7bn to US$7.5bn. Labour force of about 2.9m is my estimate. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  lr:{name:"Liberia",dq:"A",        lf:1.9, u:5.9, gdp:5.0, g:5.8, lfg:2.5, el:0.3, tax:22, intr:12, cap:30,
+    src:"Official but old: LISGIS Labour Force Survey 2016/17 put unemployment at 5.9% (the modelled rate is 2.9%; the 2022 census did not collect adequate labour force data, and vulnerable employment is the real issue). GDP of about US$5bn and growth of 5.8% come from a single aggregator page, so verify them. A labour force of about 1.9m, tax revenue 22% of GDP (includes non-tax revenue), interest rate, labour force growth, employment elasticity (low at 0.3, because mining-led growth creates few jobs) and state capacity are my estimates."},
+  tg:{name:"Togo",dq:"A",           lf:3.4, u:30.7,  gdp:10,  g:5.1, lfg:2.5, el:0.4, tax:17, intr:6.5,cap:40,
+    src:"National survey: INSEED ERI-ESI 2017, strict unemployment 3.9% plus time-related underemployment 26.8%; I added them to get 30.7% for the jobs gap (my arithmetic). QUIBB 2015 had 3.4% and 24.9%. Labour force of about 3.4m (aggregator); GDP about US$10bn; World Bank growth about 5.1%. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  bj:{name:"Benin",dq:"A",          lf:5.0, u:10.8,  gdp:23.5,g:6.5, lfg:2.7, el:0.4, tax:14, intr:6.5,cap:45,
+    src:"National survey: INStaD ERI-ESI 2018, combined unemployment and time-related underemployment 10.8% (17.4% when potential labour force is added; strict rate 1.6% in EHCVM 2018-19). I used 10.8%. World Bank 2025 growth 6.5%; GDP US$22bn to US$24.6bn (I used 23.5). Labour force of about 5.0m is my estimate. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  eg:{name:"Egypt",dq:"A",          lf:35.8,u:6.0, gdp:430, g:5.1, lfg:2.0, el:0.4, tax:17, intr:18, cap:50,
+    src:"Official: CAPMAS labour force survey Q3 2026 (labour force 35.757m; unemployment 6.0%, with 3.6% for men and 14.9% for women; participation 48.8%); Egypt cabinet FY2025/26 real growth 5.1% and nominal GDP EGP21.47 trillion. The strict 6% rate understates the jobs gap given low participation. My estimates, not official: GDP of about US$430bn (EGP21.47 trillion at an assumed EGP50 per US$), tax revenue 17% of GDP, interest rate (high), labour force growth, elasticity and state capacity."},
+  ma:{name:"Morocco",dq:"A",        lf:11.7,u:10.5,gdp:180, g:4.9, lfg:1.0, el:0.2,tax:23, intr:4,  cap:60,
+    src:"Official: HCP new EMO labour survey, Q3 2026 (strict unemployment 10.5%, from 9.5% in Q2; labour force 11.69m; composite underutilisation 22.5% in Q1 2026; youth 29.2%). The new series is not comparable with the old one (13% at the end of 2025). I set elasticity to 0.2 so the baseline does not fall to the 2% floor. HCP national accounts: real growth 4.9% in 2025 (4.4% in 2024), nominal growth 6.5%. I did NOT find the nominal GDP level, so US$165bn is still my placeholder. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates. LATEST UPDATE: nominal GDP US$180bn (IMF WEO, Oct 2025 vintage; a later vintage says about US$184bn), replacing my US$165bn placeholder."},
+  dz:{name:"Algeria",dq:"B",        lf:13.5,  u:11.6,gdp:269, g:3.9, lfg:1.8, el:0.4, tax:25, intr:4,  cap:45,
+    src:"Institutional: unemployment 11.6% in 2025 (World Bank and ILO series; youth 29.4%, women 20.7%). IMF 2026 Article IV: real growth 3.9% in 2025 (AfDB says 3.3%). Nominal GDP of about US$269bn is an IMF projection reported by a secondary outlet. A labour force of about 13m is still my placeholder, not an ONS count. Tax revenue 25% of GDP (largely oil), interest rate, labour force growth, elasticity and state capacity are my estimates. LATEST UPDATE: labour force 13.5m for 2025 (aggregator, 13.3m in 2024; not an ONS count), replacing my 13m."},
+  tn:{name:"Tunisia",dq:"A",        lf:4.1, u:14.9,gdp:57.6,g:2.5, lfg:0.8, el:0.5, tax:24, intr:8,  cap:45,
+    src:"Official: INS unemployment 15.2% in Q4 2025 and 14.9% in Q2 2026 (World Bank report; participation 45.9%); INS 2025 real growth 2.5%; 2025 nominal GDP about US$57.6bn (French Treasury citing INS and the central bank). My estimates, not official: a labour force of about 4.1m, tax revenue 24% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  ly:{name:"Libya",dq:"B",          lf:2.6, u:18.8,gdp:53,  g:2.0, lfg:2.0, el:0.3, tax:15, intr:3,  cap:25,
+    src:"Institutional: unemployment 18.8% in 2025 (World Bank and ILO modelled; youth 50.6% per AfDB); labour force of about 2.62m and GDP of about US$53bn are from aggregators, so verify them. Growth is volatile and tied to oil output (estimates for 2025 range from 1.4% to 13.7%), so I used the IMF medium-term rate of about 2%. My estimates: tax revenue 15% of GDP (oil revenue does not rise with a non-oil programme), interest rate, labour force growth, elasticity and state capacity, which is low given divided institutions."},
+  sd:{name:"Sudan (conflict: model not reliable)",dq:"B", lf:14, u:60, gdp:31.5, g:1.2, lfg:2.5, el:0.3, tax:5, intr:15, cap:10,
+    src:"WARNING: Sudan is in civil war, so the model's assumption of a functioning state delivering a public programme does not hold; treat results as illustrative only. Institutional: IMF unemployment of 60.1% for 2025 (via the EU Asylum Agency), nominal GDP about US$31.5bn (down from US$51.7bn in 2022, partly currency effects), real growth of 1.2% in 2025 after a 13.5% contraction in 2024 (AfDB); poverty about 71%. My estimates: a labour force of about 14m, tax revenue 5% of GDP, interest rate, labour force growth, elasticity and state capacity (set at 10%)."},
+  cm:{name:"Cameroon",dq:"B",       lf:9.5, u:9.8, gdp:60,  g:3.1, lfg:2.7, el:0.4, tax:14, intr:6,  cap:35,
+    src:"Official or institutional: INS employment survey (54.2% of people aged 14 and over are in the labour force; ILO-style unemployment only 3.6% in 2024); AfDB puts unemployment at 9.8% for 2025 on a broader basis, which I used. IMF 2025 real growth 3.1% (AfDB 3.7%); nominal GDP CFAF34,445bn (IMF), which I converted at an assumed CFAF575 per US$ to about US$60bn. My estimates: a labour force of about 9.5m, tax revenue 14% of GDP, interest rate, labour force growth, elasticity and state capacity."},
+  td:{name:"Chad",dq:"A",           lf:5.5, u:18.5,  gdp:17,  g:3.3, lfg:3.3, el:0.3, tax:10, intr:6,  cap:20,
+    src:"National survey: INSEED ECOSIT4 (2018-19): strict ILO unemployment 2.0%, broad unemployment (including discouraged) 18.5%, which I used. IMF 2025 growth about 3.3%; GDP US$14bn to US$20.6bn (I used 17). Labour force of about 5.5m is an aggregator figure. Tax revenue, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  cg:{name:"Congo (Rep.)",dq:"B",   lf:1.5, u:19.9,gdp:16,  g:2.4, lfg:2.7, el:0.3, tax:15, intr:8,  cap:25,
+    src:"Institutional: unemployment 19.9% in 2025 (World Bank and ILO series; youth 40.5%); IMF 2025 real growth about 2.4% (World Bank 3.1%); nominal GDP about US$16bn and labour force of about 1.54m are from aggregators, so verify them. My estimates: tax revenue 15% of GDP, interest rate, labour force growth, elasticity (low, since oil is capital-intensive) and state capacity."},
+  ga:{name:"Gabon",dq:"B",          lf:0.84,u:20.2,gdp:21,  g:3.2, lfg:2.3, el:0.3, tax:18, intr:7,  cap:40,
+    src:"Institutional: unemployment 20.2% in 2025 (AfDB and World Bank; youth 36.3%, women 28.6%); World Bank 2025 real growth 3.2% (aggregator 2.6%); labour force of about 0.84m and nominal GDP of about US$21bn are from an aggregator, so verify them. My estimates: tax revenue 18% of GDP, interest rate, labour force growth, elasticity (low, since oil and mining are capital-intensive) and state capacity."},
+  cf:{name:"Central African Republic",dq:"C", lf:2.1, u:10, gdp:3.0, g:2.9, lfg:2.5, el:0.3, tax:9, intr:6, cap:15,
+    src:"Institutional: IMF 2025 growth about 2.9% (World Bank 2.7%, AfDB 3.3%); GDP about US$3bn (aggregator; 2.75bn in 2024). The unemployment rate of 10% is a UNIFORM PLACEHOLDER for the jobs gap, not country data: the ILO-modelled strict rate is tiny because almost all work is informal or underemployed, so please replace it with an underemployment-inclusive rate. The modelled strict rate is about 6.3%. A labour force of about 2.1m, tax revenue 9% of GDP, interest rate, labour force growth, elasticity and state capacity (low, given conflict and weak institutions) are my estimates."},
+  gq:{name:"Equatorial Guinea",dq:"B", lf:0.74, u:8.3, gdp:12.9, g:-1.2, lfg:3.0, el:0.3, tax:15, intr:6, cap:20,
+    src:"Institutional: unemployment 8.3% in 2025 (ILO modelled; youth 15.7%); labour force about 0.74m (aggregator); World Bank growth -1.2% for 2025 (AfDB -6.0%). IMF July 2025 Article IV nominal GDP US$12.9bn for 2025. Tax revenue 15% of GDP, interest rate, labour force growth, elasticity (low, since oil is capital-intensive) and state capacity are my estimates."},
+  bi:{name:"Burundi",dq:"C", lf:5.8, u:10, gdp:7.0, g:4.2, lfg:2.8, el:0.4, tax:13, intr:10, cap:20,
+    src:"Institutional: IMF June 2026 Article IV real growth 4.2% in 2025; nominal GDP of about US$7.0bn (my arithmetic: IMF per-capita GDP of US$467.7 times 14.9m people). About 85% of workers are in agriculture. The unemployment rate of 10% is a UNIFORM PLACEHOLDER for the jobs gap, not country data: the ILO-modelled strict rate is tiny because almost all work is informal or underemployed, so please replace it with an underemployment-inclusive rate. The modelled strict rate is only 0.9%. The 2020 ILOSTAT labour force was 5.1m, which I grew to about 5.8m. Tax revenue 13% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  ss:{name:"South Sudan",dq:"C", lf:4.0, u:10, gdp:5.7, g:4.1, lfg:2.5, el:0.3, tax:5, intr:10, cap:10,
+    src:"Institutional: nominal GDP about US$5.7bn for 2025 (IMF-based, via Worldometers); real growth of 4.1% is the IMF 2026 projection (headline 2025 figures of 22% to 27% are disputed and tied to oil exports). I found NO unemployment or labour force data at all. The unemployment rate of 10% is a UNIFORM PLACEHOLDER, not country data, and a labour force of about 4m, tax revenue 5% of GDP, interest rate, labour force growth, elasticity and state capacity (set very low, given conflict) are my estimates. Treat results as illustrative only."},
+  so:{name:"Somalia",dq:"B", lf:4.0, u:21.4, gdp:12.9, g:3.0, lfg:3.0, el:0.4, tax:6, intr:5, cap:15,
+    src:"Official or institutional: Somali National Bureau of Statistics unemployment of 21.4% for 2024 (via UNDP; youth 34.3%; the ILO-modelled rate is 18.9%); IMF 2025 real growth 3.0% and nominal GDP about US$12.9bn (GDP per head US$763). A labour force of about 4m, tax revenue 6% of GDP, interest rate, labour force growth, elasticity and state capacity (low) are my estimates. Aid cuts and drought are risks to jobs."},
+  dj:{name:"Djibouti",dq:"B", lf:0.45, u:26.0, gdp:4.6, g:6.5, lfg:2.5, el:0.4, tax:22, intr:5, cap:40,
+    src:"Institutional: unemployment 26.0% in 2025 (ILO modelled; youth 76.8%; more than half of working-age people are outside the labour force, per the first national Labour Force Survey in World Bank reporting, whose rate I did not see); World Bank real growth 6.5% (IMF projected 6.0%); nominal GDP DJF819,904 million (IMF), converted at the peg of about DJF177.7 per US$ to about US$4.6bn. The 2020 ILOSTAT labour force was about 0.41m, which I grew to about 0.45m. Tax revenue 22% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  er:{name:"Eritrea",dq:"C", lf:1.8, u:10, gdp:2.6, g:3.2, lfg:2.5, el:0.4, tax:15, intr:6, cap:30,
+    src:"Institutional: AfDB real growth 3.2% in 2025; labour force about 1.76m and participation about 78% (aggregator). The unemployment rate of 10% is a UNIFORM PLACEHOLDER for the jobs gap, not country data: the ILO-modelled strict rate is tiny because almost all work is informal or underemployed, so please replace it with an underemployment-inclusive rate. The modelled strict rate is about 6.0%. I did NOT find GDP, so US$2.5bn is my placeholder. Tax revenue 15% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates. National statistics are very limited. LATEST UPDATE: labour force 1.8m (World Bank modelled) and GDP US$2.6bn (ISS Futures), replacing my placeholders. Unemployment is still my stand-in."},
+  mr:{name:"Mauritania",dq:"B", lf:1.25, u:13.1, gdp:12, g:4.2, lfg:2.7, el:0.35, tax:20, intr:5, cap:35,
+    src:"Institutional: Central Bank of Mauritania reports unemployment of 13.12% in Q4 2025 (ILO modelled 10.3%; youth 22.9%); labour force about 1.25m and participation 40.8% (aggregator); nominal GDP about US$12bn and growth of 4.2% from an aggregator (Trading Economics shows US$10.8bn for 2024), so verify them. Tax revenue 20% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  gm:{name:"Gambia",dq:"A", lf:0.8, u:8.3, gdp:2.6, g:6.1, lfg:3.0, el:0.4, tax:16, intr:12, cap:35,
+    src:"Official: Gambia Bureau of Statistics Labour Force Survey 2025 (unemployment 8.3%, up from 7.6% in 2022/23; youth 11.5%, women 9.2%; a news report says Q1 2026 fell to 6.2%, which I have not verified); AfDB real growth 6.1% in 2025. A labour force of about 0.80m is my arithmetic from a press report of 733,000 employed. I did NOT find nominal GDP, so US$2.7bn is my placeholder. Tax revenue 16% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates. LATEST UPDATE: IMF 2026 Article IV nominal GDP D187.2bn for 2025, and GDP per head of US$913, which imply about US$2.6bn (my conversion), replacing my placeholder."},
+  gw:{name:"Guinea-Bissau",dq:"C", lf:0.9, u:10, gdp:2.2, g:5.0, lfg:2.5, el:0.4, tax:12, intr:6.5, cap:20,
+    src:"Institutional: labour force about 0.9m (aggregator; another says 0.74m); nominal GDP about US$2.2bn (my arithmetic: IMF per-capita GDP of US$1,104 times 2.0m people, for 2024); growth of about 5.0% (aggregator; IMF projects 4.9% for 2026). The unemployment rate of 10% is a UNIFORM PLACEHOLDER for the jobs gap, not country data: the ILO-modelled strict rate is tiny because almost all work is informal or underemployed, so please replace it with an underemployment-inclusive rate. The modelled strict rate is about 2.7%. Tax revenue 12% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates."},
+  cv:{name:"Cabo Verde",dq:"B", lf:0.28, u:11.9, gdp:3.1, g:5.2, lfg:1.2, el:0.2, tax:26, intr:3, cap:65,
+    src:"Institutional: unemployment of 11.9% for 2025 (Trading Economics, attributed to the national statistics institute INE; other sources give 6.2% (World Bank 2026) and 8.5% (IMF), so the rate is disputed; youth above 15%); IMF 2025 real growth about 5.2% (World Bank 6.3%) and nominal GDP about US$3.08bn (IMF-based). A labour force of about 0.28m, tax revenue 26% of GDP, interest rate (concessional), labour force growth, employment elasticity (set low at 0.2 because tourism-led growth adds few jobs per point of growth; at 0.5 the baseline falls to the model floor) and state capacity are my estimates."},
+  km:{name:"Comoros",dq:"C", lf:0.31, u:10, gdp:1.8, g:3.8, lfg:2.5, el:0.5, tax:14, intr:5, cap:25,
+    src:"Institutional: World Bank and IMF 2025 real growth 3.8%. The AfDB gives unemployment of 6.5% (year unclear) with persistent underemployment, and the IMF lists none. The unemployment rate of 10% is a UNIFORM PLACEHOLDER for the jobs gap, not country data. I did NOT find GDP or a labour force count, so GDP of about US$1.4bn and a labour force of about 0.25m are my placeholders. Tax revenue 14% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates. LATEST UPDATE: labour force 0.31m and GDP US$1.8bn for 2025 (World Bank-based, via aggregators), replacing my placeholders. Unemployment is still my stand-in; older ILO counts were about 0.23m."},
+  sc:{name:"Seychelles",dq:"A", lf:0.055, u:2.5, gdp:2.4, g:5.1, lfg:0.5, el:0.1, tax:33, intr:6, cap:65,
+    src:"Official: National Bureau of Statistics unemployment 2.3% in Q2 2025 and 2.5% in Q4 2025; IMF 2025 real growth about 5.1% (World Bank 5.8%); nominal GDP about US$2.4bn (World Bank brief). Unemployment is already near the model floor of 2%, so there is little left for the programme to reduce. A labour force of about 55,000 is my estimate; tax revenue 33% of GDP, interest rate, labour force growth, employment elasticity (set low at 0.1 because the labour force is almost static) and state capacity are also my estimates."},
+  st:{name:"Sao Tome and Principe",dq:"C", lf:0.05, u:9.1, gdp:0.98, g:3.0, lfg:2.2, el:0.5, tax:20, intr:3, cap:25,
+    src:"Institutional: unemployment 9.1% in 2025 (ILO modelled; youth 8.8%); labour force of about 0.04m to 0.05m (aggregator; participation reported at only 23%, which looks low, so verify). I did NOT find GDP or growth, so GDP of about US$0.65bn and growth of 3.0% are my placeholders. Tax revenue 20% of GDP, interest rate, labour force growth, elasticity and state capacity are my estimates. LATEST UPDATE: GDP US$0.98bn (World Bank 2025; UN estimate is lower at US$0.68bn). Labour force: the only figure found was a rounded 0.04m, so 0.05m is still my estimate."},
+  ng:{name:"Nigeria (incl. underemployment)",dq:"A", lf:100, u:15.3, gdp:243, g:3.9, lfg:2.8, el:0.4, tax:7.5, intr:14, cap:40,
+    src:"Official: National Bureau of Statistics (NBS) labour surveys. The headline unemployment rate is only 4.3% (Q2 2024), because it counts anyone with an hour of paid work as employed, so I used the NBS combined unemployment and time-related underemployment rate (LU2) of 15.3% (Q1 2024), which is closer to the jobs gap; participation about 79.5% of working-age people. NBS rebased GDP (2019 base) in 2025: 2024 nominal GDP N372.8 trillion, about US$243bn at about N1,530 per US$; real growth 3.38% in 2024; 2025 quarters 3.13%, 4.23%, 3.98% and 4.07%, and I used their average of about 3.9%. Revenue: 2026 budget revenue N36.87 trillion with a deficit of N31.45tn at 6.41% of GDP implies GDP of about N491 trillion and revenue of about 7.5% of GDP (OECD put tax-to-GDP at 8.2% in 2023); debt service takes about 45% to 54% of revenue. My estimates, not official: a labour force of about 100m (the NBS count was not in my results), interest rate, labour force growth, elasticity and state capacity. The 2025 nominal GDP was not found, so US$243bn uses 2024."},
+  ke:{name:"Kenya",dq:"B",          lf:22,  u:12.7,gdp:136, g:4.6, lfg:2.8, el:0.5, tax:17, intr:11, cap:50,
+    src:"Official: KNBS Economic Survey 2026 (real growth 4.6% in 2025; nominal GDP KSh17.6 trillion; GDP per capita US$2,549; 18.1 million in informal-sector jobs). I did not find an official Kenyan labour force survey count or rate. The 5.4% you see on aggregator sites is an ILO-modelled series using a narrow definition, and it understates the jobs gap; 12.7% is an employers federation (FKE) estimate, not official. My estimates, not official: unemployment 12.7% (above), labour force of about 22m, GDP of about US$136bn (the KSh figure at an assumed KSh129 per US$, consistent with per-capita GDP times population), tax revenue 17% of GDP, interest rate, labour force growth, elasticity and state capacity. The 2026 KNBS Integrated Labour Force Survey is under way and should replace the unemployment figure."},
+  gh:{name:"Ghana",dq:"A",          lf:15.0,u:12.8,gdp:115, g:4.8, lfg:2.6, el:0.5, tax:16.8,intr:13, cap:50,
+    src:"Official: Ghana Statistical Service Quarterly Labour Force Survey, Q1 to Q3 2025 (average unemployment 12.8%; 13.3m employed out of a labour force of about 15m; youth 15 to 35 at 21.9%); GSS 2025 real growth 6.0% and nominal GDP about GHS1.43 trillion; 2026 Budget (revenue GHS268.1bn against non-oil GDP of GHS1,597.5bn, giving about 16.8%, which slightly overstates the ratio because oil GDP is excluded; growth target 4.8%, used here as the baseline rather than the 6.0% rebound year). My estimates, not official: GDP of about US$115bn (per-capita US$3,385 times an assumed population of 34m; press reports that the economy passed US$100bn), interest rate, labour force growth, elasticity and state capacity."},
+  et:{name:"Ethiopia",dq:"B",       lf:52,  u:8,   gdp:160, g:7.2, lfg:2.7, el:0.3, tax:8,  intr:8,  cap:45,
+    src:"Official: Ethiopia 2021 Labour Force and Migration Survey (unemployment 8%, participation about 65%; urban youth 15 to 29 unemployment 26.8%, urban areas well above the national rate); IMF real growth 9.2% in 2024/25 and 7.2% projected for 2025, with medium-term growth near 8% (used 7.2% here). I set the employment elasticity to 0.3 because Ethiopia's recent growth has been capital-intensive (at 0.5 the baseline would show unemployment vanishing, which the data do not support). Newer survey data (2024/25) is still being processed and was not found. My estimates, not verified: labour force of about 52m (working-age population times participation), GDP of about US$160bn (unchanged placeholder; the sources I found did not clearly state it), tax revenue about 8% of GDP (IMF tables range from 7% to 12% across years), interest rate, labour force growth, elasticity and state capacity."},
+  custom:{name:"Your own country (generic start)", lf:10, u:20, gdp:60, g:3.5, lfg:2.5, el:0.5, tax:15, intr:8, cap:50}
+};
+
+var CHANNELS = [
+  {id:"infra",   name:"Infrastructure (energy, transport, water)", color:"#0f766e", jobs:12,  ind:0.8, ret:0.3, mult:0.8, rho:0.10, share:30},
+  {id:"works",   name:"Public works & maintenance jobs",           color:"#b45309", jobs:100, ind:0.2, ret:0.0, mult:0.5, rho:0.00, share:20},
+  {id:"industry",name:"Industrial zones & agro-processing",        color:"#1d4ed8", jobs:25,  ind:1.0, ret:0.6, mult:0.9, rho:0.12, share:25},
+  {id:"skills",  name:"Skills & first-job subsidy",                color:"#7c3aed", jobs:40,  ind:0.3, ret:0.7, mult:0.5, rho:0.06, share:15},
+  {id:"sme",     name:"Small-business finance (state bank)",       color:"#be185d", jobs:30,  ind:0.5, ret:0.5, mult:0.7, rho:0.08, share:10}
+];
+
+var COUNTRY_FIELDS = [
+  {k:"lf",  label:"Labour force (millions)", min:0.01, max:120, step:0.1, help:"Employed + unemployed"},
+  {k:"u",   label:"Unemployment rate (%)",   min:1,   max:50,  step:0.5, help:"Use the broad or underemployment-adjusted rate if it better reflects reality"},
+  {k:"gdp", label:"GDP (US$ billion)",       min:0.1, max:600, step:1,   help:"Current price, latest year"},
+  {k:"g",   label:"Baseline GDP growth (% a year)", min:-2, max:9, step:0.1, help:"Growth without the programme"},
+  {k:"lfg", label:"Labour force growth (% a year)", min:0, max:5, step:0.1, help:"Mostly population and youth entering work"},
+  {k:"el",  label:"Employment elasticity",   min:0.1, max:1.0, step:0.05, help:"% employment growth per 1% GDP growth"},
+  {k:"tax", label:"Tax revenue (% of GDP)",  min:3,   max:40,  step:0.5, help:"Share of extra GDP that returns to government"},
+  {k:"intr",label:"Interest rate on government debt (%)", min:1, max:20, step:0.5, help:"Cost of borrowing"}
+];
+var PROG_FIELDS = [
+  {k:"budget", label:"Annual programme budget (% of GDP)", min:0, max:8, step:0.25, help:"New spending, on top of the existing budget"},
+  {k:"years",  label:"Programme length (years)", min:2, max:10, step:1, help:"Spending stops after this; lasting effects continue"},
+  {k:"ramp",   label:"Years to reach full spending", min:1, max:5, step:1, help:"Projects take time to start"},
+  {k:"cap",    label:"State delivery capacity (%)", min:10, max:100, step:5, help:"Share of spending that turns into real jobs and output. Lower where procurement is weak or leakage is high"},
+  {k:"add",    label:"Additionality (%)", min:30, max:100, step:5, help:"Share of new jobs that genuinely reduce unemployment"},
+  {k:"borrow", label:"Share financed by borrowing (%)", min:0, max:100, step:5, help:"The rest comes from existing revenue or reallocation"},
+  {k:"adj",    label:"Local cost adjustment (0 to 1)", min:0, max:1, step:0.1, help:"A job costs less to fund where wages are low. Jobs per US$1m are scaled by (reference / GDP per worker) raised to this power. 0 = off, 1 = fully proportional"},
+  {k:"ref",    label:"Reference GDP per worker (US$)", min:2000, max:50000, step:500, help:"The GDP per worker at which the generic jobs-per-US$1m figures apply. Raise it to make jobs cheaper everywhere, lower it to make them dearer. Only matters if the adjustment above is above 0"}
+];
+
+var state = {};
+var shares = CHANNELS.map(function(c){return c.share;});
+var params = CHANNELS.map(function(c){return {jobs:c.jobs,ind:c.ind,ret:c.ret,mult:c.mult,rho:c.rho};});
+var progDefaults = {budget:2, years:10, ramp:2, cap:55, add:80, borrow:60, adj:0.6, ref:10000};
+var inputs = {}; // key -> {range, num}
+
+function $(id){return document.getElementById(id);}
+
+/* ---------- build controls ---------- */
+function buildFields(container, fields){
+  fields.forEach(function(f){
+    var d = document.createElement("div"); d.className = "field";
+    d.innerHTML = '<label>'+f.label+'<small>'+(f.help||'')+'</small></label>'+
+      '<div class="pair"><input type="range" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'"><input type="number" step="'+f.step+'"></div>';
+    container.appendChild(d);
+    var r = d.querySelector("input[type=range]"), n = d.querySelector("input[type=number]");
+    inputs[f.k] = {range:r, num:n};
+    r.addEventListener("input", function(){ n.value = r.value; state[f.k] = parseFloat(r.value); render(); });
+    n.addEventListener("input", function(){
+      var v = parseFloat(n.value);
+      if(isNaN(v)) return;
+      state[f.k] = v; r.value = v; render();
+    });
+  });
+}
+function setField(k, v){
+  state[k] = v;
+  inputs[k].range.value = v; inputs[k].num.value = v;
+}
+
+var allocPct = [];
+function buildAlloc(){
+  var c = $("allocFields");
+  CHANNELS.forEach(function(ch, i){
+    var row = document.createElement("div"); row.className = "alloc";
+    row.innerHTML = '<div><div><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+ch.color+';margin-right:6px"></i>'+ch.name+'</div>'+
+      '<input type="range" min="0" max="100" step="5" value="'+shares[i]+'"></div><span class="pct"></span>';
+    c.appendChild(row);
+    allocPct.push(row.querySelector(".pct"));
+    row.querySelector("input").addEventListener("input", function(e){ shares[i] = parseFloat(e.target.value); render(); });
+    row.querySelector("input").dataset.idx = i;
+  });
+}
+
+function buildAdv(){
+  var t = $("advTable");
+  var html = "<tr><th>Channel</th><th>Direct jobs per US$1m</th><th>Indirect jobs per direct</th><th>Retention of jobs (0–1)</th><th>GDP multiplier</th><th>Lasting annual return</th></tr>";
+  CHANNELS.forEach(function(c,i){
+    html += "<tr><td>"+c.name+"</td>"+
+      ["jobs","ind","ret","mult","rho"].map(function(p){
+        return '<td><input type="number" step="0.01" data-i="'+i+'" data-p="'+p+'" value="'+params[i][p]+'"></td>';
+      }).join("")+"</tr>";
+  });
+  t.innerHTML = html;
+  t.addEventListener("input", function(e){
+    var el = e.target; if(!el.dataset.p) return;
+    var v = parseFloat(el.value); if(isNaN(v)) return;
+    params[+el.dataset.i][el.dataset.p] = v; render();
+  });
+  $("resetAdv").addEventListener("click", function(){
+    CHANNELS.forEach(function(c,i){ params[i] = {jobs:c.jobs,ind:c.ind,ret:c.ret,mult:c.mult,rho:c.rho}; });
+    buildAdvValues(); render();
+  });
+}
+function buildAdvValues(){
+  var els = $("advTable").querySelectorAll("input");
+  els.forEach(function(el){ el.value = params[+el.dataset.i][el.dataset.p]; });
+}
+
+function applyPreset(key){
+  var p = PRESETS[key];
+  ["lf","u","gdp","g","lfg","el","tax","intr"].forEach(function(k){ setField(k, p[k]); });
+  setField("cap", p.cap);
+  var DQ={A:["Data quality: national survey","#1b7f3b","Unemployment comes from a national statistics office survey (growth and GDP may be institutional)."],B:["Data quality: institutional or modelled","#9a6700","Mostly IMF, World Bank, AfDB or ILO-modelled figures, or a survey I could not fully verify."],X:null,C:["Data quality: placeholder","#b42318","The unemployment rate or labour force is largely my stand-in. Replace before relying on results."]}[p.dq||"X"]||["","#000",""];
+  var bd=$("dqBadge");bd.innerHTML="";if(DQ[0]){var sp=document.createElement("span");sp.textContent=DQ[0];sp.title=DQ[2];sp.style.cssText="display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;background:"+DQ[1];bd.appendChild(sp);}
+  $("presetNote").textContent = p.src || "Preset figures are rough, rounded placeholders. Replace them with the latest official statistics before using results.";
+  render();
+}
+
+/* ---------- the model ---------- */
+function run(){
+  var s = state, n = CHANNELS.length;
+  var tot = shares.reduce(function(a,b){return a+b;},0) || 1;
+  var w = shares.map(function(x){return x/tot;});
+  var gdpPW = s.gdp/s.lf*1000; // US$ of GDP per labour force member
+  var costFactor = Math.min(3, Math.max(0.5, Math.pow(s.ref/gdpPW, s.adj)));
+  var g = s.g/100, lfg = s.lfg/100, cap = s.cap/100, add = s.add/100, tax = s.tax/100, ir = s.intr/100, bor = s.borrow/100;
+
+  var r = {costFactor:costFactor,gdpPW:gdpPW,gdpB:[],gdpP:[],gB:[],gP:[],uB:[],uP:[],jobs:[],spend:[],addDebt:[],debtGdp:[],extra:[],stock:[],LF:[],EB:[],EP:[]};
+  var stock = new Array(n).fill(0), cum = new Array(n).fill(0);
+  var addDebt = 0;
+
+  for(var t=0;t<=H;t++){
+    var gdpB = s.gdp*Math.pow(1+g,t);
+    var LF = s.lf*Math.pow(1+lfg,t);
+    var EB = t===0 ? s.lf*(1-s.u/100) : r.EB[t-1]*(1+s.el*g);
+
+    var active = t>=1 && t<=s.years;
+    var ramp = active ? Math.min(1, t/s.ramp) : 0;
+    var spendT = 0, extra = 0, newStock = new Array(n).fill(0);
+    for(var i=0;i<n;i++){
+      var p = params[i];
+      var sp = active ? (s.budget/100)*gdpB*w[i]*ramp : 0; // US$ bn
+      spendT += sp;
+      var newJobs = sp*1000*p.jobs*costFactor*cap*(1+p.ind)/1e6;      // millions of jobs
+      stock[i] = p.ret*stock[i] + newJobs;
+      newStock[i] = stock[i];
+      extra += cap*(p.mult*sp + p.rho*cum[i]);              // US$ bn
+      cum[i] += sp;
+    }
+    var jobsT = stock.reduce(function(a,b){return a+b;},0)*add;
+    var EP = EB + jobsT;
+
+    var gdpP = gdpB + extra;
+    var net = spendT - tax*extra;
+    addDebt = addDebt*(1+ir) + bor*net;
+
+    r.gdpB.push(gdpB); r.gdpP.push(gdpP); r.LF.push(LF); r.EB.push(EB); r.EP.push(EP);
+    r.uB.push(Math.max(2, 100*(1-Math.min(EB,LF)/LF)));
+    r.uP.push(Math.max(2, 100*(1-Math.min(EP,LF)/LF)));
+    r.jobs.push(jobsT); r.spend.push(spendT); r.extra.push(extra);
+    r.addDebt.push(addDebt); r.debtGdp.push(100*addDebt/gdpP);
+    r.stock.push(newStock.map(function(x){return x*add;}));
+    r.gB.push(t===0 ? null : 100*(gdpB/r.gdpB[t-1]-1));
+    r.gP.push(t===0 ? null : 100*(gdpP/r.gdpP[t-1]-1));
+  }
+  return r;
+}
+
+/* ---------- formatting ---------- */
+function fmtJobs(m){
+  if(Math.abs(m) < 1) return Math.round(m*1000).toLocaleString("en")+"k";
+  return m.toFixed(2)+"m";
+}
+function f1(x){return x.toFixed(1);}
+
+/* ---------- charts ---------- */
+function lineChart(el, series, yFmt){
+  var W=620,Hh=260,pl=46,pr=16,pt=16,pb=30;
+  var all=[]; series.forEach(function(s){ s.v.forEach(function(x){ if(x!==null) all.push(x); }); });
+  var mn=Math.min.apply(null,all), mx=Math.max.apply(null,all);
+  var pad=(mx-mn)*0.15||1; mn-=pad; mx+=pad;
+  var steps=5;
+  function X(t){ return pl + (W-pl-pr)*t/H; }
+  function Y(v){ return pt + (Hh-pt-pb)*(1-(v-mn)/(mx-mn)); }
+  var out = '<svg viewBox="0 0 '+W+' '+Hh+'" role="img">';
+  for(var i=0;i<=steps;i++){
+    var v = mn+(mx-mn)*i/steps, y=Y(v);
+    out += '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#e6e4dc"/>';
+    out += '<text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5f6b73">'+yFmt(v)+'</text>';
+  }
+  for(var t=0;t<=H;t+=2){
+    out += '<text x="'+X(t)+'" y="'+(Hh-10)+'" text-anchor="middle" font-size="11" fill="#5f6b73">Yr '+t+'</text>';
+  }
+  series.forEach(function(s, si){
+    var d="", started=false;
+    s.v.forEach(function(val,t){
+      if(val===null) return;
+      d += (started?"L":"M")+X(t).toFixed(1)+" "+Y(val).toFixed(1)+" "; started=true;
+    });
+    out += '<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="'+(si===0?2:2.8)+'" '+(s.dash?'stroke-dasharray="6 4"':'')+' stroke-linejoin="round"/>';
+    var last = s.v[H];
+    out += '<text x="'+(X(H)-4)+'" y="'+(Y(last)+(si===0?16:-8))+'" text-anchor="end" font-size="12" font-weight="700" fill="'+s.c+'">'+yFmt(last)+'</text>';
+  });
+  out += '</svg><div class="legend">'+series.map(function(s){
+    return '<span><i style="background:'+s.c+'"></i>'+s.n+'</span>';
+  }).join("")+'</div>';
+  el.innerHTML = out;
+}
+
+/* ---------- render ---------- */
+var lastRes = null;
+function render(){
+  var tot = shares.reduce(function(a,b){return a+b;},0) || 1;
+  var barHtml = "";
+  shares.forEach(function(x,i){
+    var pct = 100*x/tot;
+    allocPct[i].textContent = Math.round(pct)+"%";
+    barHtml += '<div style="width:'+pct+'%;background:'+CHANNELS[i].color+'"></div>';
+  });
+  $("allocBar").innerHTML = barHtml;
+
+  var r = run(); lastRes = r;
+  var s = state;
+
+  var uB = r.uB[H], uP = r.uP[H];
+  var gCagrB = 100*(Math.pow(r.gdpB[H]/r.gdpB[0],1/H)-1);
+  var gCagrP = 100*(Math.pow(r.gdpP[H]/r.gdpP[0],1/H)-1);
+  var jobsEnd = r.jobs[H];
+  var spendCum = r.spend.reduce(function(a,b){return a+b;},0);
+  var lastActive = Math.min(s.years, H);
+  var costPerJob = r.jobs[lastActive] > 0 ? r.spend[lastActive]*1e9/(r.jobs[lastActive]*1e6) : null;
+  var debt = r.debtGdp[H];
+
+  var kp = [
+    {l:"Unemployment, year 10", v:f1(uP)+"%", s:"vs "+f1(uB)+"% with no programme ("+(uB-uP>=0?"−":"+")+f1(Math.abs(uB-uP))+" pts)", c:(uB-uP>0.05?"good":"")},
+    {l:"Average GDP growth", v:f1(gCagrP)+"%", s:"vs "+f1(gCagrB)+"% baseline ("+(gCagrP-gCagrB>=0?"+":"")+f1(gCagrP-gCagrB)+" pts a year)", c:(gCagrP-gCagrB>0.05?"good":"")},
+    {l:"Extra jobs supported, year 10", v:fmtJobs(jobsEnd), s:"after additionality; "+(100*jobsEnd/r.LF[H]).toFixed(1)+"% of the labour force", c:""},
+    {l:"Spend per job supported", v:costPerJob===null?"–":"US$"+Math.round(costPerJob).toLocaleString("en"), s:"annual programme spend ÷ jobs, last spending year", c:""},
+    {l:"Jobs per US$1m vs generic", v:"×"+r.costFactor.toFixed(2), s:"GDP per worker US$"+Math.round(r.gdpPW).toLocaleString("en")+"; lower wages mean more jobs per dollar", c:""},
+    {l:"Total programme spend", v:"US$"+spendCum.toFixed(1)+"bn", s:"over "+Math.min(s.years,H)+" years", c:""},
+    {l:"Extra public debt, year 10", v:"+"+f1(debt)+"% of GDP", s:"programme's own added debt, after tax recouped", c:(debt>15?"warn":"")}
+  ];
+  $("kpis").innerHTML = kp.map(function(k){
+    return '<div class="kpi '+k.c+'"><div class="l">'+k.l+'</div><div class="v">'+k.v+'</div><div class="s">'+k.s+'</div></div>';
+  }).join("");
+
+  lineChart($("chartU"), [
+    {n:"No programme", v:r.uB, c:"#7b848b", dash:true},
+    {n:"With programme", v:r.uP, c:"#0f766e"}
+  ], function(v){return v.toFixed(0)+"%";});
+  lineChart($("chartG"), [
+    {n:"No programme", v:r.gB, c:"#7b848b", dash:true},
+    {n:"With programme", v:r.gP, c:"#0f766e"}
+  ], function(v){return v.toFixed(1)+"%";});
+
+  var st = r.stock[H], stTot = st.reduce(function(a,b){return a+b;},0) || 1;
+  $("jobBar").innerHTML = st.map(function(x,i){return '<div style="width:'+(100*x/stTot)+'%;background:'+CHANNELS[i].color+'"></div>';}).join("");
+  $("jobLegend").innerHTML = st.map(function(x,i){
+    return '<span><i style="background:'+CHANNELS[i].color+'"></i>'+CHANNELS[i].name.split(" (")[0]+': '+fmtJobs(x)+'</span>';
+  }).join("");
+
+  var rows = '<tr><th>Year</th><th>Growth: no prog.</th><th>Growth: with prog.</th><th>Unemp.: no prog.</th><th>Unemp.: with prog.</th><th>Extra jobs</th><th>Spend US$bn</th><th>Added debt % GDP</th></tr>';
+  for(var t=0;t<=H;t++){
+    rows += '<tr><td>'+t+'</td><td>'+(r.gB[t]===null?'–':f1(r.gB[t])+'%')+'</td><td>'+(r.gP[t]===null?'–':f1(r.gP[t])+'%')+'</td><td>'+f1(r.uB[t])+'%</td><td>'+f1(r.uP[t])+'%</td><td>'+fmtJobs(r.jobs[t])+'</td><td>'+r.spend[t].toFixed(2)+'</td><td>'+f1(r.debtGdp[t])+'%</td></tr>';
+  }
+  $("yearTable").innerHTML = rows;
+}
+
+$("copyCsv").addEventListener("click", function(){
+  var r = lastRes; if(!r) return;
+  var lines = ["year,growth_baseline_pct,growth_programme_pct,unemployment_baseline_pct,unemployment_programme_pct,extra_jobs_millions,spend_usd_bn,added_debt_pct_gdp"];
+  for(var t=0;t<=H;t++){
+    lines.push([t, r.gB[t]===null?"":r.gB[t].toFixed(2), r.gP[t]===null?"":r.gP[t].toFixed(2), r.uB[t].toFixed(2), r.uP[t].toFixed(2), r.jobs[t].toFixed(4), r.spend[t].toFixed(3), r.debtGdp[t].toFixed(2)].join(","));
+  }
+  var msg = $("copyMsg");
+  try{
+    navigator.clipboard.writeText(lines.join("\n")).then(function(){ msg.textContent="Copied."; }, function(){ msg.textContent="Copy was blocked by your browser."; });
+  }catch(e){ msg.textContent="Copy was blocked by your browser."; }
+});
+
+/* ---------- init ---------- */
+var sel = $("preset");
+Object.keys(PRESETS).filter(function(k){return k!=="custom";}).sort(function(a,b){
+  return PRESETS[a].name.localeCompare(PRESETS[b].name);
+}).concat(["custom"]).forEach(function(k){
+  var o = document.createElement("option"); o.value = k; var tg={A:"\u25CF Survey",B:"\u25D0 Institutional",C:"\u25CB Placeholder"}[PRESETS[k].dq]; o.textContent = PRESETS[k].name + (tg?"  \u2014  "+tg:""); sel.appendChild(o);
+});
+buildFields($("countryFields"), COUNTRY_FIELDS);
+buildFields($("progFields"), PROG_FIELDS);
+buildAlloc();
+buildAdv();
+Object.keys(progDefaults).forEach(function(k){ setField(k, progDefaults[k]); });
+sel.addEventListener("change", function(){ applyPreset(sel.value); });
+sel.value = "za";
+applyPreset("za");
+})();
+</script>
+</body>
+</html>
