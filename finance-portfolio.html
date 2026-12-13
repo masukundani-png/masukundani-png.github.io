@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSE portfolio construction | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Equal weight versus minimum variance, maximum return-to-risk and inverse volatility on twelve JSE shares, tested on unseen data.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JSE portfolio construction | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Equal weight versus minimum variance, maximum return-to-risk and inverse volatility on twelve JSE shares, tested on unseen data.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-portfolio.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Portfolio construction</p>
+    <h1>Does a smarter mix of JSE shares beat holding equal amounts?</h1>
+    <p class="summary">Portfolio analysis of twelve large JSE shares, built with AI assistance. Four allocation methods are tested on 1,746 days of unseen data. Not investment advice.</p>
+    <p class="note">Data: Yahoo Finance daily prices to 11 December 2026. The share list was chosen today, which flatters every strategy.</p>
+        <div class="links"><a href="models/portfolio/portfolio.py">Python model</a><a href="models/portfolio/results.json">Results (JSON)</a><a href="models/portfolio/data/adjusted_closes.csv">Cleaned prices (CSV)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Recommendation</h2>
+      <p>Start with equal weights. Over 1,746 trading days that the optimisers had never seen, equal weight earned the best return per unit of risk (0.76, narrowly ahead of 0.75 for minimum variance) and grew R1 to R2.94, ahead of every optimised portfolio (R2.49 to R2.54). The one case for optimising is risk reduction: minimum variance cut volatility from 22.2% to 18.8% and the worst peak-to-trough fall from -45% to -38%, at a cost in growth. Maximum return-to-risk is the one to avoid.</p>
+      <h2 class="memo">The question</h2>
+      <p>Given twelve large JSE shares, does a mathematically optimised portfolio beat simply holding equal amounts of each? Optimisers promise the best mix, but they rely on past returns and correlations that may not repeat, so the answer needs a test on data they have not seen.</p>
+      <h2 class="memo">Method</h2>
+      <ul class="bullets"><li><strong>Shares:</strong> Naspers, Standard Bank, FirstRand, Capitec, MTN, Shoprite, Sasol, Anglo American, BAT, Sanlam, Impala Platinum, Gold Fields. Daily prices with dividends included, 2016-12-01 to 2026-12-11.</li><li><strong>Walk-forward test:</strong> every quarter, each method looks at the previous three years only, picks weights, then holds them for the next quarter. That gives 28 rebalances from 2019-12-13.</li><li><strong>Methods:</strong> equal weight; minimum variance (smallest risk, no share above 20%); maximum return-to-risk (best past return per unit of volatility, no share above 25%); inverse volatility (steadier shares get more).</li><li><strong>Rules:</strong> no short selling, no borrowing, 0.25% cost per rand traded (my assumption).</li><li><strong>Benchmark:</strong> the Satrix 40 ETF, a tradable stand-in for the JSE Top 40.</li></ul>
+      <figure class="chart"><img src="images/portfolio-frontier.png" alt="Scatter of annual return against volatility for twelve JSE shares with the efficient frontier curve, and points for the equal-weight, minimum-variance and maximum return-to-risk portfolios." loading="lazy"><figcaption>In hindsight, over the whole period, the frontier shows what optimisation can reach. Equal weight sits inside it.</figcaption></figure>
+      <p>The shares are far from identical: annual volatility ranges from 26% (BAT) to 60% (Sasol), and the average pairwise correlation of daily returns is 0.23, so there is room to diversify.</p>
+      <h2 class="memo">Results on unseen data</h2>
+      <p>Return is the compound annual growth rate after costs. "Return / risk" divides it by annual volatility; it is not a Sharpe ratio, since I had no risk-free rate to subtract.</p>
+      <div class="table"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Return</th><th scope="col">Volatility</th><th scope="col">Return / risk</th><th scope="col">Worst fall</th><th scope="col">R1 became</th><th scope="col">Bought and sold each quarter</th></tr></thead><tbody><tr><th scope="row">Equal weight</th><td>16.8%</td><td>22.2%</td><td>0.76</td><td>-45%</td><td>R2.94</td><td>13%</td></tr><tr><th scope="row">Minimum variance</th><td>14.1%</td><td>18.8%</td><td>0.75</td><td>-38%</td><td>R2.49</td><td>16%</td></tr><tr><th scope="row">Maximum return-to-risk</th><td>14.4%</td><td>25.6%</td><td>0.56</td><td>-45%</td><td>R2.54</td><td>39%</td></tr><tr><th scope="row">Inverse volatility</th><td>14.3%</td><td>20.6%</td><td>0.69</td><td>-44%</td><td>R2.52</td><td>11%</td></tr><tr><th scope="row">Benchmark: Satrix 40</th><td>10.9%</td><td>20.1%</td><td>0.54</td><td>-34%</td><td>R2.05</td><td>n/a</td></tr></tbody></table></div>
+      <figure class="chart"><img src="images/portfolio-growth.png" alt="Growth of one rand from 2019 to 2026 for four portfolios and the Satrix 40 benchmark. Equal weight ends highest at about R2.94." loading="lazy"><figcaption>Growth of R1 after costs. All four portfolios ended above the benchmark.</figcaption></figure>
+      <h2 class="memo">Why optimisation disappointed</h2>
+      <p>The maximum return-to-risk portfolio looked excellent when first fitted: a return per unit of risk of 1.73 on its first three years of data. On unseen data it delivered 0.56. It chases whichever shares did best recently, so it concentrated in a handful (about 25% in its top pick at each rebalance), bought and sold 39% of the portfolio each quarter against 13% for equal weight, and the extra trading and concentration did not pay. Minimum variance depends only on risk estimates, which are far more stable than return estimates, and it held up (0.75).</p>
+      <h2 class="memo">Weights today</h2>
+      <p>What each method would hold now, using the last three years of prices:</p>
+      <div class="table"><table><thead><tr><th scope="col">Share</th><th scope="col">Equal</th><th scope="col">Min. variance</th><th scope="col">Max. return / risk</th><th scope="col">Inverse vol.</th></tr></thead><tbody><tr><th scope="row">Naspers</th><td>8%</td><td>11%</td><td>1%</td><td>7%</td></tr><tr><th scope="row">Standard Bank</th><td>8%</td><td>5%</td><td>0%</td><td>11%</td></tr><tr><th scope="row">FirstRand</th><td>8%</td><td>4%</td><td>0%</td><td>10%</td></tr><tr><th scope="row">Capitec</th><td>8%</td><td>14%</td><td>25%</td><td>11%</td></tr><tr><th scope="row">MTN</th><td>8%</td><td>5%</td><td>16%</td><td>7%</td></tr><tr><th scope="row">Shoprite</th><td>8%</td><td>20%</td><td>13%</td><td>11%</td></tr><tr><th scope="row">Sasol</th><td>8%</td><td>5%</td><td>2%</td><td>5%</td></tr><tr><th scope="row">Anglo American</th><td>8%</td><td>6%</td><td>5%</td><td>7%</td></tr><tr><th scope="row">BAT</th><td>8%</td><td>20%</td><td>25%</td><td>11%</td></tr><tr><th scope="row">Sanlam</th><td>8%</td><td>5%</td><td>0%</td><td>10%</td></tr><tr><th scope="row">Impala Platinum</th><td>8%</td><td>0%</td><td>1%</td><td>4%</td></tr><tr><th scope="row">Gold Fields</th><td>8%</td><td>5%</td><td>11%</td><td>5%</td></tr></tbody></table></div>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>A longer test through more than one market cycle, or a different set of shares, where optimisation wins.</li><li>An investor who cares most about avoiding a deep fall: minimum variance would then deserve its place.</li><li>Better return forecasts than raw history. The maximum return-to-risk method is only as good as those.</li></ul>
+      <p><strong>Limitations. </strong>I picked well-known large shares today, so the set favours companies that did well enough to stay large: every strategy is flattered against the index. The out-of-sample test covers about 6.9 years, including the March 2020 crash and a strong gold and platinum run, with only 28 rebalances. Costs are assumed. Taxes, fund fees and dealing limits are ignored. Three isolated bad prices in the Yahoo data (one each for Standard Bank, Sanlam and the Satrix 40, where the price was about 100 times too low for a day) were removed. Not investment advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>
