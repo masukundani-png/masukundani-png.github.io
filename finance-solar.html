@@ -11,19 +11,43 @@
   <meta property="og:url" content="https://masukundani-png.github.io/finance-solar.html">
   <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <header class="sub">
-    <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
     <p class="eyebrow">Project appraisal</p>
     <h1>Should a business invest E7.5 million in 500 kWp of solar?</h1>
     <p class="summary">Portfolio analysis from public information, dated 13 December 2026, built with AI assistance. Not investment or lending advice.</p>
     <p class="note">Unverified inputs: the E1.90/kWh tariff and E15,000 per kWp installed cost are my estimates, not a bill or a quote.</p>
-    <nav aria-label="Downloads"><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/01_Solar_Project_Appraisal/Solar_Appraisal_Model.xlsx">Excel model</a><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/01_Solar_Project_Appraisal/1%20Solar%20appraisal%20memo.docx">Word memo</a><a href="https://github.com/masukundani-png/finance-portfolio">Source code</a></nav>
-  </header>
+        <div class="links"><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/01_Solar_Project_Appraisal/Solar_Appraisal_Model.xlsx">Excel model</a><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/01_Solar_Project_Appraisal/1%20Solar%20appraisal%20memo.docx">Word memo</a><a href="https://github.com/masukundani-png/finance-portfolio">Source code</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
 
-  <main>
+
     <section>
       <h2 class="memo">Recommendation</h2>
       <p>Proceed to firm quotes and a site study, but do not sign yet. The base case is worth E5.5 million more than it costs (NPV), returns 20% against a discount rate of 11.1%, and pays back in about 5.2 years. The result rests on an estimated tariff, so twelve months of actual electricity bills come first.</p>
@@ -41,11 +65,14 @@
       <p>A measured avoided tariff below about E1.20, self-use well under 70%, or quotes above E18,000 per kWp would each call for a smaller system. Review once bills and quotes are in hand.</p>
       <p><strong>Limitations. </strong>Demand-charge savings and battery storage are not modelled. The tariff estimate is built from 2024/25 time-of-use rates and later average increases; sources are listed in the model.</p>
     </section>
+  </div></div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
-    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
   </footer>
 </body>
 </html>

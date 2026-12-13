@@ -84,9 +84,14 @@ A browser game that teaches students to use the Moodle learning platform through
 
 ## Maintaining this site
 
-Static HTML and CSS with no build step. GitHub Pages publishes from `main`.
+Static HTML, CSS and one small script, with no build step and no dependencies. GitHub Pages publishes from `main`.
 
-- `index.html`, `projects.html`, `prompt-engineering.html`: content
-- `styles.css`: styling
+- `index.html`: home page (hero, profile, experience, case-study index, research, skills, credentials, contact)
+- `projects.html`: case studies (overview, problem, role, solution, results, tools) and the smaller projects with instructions
+- `finance*.html`, `prompt-engineering.html`: memo and article pages
+- `africa-jobs-model/`: a self-contained interactive model with its own styles
+- `styles.css`: the whole theme. Colours and fonts are at the top in `:root`
+- `assets/site.js`: mobile menu toggle. Pages work without it
+- `fonts/`: self-hosted Newsreader and Inter (SIL Open Font License, see `fonts/LICENSE.txt`)
 - `images/`: screenshots. Use demo data only and remove names, student numbers and other personal data first.
 - **CV:** replace `Khumbulani_Masuku_CV.pdf`. Keep it a public version without referees, phone numbers, ID details or date of birth.

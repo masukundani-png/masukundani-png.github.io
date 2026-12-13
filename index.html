@@ -19,152 +19,229 @@
   <meta name="twitter:image" content="https://masukundani-png.github.io/images/preview.png">
   <meta name="twitter:image:alt" content="Khumbulani Lindani Masuku, Project Manager | Finance &amp; Operations | Data &amp; BI Reporting">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body class="home">
-  <header class="hero">
-    <div>
-    <p class="eyebrow">Project Manager | Finance &amp; Operations | Data &amp; BI Reporting</p>
-    <h1>Khumbulani Lindani Masuku</h1>
-    <p class="meta">Johannesburg, South Africa / Lozitha, Eswatini</p>
-    <p class="summary">Project manager and finance professional with an MCom in Investment Management and 9+ years of programme delivery experience at the University of Johannesburg. Experienced in managing multi-million-rand budgets, large-scale hardware logistics for 9,000+ students, and automated BI reporting systems.</p>
-    <ul class="stats" aria-label="Key results">
-      <li><strong>9,000+</strong> students</li>
-      <li><strong>18%</strong> lower logistics costs</li>
-      <li><strong>about 30 hours</strong> saved a month</li>
-      <li><strong>25%</strong> faster procurement turnaround</li>
-    </ul>
-    <nav class="home" aria-label="Contact and pages">
-      <a class="btn" href="./Khumbulani_Masuku_CV.pdf" download>Download CV</a>
-      <a class="btn" href="mailto:masukundani@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a>
-      <a href="projects.html">Projects</a>
-      <a href="finance.html">Finance projects</a>
-      <a href="prompt-engineering.html">Prompt engineering</a>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
     </div>
-    <figure class="portrait">
-      <img src="images/portrait.webp" alt="Cartoon caricature of Khumbulani Lindani Masuku seated in a green armchair" width="640" height="640">
-    </figure>
   </header>
 
-  <main>
-    <section aria-labelledby="journey">
-      <p class="eyebrow">Story</p>
-      <h2 id="journey">Career Journey</h2>
-      <ol class="timeline">
-        <li><span>Economics</span><strong>2016</strong><p>BCom in Economics and Econometrics, University of Johannesburg.</p></li>
-        <li><span>Programme delivery</span><strong>2017</strong><p>Project Manager, NSFAS Laptop Distribution Programme.</p></li>
-        <li><span>Research</span><strong>2022</strong><p>MCom in Investment Management and a paper in the Journal of Capital Markets Studies.</p></li>
-        <li><span>Governance</span><strong>2025</strong><p>GRC Specialist contract at Wired Speed Systems.</p></li>
-      </ol>
-    </section>
-
-    <section aria-labelledby="work">
-      <p class="eyebrow">Experience</p>
-      <h2 id="work">Selected Work and Case Studies</h2>
-      <article>
-        <h3>Large-Scale Device Allocation and Live BI Tracking</h3>
-        <p class="meta">Project Manager, NSFAS Laptop Distribution Programme, University of Johannesburg, 2017 to present</p>
-        <dl>
-        <dt>Context</dt>
-        <dd>Managed allocation, delivery and validation registers for 9,000+ students across multiple sites while supervising a team of 3 to 5 staff.</dd>
-        <dt>Action</dt>
-        <dd>Designed live Power BI dashboards connected to SharePoint, Power Automate and Power Apps for real-time stock, exception and delivery tracking. Designed and helped code the device distribution system the programme uses.</dd>
-        <dt>Outcome</dt>
-        <dd>Reduced logistical costs by 18% through vendor engagement and operational optimisation, and established governance controls and procurement committee award submissions.</dd>
-        </dl>
-        <figure class="flow">
-          <ol>
-            <li>Supplier sourcing</li>
-            <li>RFQ</li>
-            <li>Quotation comparison</li>
-            <li>Committee presentation</li>
-            <li>Stock control</li>
-            <li class="control">
-              <p>Control: Exceptions and escalation</p>
-              <ol>
-                <li>Delivery tracking</li>
-                <li>Validation registers</li>
-              </ol>
-            </li>
-          </ol>
-          <figcaption>Device distribution process. Exceptions and escalation is the control across delivery and validation.</figcaption>
+  <main id="main">
+    <section class="hero" aria-labelledby="top">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Project Management | Finance &amp; Operations | Data &amp; Analytics</p>
+          <h1 id="top">Khumbulani Lindani <em>Masuku</em></h1>
+          <p class="intro">I run complex programmes, read the numbers behind them and build the tools that make both work better. Nine-plus years of programme delivery at the University of Johannesburg, an MCom in Investment Management and published quantitative research.</p>
+          <div class="actions">
+            <a class="btn primary" href="projects.html">View my work</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+          </div>
+          <p class="meta">Johannesburg, South Africa / Lozitha, Eswatini</p>
+        </div>
+        <figure class="portrait">
+          <img src="images/portrait.webp" alt="Cartoon caricature of Khumbulani Lindani Masuku seated in a green armchair" width="640" height="640">
         </figure>
-      </article>
-      <article>
-        <h3>Financial Reporting Automation and Procurement Controls</h3>
-        <p class="meta">Financial Administrator, TAU Programme, University of Johannesburg, 2018 to 2023</p>
-        <dl>
-        <dt>Context</dt>
-        <dd>Administered annual budgets exceeding R5 million across nine academic departments, covering reconciliations, invoicing, payroll support and audit records.</dd>
-        <dt>Action</dt>
-        <dd>Automated recurring financial reporting workflows using Excel Power Query.</dd>
-        <dt>Outcome</dt>
-        <dd>Saved about 30 hours per month in manual reporting and cut procurement turnaround time by 25%.</dd>
-        </dl>
-      </article>
-      <article>
-        <h3>Enterprise GRC Workflow and Risk Reporting</h3>
-        <p class="meta">GRC Specialist (Contract), Wired Speed Systems, December 2025 to January 2026</p>
-        <dl>
-        <dt>Context</dt>
-        <dd>Engaged public and private sector clients to assess control gaps and compliance obligations.</dd>
-        <dt>Action</dt>
-        <dd>Translated governance, risk and compliance frameworks into structured workflows, metrics and executive dashboards on the Corporater GRC platform.</dd>
-        </dl>
-      </article>
-      <article>
-        <h3>Published Quantitative Finance Research</h3>
-        <p class="meta">Academic publication, 2022</p>
-        <dl>
-        <dt>Paper</dt>
-        <dd><a href="https://doi.org/10.1108/JCMS-10-2021-0030"><cite>Technical trading rules' profitability and dynamic risk premiums of cryptocurrency exchange rates</cite></a>, with T. J. Gopane. <i>Journal of Capital Markets Studies</i>, Vol. 6 No. 1, pp. 6 to 32 (2022).</dd>
-        <dt>Focus</dt>
-        <dd>Empirical econometric analysis of dynamic risk premiums and algorithmic trading rule performance.</dd>
-        </dl>
-      </article>
-    </section>
-
-    <section aria-labelledby="projects">
-      <p class="eyebrow">Projects</p>
-      <h2 id="projects">Software and Data Projects</h2>
-      <p class="lead">I use these projects to practise turning business problems into working systems.</p>
-      <div class="grid">
-        <a href="projects.html#water-meter"><img src="images/water-meter.jpg" alt="" loading="lazy"><span>Water meter billing</span></a>
-        <a href="projects.html#thriftly"><img src="images/thriftly.jpg" alt="" loading="lazy"><span>Marketplace</span></a>
-        <a href="projects.html#brightleaf"><img src="images/brightleaf.jpg" alt="" loading="lazy"><span>Sales &amp; profitability analysis</span></a>
-        <a href="projects.html#petrol-outlook"><img src="images/petrol-outlook.jpg" alt="" loading="lazy"><span>Petrol price outlook</span></a>
-        <a href="africa-jobs-model/"><img src="images/africa-jobs-model.jpg" alt="" loading="lazy"><span>Africa jobs &amp; growth model</span></a>
-        <a href="projects.html#btc-ta-lab"><img src="images/btc-ta-lab.jpg" alt="" loading="lazy"><span>Bitcoin trading-rule lab</span></a>
       </div>
-      <p><a href="projects.html">All projects with instructions</a> | <a href="prompt-engineering.html">Prompt engineering</a></p>
-    </section>
-
-    <section class="skills" aria-labelledby="skills">
-      <p class="eyebrow">Skills</p>
-      <h2 id="skills">Core Tools and Competencies</h2>
-      <p><strong>BI &amp; Automation:</strong> Power BI, DAX, Power Query, Power Automate, Power Apps, SharePoint, Advanced Excel</p>
-      <p><strong>Governance &amp; Data:</strong> Corporater GRC, MySQL, R, Stata, SAS, SPSS</p>
-      <p><strong>Domain Expertise:</strong> Programme Delivery, RFQ &amp; Procurement Governance, Budget Administration, Audit Controls</p>
-    </section>
-
-    <section class="credentials" aria-labelledby="education">
-      <p class="eyebrow">Credentials</p>
-      <h2 id="education">Education and Credentials</h2>
-      <ul>
-        <li><strong>Master of Commerce (MCom) in Investment Management</strong>, University of Johannesburg (2022)</li>
-        <li><strong>Postgraduate Diploma in Financial Markets</strong>, University of Johannesburg (2017)</li>
-        <li><strong>Bachelor of Commerce (BCom) in Economics and Econometrics</strong>, University of Johannesburg (2016)</li>
-        <li><strong>Business Analysis A to Z Masterclass</strong>, Udemy (2026)</li>
-        <li><strong>Membership:</strong> Golden Key International Honour Society</li>
+      <ul class="metrics" aria-label="Key results">
+        <li><strong>9,000+</strong><span>students supported through laptop distribution</span></li>
+        <li><strong>18%</strong><span>lower logistics costs</span></li>
+        <li><strong>~30 hrs</strong><span>saved a month by automating reporting</span></li>
+        <li><strong>25%</strong><span>faster procurement turnaround</span></li>
       </ul>
+    </section>
+
+    <section class="section" aria-labelledby="profile">
+      <div class="wrap split">
+        <header>
+          <p class="kicker"><span class="num">01</span>Profile</p>
+          <h2 id="profile">Three things I do well</h2>
+        </header>
+        <ol class="pillars">
+          <li><span class="n">i.</span><div><h3>Manage complex projects</h3><p>Allocation, delivery and validation for 9,000+ students across multiple sites, with a team of 3 to 5, vendor engagement, multi-million-rand budgets and procurement committees.</p></div></li>
+          <li><span class="n">ii.</span><div><h3>Understand finance and research</h3><p>An MCom in Investment Management, a published paper on technical trading rules and cryptocurrency exchange rates, and PhD research in Finance under way.</p></div></li>
+          <li><span class="n">iii.</span><div><h3>Use technology on practical problems</h3><p>Live Power BI dashboards, Power Apps and SharePoint, Excel Power Query automation, and Python and SQL projects that turn messy operations into clear decisions.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="experience" aria-labelledby="work">
+      <div class="wrap split">
+        <header>
+          <p class="kicker"><span class="num">02</span>Experience</p>
+          <h2 id="work">A career built on delivery</h2>
+          <p>From economics and econometrics to programme management, financial administration and governance.</p>
+        </header>
+        <div>
+          <article class="role">
+            <div class="when"><strong>Project Manager</strong>NSFAS Laptop Distribution Programme, University of Johannesburg<br>2017 to present</div>
+            <div>
+              <h3>Large-scale device allocation and live BI tracking</h3>
+              <p class="story">I manage allocation, delivery and validation registers for 9,000+ students across multiple sites and supervise a team of 3 to 5 staff.</p>
+              <ul class="facts">
+                <li>Designed live Power BI dashboards connected to SharePoint, Power Automate and Power Apps for real-time stock, exception and delivery tracking.</li>
+                <li>Designed and helped code the device distribution system the programme uses.</li>
+                <li>Established governance controls and procurement committee award submissions, and engaged vendors to optimise operations.</li>
+              </ul>
+              <figure class="flow">
+                <ol>
+                  <li>Supplier sourcing</li>
+                  <li>RFQ</li>
+                  <li>Quotation comparison</li>
+                  <li>Committee presentation</li>
+                  <li>Stock control</li>
+                  <li class="control">
+                    <p>Control: Exceptions and escalation</p>
+                    <ol>
+                      <li>Delivery tracking</li>
+                      <li>Validation registers</li>
+                    </ol>
+                  </li>
+                </ol>
+                <figcaption>Device distribution process. Exceptions and escalation is the control across delivery and validation.</figcaption>
+              </figure>
+              <div class="result"><p><strong>18%</strong>lower logistics costs</p><p><strong>9,000+</strong>students supported</p></div>
+              <ul class="tags" aria-label="Focus areas"><li>Project management</li><li>Procurement &amp; supply chain</li><li>Stakeholder management</li><li>Digital transformation</li></ul>
+            </div>
+          </article>
+          <article class="role">
+            <div class="when"><strong>Financial Administrator</strong>TAU Programme, University of Johannesburg<br>2018 to 2023</div>
+            <div>
+              <h3>Financial reporting automation and procurement controls</h3>
+              <p class="story">I administered annual budgets exceeding R5 million across nine academic departments, covering reconciliations, invoicing, payroll support and audit records.</p>
+              <ul class="facts">
+                <li>Automated recurring financial reporting workflows using Excel Power Query.</li>
+              </ul>
+              <div class="result"><p><strong>~30 hrs</strong>saved a month in manual reporting</p><p><strong>25%</strong>faster procurement turnaround</p></div>
+              <ul class="tags" aria-label="Focus areas"><li>Financial administration</li><li>Operational improvement</li><li>Audit controls</li></ul>
+            </div>
+          </article>
+          <article class="role">
+            <div class="when"><strong>GRC Specialist (Contract)</strong>Wired Speed Systems<br>December 2025 to January 2026</div>
+            <div>
+              <h3>Enterprise GRC workflow and risk reporting</h3>
+              <p class="story">I engaged public and private sector clients to assess control gaps and compliance obligations.</p>
+              <ul class="facts">
+                <li>Translated governance, risk and compliance frameworks into structured workflows, metrics and executive dashboards on the Corporater GRC platform.</li>
+              </ul>
+              <ul class="tags" aria-label="Focus areas"><li>Governance, risk &amp; compliance</li><li>Stakeholder management</li><li>Digital transformation</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cases">
+      <div class="wrap split">
+        <header>
+          <p class="kicker"><span class="num">03</span>Case studies</p>
+          <h2 id="cases">Selected projects</h2>
+          <p>Each case study sets out the problem, my role, the solution and the results.</p>
+        </header>
+        <div>
+          <ol class="cases">
+            <li><a href="projects.html#laptop-distribution"><span class="n">01</span><div><h3>Student laptop distribution and procurement</h3><p>Allocation, procurement governance and live tracking for 9,000+ students.</p></div><span class="stat">18%<small>lower logistics costs</small></span></a></li>
+            <li><a href="projects.html#reporting-automation"><span class="n">02</span><div><h3>Financial reporting automation</h3><p>Excel Power Query workflows for budgets across nine departments.</p></div><span class="stat">~30 hrs<small>saved a month</small></span></a></li>
+            <li><a href="projects.html#bi-tracking"><span class="n">03</span><div><h3>Power BI, Power Apps and SharePoint tracking</h3><p>Real-time stock, exception and delivery tracking for the programme.</p></div><span class="stat">Live<small>stock and delivery view</small></span></a></li>
+            <li><a href="projects.html#brightleaf"><span class="n">04</span><div><h3>Sales and profitability analysis</h3><p>Four years of retail orders turned into sized recommendations (public dataset).</p></div><span class="stat">$135k<small>lost to deep discounts</small></span></a></li>
+            <li><a href="projects.html#btc-ta-lab"><span class="n">05</span><div><h3>Bitcoin trading-rule lab</h3><p>My published research turned into a tested, working toolkit.</p></div><span class="stat">24<small>rules tested</small></span></a></li>
+            <li><a href="projects.html#africa-jobs-model"><span class="n">06</span><div><h3>Africa jobs and growth model</h3><p>An interactive scenario tool covering 54 countries.</p></div><span class="stat">54<small>country presets</small></span></a></li>
+          </ol>
+          <p class="more"><a href="projects.html">All case studies and projects</a> &nbsp;|&nbsp; <a href="prompt-engineering.html">Prompt engineering</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="research" aria-labelledby="research-h">
+      <div class="wrap split">
+        <header>
+          <p class="kicker"><span class="num">04</span>Research</p>
+          <h2 id="research-h">Finance and quantitative research</h2>
+        </header>
+        <div>
+          <div class="paper">
+            <p class="kicker">Published 2022</p>
+            <h3><a href="https://doi.org/10.1108/JCMS-10-2021-0030">Technical trading rules' profitability and dynamic risk premiums of cryptocurrency exchange rates</a></h3>
+            <p>With T. J. Gopane. <cite>Journal of Capital Markets Studies</cite>, Vol. 6 No. 1, pp. 6 to 32. Empirical econometric analysis of dynamic risk premiums and algorithmic trading rule performance.</p>
+          </div>
+          <div class="research-grid">
+            <div><h4>Master's</h4><p>MCom in Investment Management, University of Johannesburg (2022).</p></div>
+            <div><h4>Doctoral</h4><p>PhD research in Finance, in progress.</p></div>
+            <div><h4>Interests</h4><p>Econometrics, panel data modelling and quantitative research.</p></div>
+          </div>
+          <p style="margin-top:2rem">Applied work: the <a href="projects.html#btc-ta-lab">Bitcoin trading-rule lab</a>, the <a href="projects.html#africa-jobs-model">Africa jobs and growth model</a> and four <a href="finance.html">finance memos with working models</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-h">
+      <div class="wrap split">
+        <header>
+          <p class="kicker"><span class="num">05</span>Skills</p>
+          <h2 id="skills-h">Tools and competencies</h2>
+        </header>
+        <div class="skillset">
+          <div><h3>Project management and operations</h3><p>Programme delivery, RFQ and procurement governance, supply chain coordination, vendor and stakeholder management, team supervision, governance, risk and compliance.</p><p class="tools">Corporater GRC</p></div>
+          <div><h3>Financial management and analysis</h3><p>Budget administration, reconciliations, invoicing, audit controls, investment management, project appraisal, credit risk, valuation and forecasting.</p><p class="tools">Advanced Excel</p></div>
+          <div><h3>Data analytics and visualisation</h3><p>Dashboards, KPI reporting and business-analysis case studies.</p><p class="tools">Power BI, DAX, Power Query, SQL, MySQL, Excel</p></div>
+          <div><h3>Programming and automation</h3><p>Workflow automation and working data tools.</p><p class="tools">Python, pandas, scikit-learn, Streamlit, Power Automate, Power Apps, SharePoint</p></div>
+          <div><h3>Research and econometrics</h3><p>Econometrics, panel data modelling, statistical modelling and quantitative research.</p><p class="tools">R, Stata, SAS, SPSS, statsmodels</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="education">
+      <div class="wrap split">
+        <header>
+          <p class="kicker"><span class="num">06</span>Credentials</p>
+          <h2 id="education">Education</h2>
+        </header>
+        <ul class="cred">
+          <li><span class="yr">In progress</span><div><strong>PhD in Finance</strong></div></li>
+          <li><span class="yr">2026</span><div><strong>Business Analysis A to Z Masterclass</strong><span class="sub">Udemy</span></div></li>
+          <li><span class="yr">2022</span><div><strong>Master of Commerce (MCom) in Investment Management</strong><span class="sub">University of Johannesburg</span></div></li>
+          <li><span class="yr">2017</span><div><strong>Postgraduate Diploma in Financial Markets</strong><span class="sub">University of Johannesburg</span></div></li>
+          <li><span class="yr">2016</span><div><strong>Bachelor of Commerce (BCom) in Economics and Econometrics</strong><span class="sub">University of Johannesburg</span></div></li>
+          <li><span class="yr">Member</span><div><strong>Golden Key International Honour Society</strong></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <p class="kicker">Contact</p>
+        <h2 id="contact-h">Let's talk about your <em>next programme</em></h2>
+        <p>For projects, roles or research conversations, email is the quickest way to reach me.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:masukundani@gmail.com">masukundani@gmail.com</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a>
+          <a class="btn ghost" href="./Khumbulani_Masuku_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
-    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
   </footer>
 </body>
 </html>

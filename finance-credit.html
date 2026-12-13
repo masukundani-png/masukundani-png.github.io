@@ -11,19 +11,43 @@
   <meta property="og:url" content="https://masukundani-png.github.io/finance-credit.html">
   <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <header class="sub">
-    <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
     <p class="eyebrow">Credit risk</p>
     <h1>Should we lend RCL FOODS R1 billion over five years?</h1>
     <p class="summary">Portfolio analysis from public information, dated 13 December 2026, built with AI assistance. Not investment or lending advice.</p>
     <p class="note">The R1 billion loan is hypothetical. Figures were read from the published statements by an automated tool and are not yet tied back by hand.</p>
-    <nav aria-label="Downloads"><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/02_RCL_Credit_and_Stress_Test/RCL_Credit_Model.xlsx">Excel model</a><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/02_RCL_Credit_and_Stress_Test/2%20RCL%20credit%20memo.docx">Word memo</a><a href="https://github.com/masukundani-png/finance-portfolio">Source code</a></nav>
-  </header>
+        <div class="links"><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/02_RCL_Credit_and_Stress_Test/RCL_Credit_Model.xlsx">Excel model</a><a href="https://github.com/masukundani-png/finance-portfolio/raw/main/02_RCL_Credit_and_Stress_Test/2%20RCL%20credit%20memo.docx">Word memo</a><a href="https://github.com/masukundani-png/finance-portfolio">Source code</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
 
-  <main>
+
     <section>
       <h2 class="memo">Recommendation</h2>
       <p>Approve with conditions, and do not offer a straight five-year repayment. The balance sheet is strong, but on FY2026 cash flow the company would cover only 0.80 times its debt payments after the new loan. Even with the two-year capital holiday proposed below, cover would be only about 1.03 times, which is why drawdown waits for better cash flow. Scorecard: 2.85 out of 5.</p>
@@ -44,11 +68,14 @@
       <p>Cash conversion back above 90% with firmer sugar import protection would support easing the conditions. A further fall in Sugar EBITDA with weak cash at the interim results would lead me to decline.</p>
       <p><strong>Limitations. </strong>The test applies one-year shocks and treats replacement capital spending as unavoidable. The loan is hypothetical. Figures should be tied to the published statements before use.</p>
     </section>
+  </div></div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
-    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
   </footer>
 </body>
 </html>

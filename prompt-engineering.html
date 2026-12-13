@@ -19,18 +19,43 @@
   <meta name="twitter:image" content="https://masukundani-png.github.io/images/preview.png">
   <meta name="twitter:image:alt" content="Khumbulani Lindani Masuku, Project Manager | Finance &amp; Operations | Data &amp; BI Reporting">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <header class="sub">
-    <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
-    <h1>Prompt <span class="grad">engineering</span></h1>
-    <p class="summary">A prompt is the instruction given to an AI model. A clear one makes the answer more predictable and easier to check. These are patterns I use, with what each rule is for.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <h1>Prompt engineering</h1>
+    <p class="summary">A prompt is the instruction given to an AI model. A clear one makes the answer more predictable and easier to check. These are patterns I use, with what each rule is for.</p>
+        
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+
     <section aria-labelledby="examples">
-      <h2 id="examples">Prompts in my <span class="grad">projects</span></h2>
+      <h2 id="examples">Prompts in my projects</h2>
       <article id="grounded">
         <h3>Answer only from the documents</h3>
         <p class="meta">Local Notebook: a private question-and-answer app over your own files</p>
@@ -56,7 +81,7 @@ Never guess; use null and low confidence when the image is blurry.</code></pre>
     </section>
 
     <section aria-labelledby="briefing">
-      <h2 id="briefing">Briefing an AI coding <span class="grad">assistant</span></h2>
+      <h2 id="briefing">Briefing an AI coding assistant</h2>
       <article>
         <p>A template for asking an assistant to build or fix something.</p>
         <pre class="wrap"><code>Goal: what should be true when you finish.
@@ -69,8 +94,8 @@ When finished: say what you verified and what you could not.</code></pre>
     </section>
 
     <section aria-labelledby="checklist">
-      <h2 id="checklist"><span class="grad">Checklist</span></h2>
-      <ul>
+      <h2 id="checklist">Checklist</h2>
+      <ul class="checklist">
         <li><strong>Be specific.</strong> State the task, the audience and the output format.</li>
         <li><strong>Give a way out.</strong> Tell the model what to do when it does not know.</li>
         <li><strong>Check in code.</strong> A prompt is a request, not a guarantee.</li>
@@ -78,11 +103,14 @@ When finished: say what you verified and what you could not.</code></pre>
         <li><strong>Protect data.</strong> Do not send secrets or personal information a task does not need.</li>
       </ul>
     </section>
+  </div></div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
-    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
   </footer>
 </body>
 </html>

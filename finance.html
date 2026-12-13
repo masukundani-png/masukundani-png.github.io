@@ -11,47 +11,50 @@
   <meta property="og:url" content="https://masukundani-png.github.io/finance.html">
   <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <header class="sub">
-    <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
-    <h1>Finance <span class="grad">Projects</span></h1>
-    <p class="summary">Four decisions, each with a short memo and a working model. Built with AI assistance from public information; not investment or lending advice. The <a href="https://github.com/masukundani-png/finance-portfolio">code, models and memos are public</a>.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section aria-label="Projects">
-      <article>
-        <p class="eyebrow">Project appraisal</p>
-        <h3><a href="finance-solar.html">Solar project appraisal</a></h3>
-        <p class="figure"><strong>19.9%</strong> project IRR, on an estimated tariff</p>
-        <p>Proceed to quotes and a site study before committing.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Credit risk</p>
-        <h3><a href="finance-credit.html">RCL FOODS credit and stress test</a></h3>
-        <p class="figure"><strong>0.80x</strong> debt service cover after a hypothetical loan</p>
-        <p>Lend only with conditions: low debt, weak FY2026 cash flow.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Equity valuation</p>
-        <h3><a href="finance-valuation.html">Nedbank Eswatini valuation</a></h3>
-        <p class="figure"><strong>E38</strong> estimated value per share, quoted E18</p>
-        <p>Conditional buy, only if the quoted price is confirmed.</p>
-      </article>
-      <article>
-        <p class="eyebrow">Forecasting</p>
-        <h3><a href="finance-forecast.html">Shoprite forecast and variance</a></h3>
-        <p class="figure"><strong>R16.9bn</strong> FY2027 operating profit budget</p>
-        <p>Hold margin near the FY2026 level.</p>
-      </article>
-    </section>
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <h1>Finance Projects</h1>
+    <p class="summary">Four decisions, each with a short memo and a working model. Built with AI assistance from public information; not investment or lending advice. The <a href="https://github.com/masukundani-png/finance-portfolio">code, models and memos are public</a>.</p>
+        
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+
+    <section class="listing"><ul class="finance-list"><li><a href="finance-solar.html"><div><p class="eyebrow">Project appraisal</p><h3>Solar project appraisal</h3><p>Proceed to quotes and a site study before committing.</p></div><p class="figure">19.9%<small>project IRR, on an estimated tariff</small></p></a></li><li><a href="finance-credit.html"><div><p class="eyebrow">Credit risk</p><h3>RCL FOODS credit and stress test</h3><p>Lend only with conditions: low debt, weak FY2026 cash flow.</p></div><p class="figure">0.80x<small>debt service cover after a hypothetical loan</small></p></a></li><li><a href="finance-valuation.html"><div><p class="eyebrow">Equity valuation</p><h3>Nedbank Eswatini valuation</h3><p>Conditional buy, only if the quoted price is confirmed.</p></div><p class="figure">E38<small>estimated value per share, quoted E18</small></p></a></li><li><a href="finance-forecast.html"><div><p class="eyebrow">Forecasting</p><h3>Shoprite forecast and variance</h3><p>Hold margin near the FY2026 level.</p></div><p class="figure">R16.9bn<small>FY2027 operating profit budget</small></p></a></li></ul></section>
+  </div></div>
   </main>
 
   <footer>
-    <p>&copy; 2026 Khumbulani Lindani Masuku</p>
-    <p><a href="mailto:masukundani@gmail.com">masukundani@gmail.com</a> <a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a></p>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
   </footer>
 </body>
 </html>
