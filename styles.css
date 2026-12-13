@@ -178,6 +178,7 @@ figcaption { color: var(--muted); font-size: .8125rem; margin-top: .75rem; max-w
 .contact h2 em { color: var(--gold); font-weight: 400; }
 .contact p { color: #C9CCD3; margin-top: 1.25rem; max-width: 46ch; }
 .contact .kicker { color: var(--gold); }
+.contact .phones { margin-top: 1rem; }
 .contact a:not(.btn) { color: var(--ivory); text-decoration-color: var(--gold); }
 .contact a:not(.btn):hover { color: var(--gold); }
 
