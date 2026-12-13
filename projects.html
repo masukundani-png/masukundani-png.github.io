@@ -25,7 +25,7 @@
   <header class="sub">
     <nav aria-label="Pages"><a href="./">Home</a><a href="projects.html">Projects</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></nav>
     <h1><span class="grad">Projects</span></h1>
-    <p class="summary">Personal and learning projects, built with AI coding assistants. I set the requirements, direct the work and check the results. Screenshots show demo or public data. Most source code is private, so ask me for a walkthrough. The sales analysis is public, with its code linked in its entry.</p>
+    <p class="summary">Personal and learning projects, built with AI coding assistants. I set the requirements, direct the work and check the results. Screenshots show demo or public data. Most source code is private, so ask me for a walkthrough. The sales analysis and the trading-rule lab are public, with their code linked in their entries.</p>
   </header>
 
   <main>
@@ -118,6 +118,21 @@
           <h4>How to use it</h4>
           <ol><li>Choose a country preset and check its data-quality label and source note.</li><li>Set the programme budget as a share of GDP and how it is split across infrastructure, public works, industry, skills and small business.</li><li>Read the unemployment and growth charts and the year-by-year table, and copy the table as CSV if needed.</li></ol>
           <p>It ignores inflation, exchange rates and crowding-out of private investment, so treat results as scenarios, not forecasts.</p>
+        </details>
+      </article>
+      <article id="btc-ta-lab">
+        <h3>Bitcoin trading-rule lab</h3>
+        <p class="meta">Python, pandas, statsmodels, Streamlit, GitHub Actions</p>
+        <p>A working toolkit built from <a href="https://doi.org/10.1108/JCMS-10-2021-0030">my published paper</a> on technical trading rules for Bitcoin. It tests 24 moving-average rules against buy-and-hold, adjusts for risk, corrects for testing 24 rules at once, checks them on unseen data with walk-forward tests, and fetches live prices. A daily GitHub Action opens an issue when the rules flip between bullish and bearish. 34 automated tests run on every push.</p>
+        <figure class="shot">
+          <img src="images/btc-ta-lab.jpg" alt="Dashboard walk-forward tab showing in-sample and out-of-sample Sharpe ratios and equity curves, on synthetic demo data" width="1280" height="800" loading="lazy">
+          <figcaption>Dashboard walk-forward tab on synthetic demo data, not market data</figcaption>
+        </figure>
+        <details>
+          <summary>Instructions</summary>
+          <h4>How to use it</h4>
+          <ol><li>Get the <a href="https://github.com/masukundani-png/btc-ta-lab">source code</a>, then run <code>pip install -e ".[app]"</code> and <code>streamlit run btcta/app.py</code>.</li><li>Choose live Yahoo Finance prices for BTC-AUD, BTC-EUR, BTC-JPY or BTC-ZAR, or upload your own CSV.</li><li>Compare the tabs: today's signals, per-rule tests, multiple-testing correction, walk-forward and backtest.</li></ol>
+          <p>It is a research tool, not investment advice. In-sample profits often disappear out of sample, which the walk-forward tab is built to show.</p>
         </details>
       </article>
       <article id="petrol-outlook">

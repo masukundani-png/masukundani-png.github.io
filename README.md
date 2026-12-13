@@ -40,6 +40,14 @@ A store prototype in English and siSwati with seller accounts, collection points
 
 ### Data and modelling
 
+#### Bitcoin trading-rule lab
+
+A working toolkit built from my published paper on technical trading rules for Bitcoin. It tests 24 moving-average rules against buy-and-hold, adjusts for risk, corrects for testing 24 rules at once, checks them with walk-forward tests, and fetches live prices. A daily GitHub Action opens an issue when the rules flip. Source: [btc-ta-lab](https://github.com/masukundani-png/btc-ta-lab).
+
+*Python, pandas, statsmodels, Streamlit, GitHub Actions*
+
+<img src="images/btc-ta-lab.jpg" alt="Dashboard walk-forward tab on synthetic demo data, not market data" width="600">
+
 #### Petrol price outlook
 
 A dashboard of the South African petrol price, its 12-month likely range and what R100 buys. It reports that the model does no better than assuming the price stays the same.
