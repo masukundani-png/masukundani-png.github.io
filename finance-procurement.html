@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buy or lease a laptop fleet | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Procurement cost-benefit: buying versus leasing 1,000 laptops, with a working Excel model, stress tests and a break-even lease charge.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Buy or lease a laptop fleet | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Procurement cost-benefit: buying versus leasing 1,000 laptops, with a working Excel model, stress tests and a break-even lease charge.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-procurement.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Procurement cost-benefit</p>
+    <h1>Should we buy or lease 1,000 laptops?</h1>
+    <p class="summary">Portfolio analysis of a four-year laptop fleet, built with AI assistance. A working Excel model compares the present-value cost of buying with leasing.</p>
+    <p class="note">Unverified inputs: every price, rate and percentage is my own assumption, not a quote or programme data.</p>
+        <div class="links"><a href="models/procurement/Procurement_Buy_vs_Lease_Model.xlsx">Excel model</a><a href="models/procurement/check_model.py">Check script</a><a href="models/procurement/build_model.py">Model builder</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Recommendation</h2>
+      <p>On these assumptions, buy. Buying costs R13.8 million in present-value terms against R16.2 million to lease, a saving of R2.4 million (15%). That is R4,447 a device a year to buy against R5,216 to lease. Leasing only wins if a supplier quotes below about <strong>R356 a device a month</strong>; the model assumes R420.</p>
+      <p>Before deciding, replace my placeholder inputs with real quotes. The workbook recalculates, and the sensitivity table shows how far the answer moves if prices or discount rates differ.</p>
+      <h2 class="memo">The decision</h2>
+      <p>A university or public body needs 1,000 laptops for 4 years of service. It can buy them outright and sell them at the end, or pay a monthly lease charge that includes warranty, support and repair. Both options carry the same logistics and imaging cost and the same rate of loss and theft (2% of the fleet a year).</p>
+      <h2 class="memo">Assumptions</h2>
+      <p>Every input is my own illustrative assumption. None is a supplier quote and none comes from a programme I have worked on. Prices exclude VAT.</p>
+      <div class="table"><table><thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead><tbody>
+        <tr><th scope="row">Fleet and term</th><td>1,000 devices, 4 years</td></tr>
+        <tr><th scope="row">Discount rate</th><td>11% a year</td></tr>
+        <tr><th scope="row">Purchase price</th><td>R12,500 a device</td></tr>
+        <tr><th scope="row">Resale value after 4 years</th><td>15% of the price</td></tr>
+        <tr><th scope="row">Support and repair under buy</th><td>1%, 3%, 5%, 6% of the price in years 1 to 4</td></tr>
+        <tr><th scope="row">Lease charge, all-in</th><td>R420 a device a month</td></tr>
+        <tr><th scope="row">Logistics and imaging; end-of-term disposal or return</th><td>R350 and R60 a device (both options)</td></tr>
+        <tr><th scope="row">Loss and theft</th><td>2% of the fleet a year; replaced at the purchase price when buying, at R2,500 when leasing</td></tr></tbody></table></div>
+      <h2 class="memo">Where the money goes</h2>
+      <figure class="chart"><img src="images/procurement-cost.png" alt="Bar chart of present-value cost: buying is R15.0 million gross and R13.8 million after resale; leasing is R16.2 million, almost all of it lease charges." loading="lazy"><figcaption>Present value of cost, R million. Buying is mostly the purchase price; leasing is almost entirely the monthly charge.</figcaption></figure>
+      <p>The purchase price is about 83% of the gross cost of buying. Resale recovers about R-1.2 million of it. Leasing carries no large upfront outlay, but the lease charges make up 97% of its total cost.</p>
+      <h2 class="memo">Stress tests</h2>
+      <div class="table"><table><thead><tr><th scope="col">Scenario</th><th scope="col">Buy (PV)</th><th scope="col">Lease (PV)</th><th scope="col">Cheaper</th></tr></thead><tbody><tr><th scope="row">Base case</th><td>R13.8m</td><td>R16.2m</td><td>Buy by R2.4m</td></tr><tr><th scope="row">No resale value</th><td>R15.0m</td><td>R16.2m</td><td>Buy by R1.1m</td></tr><tr><th scope="row">Support and repair costs doubled</th><td>R15.2m</td><td>R16.2m</td><td>Buy by R1.0m</td></tr><tr><th scope="row">No resale value and support costs doubled</th><td>R16.4m</td><td>R16.2m</td><td>Lease by R0.2m</td></tr><tr><th scope="row">Lease charge R300 a month</th><td>R13.8m</td><td>R11.7m</td><td>Lease by R2.1m</td></tr><tr><th scope="row">Lease charge R350 a month</th><td>R13.8m</td><td>R13.6m</td><td>Lease by R0.2m</td></tr></tbody></table></div>
+      <p>The case for buying survives a total loss of resale value, and survives doubled support costs. It does not survive both together: then leasing is slightly cheaper. A lease quote of R350 or below also tips the decision.</p>
+      <h2 class="memo">Break-even lease charge</h2>
+      <p>The table shows the monthly lease charge at which buying and leasing cost the same, for different purchase prices and discount rates. A quote below the figure favours leasing.</p>
+      <div class="table"><table><thead><tr><th scope="col">Purchase price</th><th scope="col">8%</th><th scope="col">9%</th><th scope="col">11%</th><th scope="col">13%</th><th scope="col">15%</th></tr></thead><tbody><tr><th scope="row">R9,500</th><td>R253</td><td>R258</td><td>R270</td><td>R281</td><td>R293</td></tr><tr><th scope="row">R11,000</th><td>R293</td><td>R300</td><td>R313</td><td>R326</td><td>R339</td></tr><tr><th scope="row">R12,500</th><td>R334</td><td>R341</td><td>R356</td><td>R371</td><td>R386</td></tr><tr><th scope="row">R14,000</th><td>R374</td><td>R383</td><td>R399</td><td>R416</td><td>R433</td></tr><tr><th scope="row">R15,500</th><td>R415</td><td>R424</td><td>R442</td><td>R461</td><td>R480</td></tr></tbody></table></div>
+      <p>The answer depends far more on the purchase price than on the discount rate. Across this grid the break-even runs from R253 to R480 a month.</p>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>A firm lease quote below the break-even for the real purchase price.</li><li>Resale value near zero (for example, if devices are given away or are hard to sell) together with higher repair costs.</li><li>Budget rules that favour operating expense over capital, or tight cash in year 0. Leasing spreads the cost; this model compares costs only.</li></ul>
+      <p><strong>Limitations. </strong>Cash flows fall at year end. VAT and its recovery, tax allowances, inflation in support costs, financing the purchase, differences in device quality and early termination are not modelled. Both options assume the same loss rate. The model was checked against an independent calculation in Python; the check script is in the repository. Illustrative only.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>

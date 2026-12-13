@@ -257,6 +257,7 @@ th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--rule); text-align
 th:first-child { text-align: left; }
 thead th { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--bronze); border-bottom-color: var(--navy); }
 tbody th { font-weight: 500; }
+.table + p, .chart + p { margin-top: 1.25rem; }
 .chart { margin: 1.5rem 0 0; }
 .chart img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-radius: 2px; padding: .5rem; }
 .finance-list { list-style: none; }

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto market risk | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Bitcoin and Ethereum value-at-risk in rand: GARCH volatility, three models and a formal backtest.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crypto market risk | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Bitcoin and Ethereum value-at-risk in rand: GARCH volatility, three models and a formal backtest.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-crypto-risk.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Market risk</p>
+    <h1>How much can a rand crypto position lose in a day?</h1>
+    <p class="summary">Portfolio analysis of Bitcoin and Ethereum in rand, built with AI assistance. Three risk models are tested on 2,320 days they had not seen. Not investment advice.</p>
+    <p class="note">Data: Yahoo Finance daily closes to 12 December 2026. The R1 million position is hypothetical.</p>
+        <div class="links"><a href="models/crypto-risk/crypto_risk.py">Python model</a><a href="models/crypto-risk/results.json">Results (JSON)</a><a href="models/crypto-risk/data/zar_prices.csv">Rand price series (CSV)</a><a href="https://github.com/masukundani-png/btc-ta-lab">Related: Bitcoin trading-rule lab</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Recommendation</h2>
+      <p>Set crypto risk limits with a GARCH volatility model that allows fat tails, not with a normal-distribution model. Over 2,320 out-of-sample days the normal-distribution model was breached about twice as often as it claims at 99% (44 breaches for Bitcoin and 53 for Ethereum, against about 23 expected). The GARCH model with Student-t errors came close to the expected count (26 and 24) and passed the frequency test for both coins. Even so, treat the figures as a floor, not a ceiling: Bitcoin's exceptions bunch together, so a bad day is often followed by another.</p>
+      <p>On the latest estimate, a R1 million position would be expected to lose no more than <strong>R129,176</strong> in a day with 99% confidence in Bitcoin (<strong>R104,169</strong> in Ethereum). On the worst 2.5% of days, the average loss would be about R142,372 and R116,911.</p>
+      <h2 class="memo">The question</h2>
+      <p>How much can a rand-denominated Bitcoin or Ethereum position lose in one day, and which risk model can be trusted to say so? The test is a formal backtest: for each day from August 2020, each model forecasts the loss limit using only earlier data, and I count how often the real loss went beyond it.</p>
+      <h2 class="memo">The data</h2>
+      <p>Daily closing prices from Yahoo Finance, 2017-11-10 to 2026-12-12 (3,320 daily returns). Rand prices are the dollar price times the USD/ZAR rate, with the rate carried forward over weekends. Returns are daily log returns. The current day's unfinished price is excluded.</p>
+      <div class="table"><table><thead><tr><th scope="col">Daily return, rand</th><th scope="col">Bitcoin</th><th scope="col">Ethereum</th></tr></thead><tbody>
+        <tr><th scope="row">Annualised volatility</th><td>67.9%</td><td>86.0%</td></tr>
+        <tr><th scope="row">Worst day</th><td>-44.6%</td><td>-53.2%</td></tr>
+        <tr><th scope="row">Best day</th><td>23.1%</td><td>24.3%</td></tr>
+        <tr><th scope="row">Skewness</th><td>-0.49</td><td>-0.61</td></tr>
+        <tr><th scope="row">Excess kurtosis</th><td>11.6</td><td>9.6</td></tr>
+        <tr><th scope="row">Correlation between the two</th><td colspan="2">0.80</td></tr></tbody></table></div>
+      <p>Both series have far fatter tails than a normal distribution (a normal has excess kurtosis of 0), and the worst day in each is far larger than the best. The worst day for both was 12 March 2020. Holding both coins gives little protection: they move together with a correlation of 0.80.</p>
+      <figure class="chart"><img src="images/crypto-risk-vol.png" alt="Estimated annualised volatility of Bitcoin and Ethereum in rand from 2020 to 2026. Bitcoin ranges from about 35% to 155%, Ethereum from about 40% to 260%." loading="lazy"><figcaption>Estimated volatility moves between calm and stormy periods, which a fixed-volatility model cannot capture.</figcaption></figure>
+      <h2 class="memo">Three models compared</h2>
+      <ul class="bullets"><li><strong>Historical simulation:</strong> the loss limit is the 1% (or 5%) worst day in the previous 1,000 days. No assumptions, but slow to react.</li><li><strong>EWMA normal:</strong> a RiskMetrics-style volatility estimate that gives recent days more weight, with a normal distribution.</li><li><strong>GARCH(1,1) with Student-t errors:</strong> volatility that rises after shocks and decays afterwards, with fat tails. Re-estimated every 20 days on a rolling 1,000-day window.</li></ul>
+      <h2 class="memo">Backtest results</h2>
+      <p>Over 2,320 days, a 99% limit should be breached on about 23 days and a 95% limit on about 116. The Kupiec test asks whether the breach count is consistent with that; the independence test asks whether breaches arrive in clusters. A value below 0.05 in either column is a failure.</p>
+      <div class="table"><table><thead><tr><th scope="col">Model</th><th scope="col">Breaches</th><th scope="col">Expected</th><th scope="col">Kupiec p</th><th scope="col">Independence p</th></tr></thead><tbody><tr><th scope="row">BTC 99%: Historical simulation</th><td>23</td><td>23</td><td>0.967</td><td>0.020</td></tr><tr><th scope="row">BTC 99%: EWMA normal</th><td>44</td><td>23</td><td><0.001</td><td>0.268</td></tr><tr><th scope="row">BTC 99%: GARCH(1,1)-t</th><td>26</td><td>23</td><td>0.567</td><td>0.034</td></tr><tr><th scope="row">BTC 95%: Historical simulation</th><td>97</td><td>116</td><td>0.063</td><td>0.163</td></tr><tr><th scope="row">BTC 95%: EWMA normal</th><td>119</td><td>116</td><td>0.776</td><td>0.439</td></tr><tr><th scope="row">BTC 95%: GARCH(1,1)-t</th><td>123</td><td>116</td><td>0.509</td><td>0.179</td></tr><tr><th scope="row">ETH 99%: Historical simulation</th><td>19</td><td>23</td><td>0.366</td><td>0.146</td></tr><tr><th scope="row">ETH 99%: EWMA normal</th><td>53</td><td>23</td><td><0.001</td><td>0.158</td></tr><tr><th scope="row">ETH 99%: GARCH(1,1)-t</th><td>24</td><td>23</td><td>0.868</td><td>0.249</td></tr><tr><th scope="row">ETH 95%: Historical simulation</th><td>108</td><td>116</td><td>0.441</td><td>0.197</td></tr><tr><th scope="row">ETH 95%: EWMA normal</th><td>120</td><td>116</td><td>0.705</td><td>0.137</td></tr><tr><th scope="row">ETH 95%: GARCH(1,1)-t</th><td>128</td><td>116</td><td>0.260</td><td>0.458</td></tr></tbody></table></div>
+      <figure class="chart"><img src="images/crypto-risk-var.png" alt="Bitcoin daily returns in rand with the 99% one-day loss limit from the GARCH model. Red dots mark the 26 days when the loss went beyond the limit." loading="lazy"><figcaption>Bitcoin: realised daily returns against the 99% GARCH limit. Red dots are the breaches.</figcaption></figure>
+      <p>The normal-distribution model fails at 99% for both coins (p below 0.001). Historical simulation and GARCH-t both pass the frequency test. The independence test flags clustering in Bitcoin's breaches for both of those models (p = 0.020 and 0.034), though not in Ethereum's. At 95% every model passes, so the differences show up in the tail, which is where risk limits matter.</p>
+      <h2 class="memo">Where risk stands now</h2>
+      <p>Latest model estimate, as at 2026-12-12, for a hypothetical R1 million position held for one day:</p>
+      <div class="table"><table><thead><tr><th scope="col">Measure</th><th scope="col">Bitcoin</th><th scope="col">Ethereum</th></tr></thead><tbody>
+        <tr><th scope="row">Estimated daily volatility</th><td>4.9%</td><td>4.0%</td></tr>
+        <tr><th scope="row">95% one-day loss limit</th><td>R68,076</td><td>R53,105</td></tr>
+        <tr><th scope="row">99% one-day loss limit</th><td>R129,176</td><td>R104,169</td></tr>
+        <tr><th scope="row">Average loss on the worst 2.5% of days</th><td>R142,372</td><td>R116,911</td></tr>
+        <tr><th scope="row">Volatility persistence (alpha + beta)</th><td>0.94</td><td>0.84</td></tr>
+        <tr><th scope="row">Tail thickness (Student-t degrees of freedom)</th><td>3.1</td><td>2.8</td></tr></tbody></table></div>
+      <p>The low degrees of freedom (about 3) mean extreme days are common enough that a normal distribution should not be used. For a 50/50 mix of the two coins, the plain historical 99% one-day loss limit over the last 1,000 days is 8.1% of the position.</p>
+      <h2 class="memo">What would change my view</h2>
+      <p>Over a sample this size, 34 or more breaches of the 99% limit (or 14 or fewer) would fail the Kupiec test. A failure like that for the GARCH model would send me back to a wider limit or a different model. Independent breaches (a pass on the independence test) would give more confidence in a one-day limit alone.</p>
+      <p><strong>Limitations. </strong>One-day horizon only: a ten-day limit is not ten times the one-day limit when breaches cluster. In 10 of 232 re-estimations the fitting routine returned a boundary solution with no volatility clustering; the model then kept its previous estimate. Rand prices are built from a dollar price and a rate, not from a South African exchange quote. The data is from Yahoo Finance's unofficial public endpoint. Exchange fees, slippage, liquidity, custody risk and tax are not modelled. Not investment advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>
