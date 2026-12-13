@@ -141,3 +141,22 @@ body.home { max-width: 1120px; }
   header, section { padding: 1.5rem 0; }
   .shot { display: none; }
 }
+
+/* Finance memo pages */
+h2.memo { font-size: 1.4rem; margin: 2.5rem 0 .9rem; }
+h2.memo:first-child { margin-top: 0; }
+section > p { margin-top: .9rem; }
+.note { border-left: 3px solid #F2C879; padding: .25rem 0 .25rem .9rem; margin-top: 1.25rem; color: #F2C879; font-size: .9375rem; max-width: 62ch; }
+.bullets { list-style: disc; padding-left: 1.25rem; margin-top: .9rem; }
+.bullets li + li { margin-top: .4rem; }
+.table { overflow-x: auto; margin-top: 1.25rem; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+th, td { padding: .45rem .6rem; border-bottom: 1px solid var(--rule); text-align: right; }
+th:first-child { text-align: left; }
+thead th { color: var(--accent); }
+tbody th { font-weight: 500; }
+.chart { margin-top: 1.5rem; }
+.chart img { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; padding: .5rem; }
+.figure { margin: .5rem 0; color: var(--muted); }
+.figure strong { color: var(--accent); font-size: 1.6rem; margin-right: .5rem; }
+header.sub nav[aria-label="Downloads"] { margin: 1.25rem 0 0; }
