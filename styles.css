@@ -114,7 +114,7 @@ body.home { max-width: 1120px; }
 .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .hero .stats { grid-template-columns: repeat(2, 1fr); }
 .portrait { position: relative; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; padding: 2rem 1rem 0;
-  background: radial-gradient(circle at 50% 35%, rgba(192, 132, 252, .28), transparent 62%), radial-gradient(circle at 15% 90%, rgba(242, 200, 121, .18), transparent 55%), var(--surface); }
+  background: #000; }
 .portrait img { display: block; width: 100%; height: auto; }
 
 /* Career timeline */
