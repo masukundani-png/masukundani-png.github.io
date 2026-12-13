@@ -113,7 +113,7 @@ body.home { max-width: 1120px; }
 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: center; padding: 4.5rem 0; }
 .hero h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
 .hero .stats { grid-template-columns: repeat(2, 1fr); }
-.portrait { position: relative; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; padding: 2rem 1rem 0;
+.portrait { position: relative; border: 0; border-radius: 18px; overflow: hidden; padding: 2rem 1rem 0;
   background: #000; }
 .portrait img { display: block; width: 100%; height: auto; }
 
