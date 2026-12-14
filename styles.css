@@ -94,6 +94,7 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .split > header h2 { max-width: 12ch; }
 .split > header p { margin-top: 1.25rem; color: var(--muted); font-size: .9375rem; max-width: 28ch; }
 .num { font-family: var(--serif); font-size: .9375rem; color: var(--bronze); margin-right: .6rem; }
+.section.dark .num, .hero .num, .contact .num { color: var(--gold); }
 
 /* Profile pillars */
 .pillars { list-style: none; display: grid; gap: 0; }
