@@ -82,6 +82,63 @@ A browser game that teaches students to use the Moodle learning platform through
 
 <img src="images/moodle-quest.jpg" alt="Level 1, where the player must submit a lab report before the deadline" width="600">
 
+## Finance projects
+
+Nineteen decisions, each a short memo with a working model, built with AI assistance from public information. Not investment, credit or treasury advice. Index: [finance.html](https://masukundani-png.github.io/finance.html). Grouped by risk type:
+
+**Market risk**
+
+- [Crypto value-at-risk in rand](https://masukundani-png.github.io/finance-crypto-risk.html) ([model](models/crypto-risk))
+- [Bond yield curve and rate shocks](https://masukundani-png.github.io/finance-bonds.html) ([model](models/bond-curve))
+- [Should a rand importer hedge a dollar payable?](https://masukundani-png.github.io/finance-hedging.html) ([model](models/fx-hedge))
+- [Gold miners, gold and the rand](https://masukundani-png.github.io/finance-gold-miners.html) ([model](models/gold-miners))
+
+**Credit and solvency risk**
+
+- [RCL FOODS credit and stress test](https://masukundani-png.github.io/finance-credit.html)
+- [Which JSE companies look financially fragile?](https://masukundani-png.github.io/finance-distress.html) ([model](models/distress))
+- [Cost of capital: four JSE retailers](https://masukundani-png.github.io/finance-wacc.html) ([model](models/wacc))
+
+**Liquidity and cash risk**
+
+- [Working capital: who ties up the most cash?](https://masukundani-png.github.io/finance-working-capital.html) ([model](models/working-capital))
+- [Dividend yield or yield trap?](https://masukundani-png.github.io/finance-dividends.html) ([model](models/dividends))
+
+**Reporting and valuation risk**
+
+- [Is profit backed by cash?](https://masukundani-png.github.io/finance-earnings-quality.html) ([model](models/earnings-quality))
+- [Nedbank Eswatini valuation](https://masukundani-png.github.io/finance-valuation.html)
+
+**Project and execution risk**
+
+- [Solar project appraisal](https://masukundani-png.github.io/finance-solar.html)
+- [Buy or lease 1,000 laptops](https://masukundani-png.github.io/finance-procurement.html) ([model](models/procurement))
+- [How likely is a project to lose money?](https://masukundani-png.github.io/finance-monte-carlo-npv.html) ([model](models/monte-carlo-npv))
+- [Shoprite forecast and variance](https://masukundani-png.github.io/finance-forecast.html)
+- [Earned value tracking for a project portfolio](https://masukundani-png.github.io/finance-evm.html) ([model](models/evm))
+
+**Investment strategy and longevity risk**
+
+- [Equal weight versus optimised, 12 JSE shares](https://masukundani-png.github.io/finance-portfolio.html) ([model](models/portfolio))
+- [Does momentum work on the JSE?](https://masukundani-png.github.io/finance-momentum.html) ([model](models/momentum))
+- [What do annual fees cost a retirement saver?](https://masukundani-png.github.io/finance-retirement-fees.html) ([model](models/retirement-fees))
+
+Labels used on every page: *illustrative* inputs are invented (solar tariff, procurement quotes, earned value, Monte Carlo NPV, retirement fees); *assumed* inputs are stated on the page (risk-free rate, forward points, trading costs). The bond project uses a rand yield curve supplied by the site owner, source and date not stated. Nothing has been tied back to published annual reports by hand.
+
+### Running the models
+
+Each folder under `models/` holds a Python script, a `results.json` (the numbers the page shows) and, where used, a `data/` folder. Install what the script's header lists (some of `numpy pandas scipy matplotlib statsmodels arch openpyxl`) and run `python <script>.py` from inside the folder. It rewrites `results.json` and the chart in `images/`; pages are written from those results, so rerun a model and then update its page.
+
+| Model | Data it needs |
+|---|---|
+| `bond-curve`, `evm` | A small CSV committed in `data/`. Replace it and rerun. |
+| `monte-carlo-npv`, `retirement-fees` | None. All inputs are assumptions set at the top of the script. |
+| `procurement` | None. Builds the Excel model; `check_model.py` recomputes it independently. |
+| `crypto-risk`, `portfolio`, `wacc` | Download Yahoo Finance data into `data/` on first run. |
+| `distress`, `dividends`, `earnings-quality`, `fx-hedge`, `gold-miners`, `momentum`, `working-capital` | Read raw Yahoo Finance downloads kept in `data/` on the author's machine. Those files are not committed (see `.gitignore`) and the scripts do not yet download them, so a fresh clone cannot rerun these seven until a download step is added. |
+
+The Solar, credit, valuation and forecast memos have no folder here; their models are in the separate [finance-portfolio](https://github.com/masukundani-png/finance-portfolio) repository.
+
 ## Maintaining this site
 
 Static HTML, CSS and one small script, with no build step and no dependencies. GitHub Pages publishes from `main`.
