@@ -364,7 +364,7 @@ tbody th { font-weight: 500; }
 /* Hero strapline sits under the name, sentence case */
 .hero .strap { margin-top: 1rem; color: var(--gold); font-weight: 600; font-size: 1.0625rem; line-height: 1.5; max-width: 40ch; }
 /* Results caveat: readable, left-aligned, unhyphenated */
-.footnote { font-size: .9375rem; color: #D5D3CC; text-align: left; hyphens: none; }
+.footnote { max-width: var(--wrap); margin: 0 auto; padding: 1.25rem var(--gutter) 2.5rem; font-size: .9375rem; line-height: 1.55; color: #D5D3CC; text-align: left; hyphens: none; }
 .footnote strong { color: var(--ivory); font-weight: 600; }
 .more { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 @media (max-width: 860px) { .portrait { order: -1; } .portrait img { max-width: 220px; margin: 0; } }
