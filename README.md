@@ -56,6 +56,16 @@ A dashboard of the South African petrol price, its 12-month likely range and wha
 
 <img src="images/petrol-outlook.jpg" alt="Petrol price history with a 12-month forecast range" width="600">
 
+#### Southern Africa FDI monitor
+
+A live dashboard of foreign direct investment net inflows across the 16 SADC member states, 1996 to 2025, read from the World Bank API. It shows regional totals, country contributions, growth and unemployment, scatterplots with Pearson correlations (descriptive, not causal), a CSV export and an animated year-by-year race of the ten largest inflows.
+
+*HTML, JavaScript, Plotly, World Bank API*
+
+<img src="images/sadc-fdi-monitor.jpg" alt="FDI monitor summary cards and the regional FDI total and country contributions charts" width="600">
+
+<img src="images/sadc-fdi-race.jpg" alt="Animated FDI race paused at 2014, ranking SADC countries by net FDI inflows" width="600">
+
 #### South African house price models
 
 A learning project comparing simple models. Split by time, a straight line fitted from 2000 had 4% test error. Fitted on all years it had 40%.
@@ -150,6 +160,7 @@ Static HTML, CSS and one small script, with no build step and no dependencies. G
 - `finance*.html`, `prompt-engineering.html`: memo and article pages (list each new finance page under a group in `finance.html` and add it to `sitemap.xml`)
 - `sitemap.xml`, `robots.txt`: search-engine hints; update `lastmod` when pages change
 - `africa-jobs-model/`: a self-contained interactive model with its own styles
+- `sadc-fdi-monitor/`: a self-contained FDI dashboard that loads Plotly from a CDN and reads the World Bank API in the browser
 - `styles.css`: the whole theme. Colours and fonts are at the top in `:root`
 - `assets/site.js`: mobile menu toggle. Pages work without it
 - `fonts/`: self-hosted Newsreader and Inter (SIL Open Font License, see `fonts/LICENSE.txt`)
