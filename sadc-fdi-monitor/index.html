@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Southern Africa FDI Monitor | 1996–2025</title>
+<meta name="description" content="Interactive monitor of foreign direct investment net inflows across the 16 SADC member states, 1996–2025.">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{--bg:#080d16;--panel:#101a28;--panel2:#142235;--line:#26364a;--text:#f2eee5;--muted:#9eacbd;--bronze:#c49a58;--bronze2:#e0bd82;--green:#76b79b;--red:#d98d83;--blue:#7ca8d5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17263a 0%,var(--bg) 45%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1440px;margin:auto;padding:30px 24px 60px}.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--bronze2);font-weight:700}.status{font-size:12px;color:var(--muted)}h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.04em;margin:28px 0 10px;max-width:850px}.sub{color:var(--muted);max-width:850px;margin:0 0 26px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0}.field{display:flex;flex-direction:column;gap:6px;min-width:150px}.field label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}select,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}button{cursor:pointer}button.primary{background:var(--bronze);color:#10141b;border-color:var(--bronze);font-weight:700}button:hover{filter:brightness(1.12)}.spacer{flex:1}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.chart-card,.table-card,.note{background:linear-gradient(145deg,var(--panel),#0e1724);border:1px solid var(--line);border-radius:14px}.card{padding:18px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.value{font-size:clamp(23px,3vw,32px);font-weight:700;letter-spacing:-.03em;margin:8px 0 2px;font-variant-numeric:tabular-nums}.detail{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 12px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.02em}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.charts{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.chart-card{padding:14px;min-width:0}.chart-title{font-weight:650;margin:2px 4px 0}.chart-sub{color:var(--muted);font-size:12px;margin:2px 4px}.plot{height:360px;width:100%}.plot.short{height:320px}.table-card{overflow:hidden}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;background:#142033;position:sticky;top:0}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}.positive{color:var(--green)}.negative{color:var(--red)}.note{padding:18px;margin-top:14px;color:var(--muted);font-size:13px}.note strong{color:var(--text)}.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}a{color:var(--bronze2)}.loading{color:var(--bronze2)}.error{color:var(--red)}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11px;color:var(--muted);margin-left:6px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.charts{grid-template-columns:1fr}.plot{height:330px}}
+@media(max-width:560px){.wrap{padding:20px 14px 40px}.grid{grid-template-columns:1fr 1fr}.value{font-size:23px}.topline{align-items:flex-start;flex-direction:column}.controls .field{flex:1;min-width:130px}.plot{height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topline"><div class="brand">Research intelligence · Southern Africa</div><div class="status" id="status">Connecting to World Bank API…</div></div>
+  <h1>Southern Africa<br><span style="color:var(--bronze2)">FDI Monitor</span></h1>
+  <p class="sub">Foreign direct investment net inflows across the 16 SADC member states, 1996–2025. Track regional totals, country contributions and the changing geography of investment.</p>
+
+  <div class="controls">
+    <div class="field"><label for="startYear">From</label><select id="startYear"></select></div>
+    <div class="field"><label for="endYear">To</label><select id="endYear"></select></div>
+    <div class="field"><label for="country">Country focus</label><select id="country"><option value="ALL">All SADC countries</option></select></div>
+    <div class="spacer"></div>
+    <button id="refresh" class="primary">Refresh data</button>
+    <button id="export">Export CSV</button>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="eyebrow">Regional net FDI · latest year</div><div class="value" id="kpiTotal">—</div><div class="detail" id="kpiYear">Awaiting observations</div></div>
+    <div class="card"><div class="eyebrow">Real GDP growth · regional mean</div><div class="value" id="kpiGDP">—</div><div class="detail" id="kpiGDPYear">—</div></div>
+    <div class="card"><div class="eyebrow">Unemployment · regional mean</div><div class="value" id="kpiUnemp">—</div><div class="detail" id="kpiUnempYear">—</div></div>
+    <div class="card"><div class="eyebrow">Countries reporting</div><div class="value" id="kpiCoverage">—</div><div class="detail" id="kpiCoverageText">Out of 16 SADC members</div></div>
+  </div>
+
+  <div class="section-head"><div><h2>Regional investment trajectory</h2><p>Annual sum of reported country net inflows · current US dollars</p></div><span class="pill">1996–2025</span></div>
+  <div class="charts">
+    <div class="chart-card"><div class="chart-title">SADC reported-country total</div><div class="chart-sub">A positive or negative value reflects net inflows after disinvestment.</div><div id="regionalChart" class="plot"></div></div>
+    <div class="chart-card"><div class="chart-title">Country contributions</div><div class="chart-sub" id="countryChartSub">Latest year with available observations</div><div id="countryChart" class="plot"></div></div>
+  </div>
+
+  <div class="section-head"><div><h2>FDI, growth and employment</h2><p>Compare investment with real GDP growth and unemployment across the region.</p></div></div>
+  <div class="charts">
+    <div class="chart-card"><div class="chart-title">Real GDP growth</div><div class="chart-sub">Annual percentage change · country series</div><div id="gdpChart" class="plot"></div></div>
+    <div class="chart-card"><div class="chart-title">Unemployment rate</div><div class="chart-sub">ILO modelled estimate · % of labour force</div><div id="unempChart" class="plot"></div></div>
+  </div>
+  <div class="section-head"><div><h2>Does higher FDI coincide with better outcomes?</h2><p>Country-year observations. Use the country filter and period selector to investigate patterns.</p></div></div>
+  <div class="charts">
+    <div class="chart-card"><div class="chart-title">FDI intensity vs GDP growth</div><div class="chart-sub">FDI net inflows (% of GDP) against real GDP growth (%)</div><div id="fdiGdpScatter" class="plot short"></div><div class="detail" id="fdiGdpStats"></div></div>
+    <div class="chart-card"><div class="chart-title">FDI intensity vs unemployment</div><div class="chart-sub">FDI net inflows (% of GDP) against unemployment (%)</div><div id="fdiUnempScatter" class="plot short"></div><div class="detail" id="fdiUnempStats"></div></div>
+  </div>
+  <div class="section-head"><div><h2>Country-level FDI comparison</h2><p>Annual net FDI inflows · current US dollars</p></div></div>
+  <div class="chart-card"><div id="countryTrend" class="plot"></div></div>
+  <div class="section-head"><div><h2>Country data table</h2><p>Latest available observations for all three outcomes</p></div></div>
+  <div class="table-card"><div class="table-wrap"><table><thead><tr><th>Country</th><th>Latest FDI year</th><th>Net FDI inflows (US$)</th><th>GDP growth</th><th>Unemployment</th><th>FDI (% GDP)</th></tr></thead><tbody id="dataTable"><tr><td colspan="6">Loading observations…</td></tr></tbody></table></div></div>
+
+  <div class="note">
+    <strong>Interpretation and methodology.</strong> FDI net inflows (current US$) use <code>BX.KLT.DINV.CD.WD</code>; FDI intensity uses <code>BX.KLT.DINV.WD.GD.ZS</code>; real GDP growth uses <code>NY.GDP.MKTP.KD.ZG</code>; unemployment uses <code>SL.UEM.TOTL.ZS</code> (ILO modelled estimate). FDI intensity is used in cross-country scatterplots because raw dollar flows are not comparable across differently sized economies. Negative FDI observations are retained. Regional GDP growth and unemployment cards show unweighted means of available country observations, not official SADC aggregates. Scatterplots use matched country-year observations and display Pearson correlations as descriptive associations only. They do not establish causation; investment may affect growth with lags, and growth can also attract investment. Missing observations are not treated as zero. The “latest year” shown in the cards and table is the most recent year in the selected period with at least 8 of 16 countries reporting FDI, so a partly reported final year does not distort the regional total.
+  </div>
+  <div class="foot">
+    <div><strong>Sources:</strong> <a href="https://api.worldbank.org/v2/country/AGO/indicator/BX.KLT.DINV.CD.WD?format=json" target="_blank" rel="noopener">World Bank API</a> · <a href="https://data.worldbank.org/indicator/BX.KLT.DINV.CD.WD" target="_blank" rel="noopener">World Development Indicators metadata</a> · <a href="https://www.sadc.int/member-states" target="_blank" rel="noopener">SADC member-state list</a>.</div>
+    <div style="margin-top:7px">Coverage: Angola, Botswana, Comoros, DR Congo, Eswatini, Lesotho, Madagascar, Malawi, Mauritius, Mozambique, Namibia, Seychelles, South Africa, Tanzania, Zambia and Zimbabwe. Data retrieval date: <span id="retrieved">—</span>.</div>
+    <div style="margin-top:7px">Research note: World Bank historical observations can be revised. For thesis publication, archive the downloaded CSV and record the retrieval date and indicator metadata.</div>
+  </div>
+</div>
+<script>
+const COUNTRIES=[
+ {code:"AGO",name:"Angola"},{code:"BWA",name:"Botswana"},{code:"COM",name:"Comoros"},{code:"COD",name:"DR Congo"},
+ {code:"SWZ",name:"Eswatini"},{code:"LSO",name:"Lesotho"},{code:"MDG",name:"Madagascar"},{code:"MWI",name:"Malawi"},
+ {code:"MUS",name:"Mauritius"},{code:"MOZ",name:"Mozambique"},{code:"NAM",name:"Namibia"},{code:"SYC",name:"Seychelles"},
+ {code:"ZAF",name:"South Africa"},{code:"TZA",name:"Tanzania"},{code:"ZMB",name:"Zambia"},{code:"ZWE",name:"Zimbabwe"}
+];
+const INDICATORS={
+ fdi:{code:"BX.KLT.DINV.CD.WD"},
+ fdi_gdp:{code:"BX.KLT.DINV.WD.GD.ZS"},
+ gdp:{code:"NY.GDP.MKTP.KD.ZG"},
+ unemployment:{code:"SL.UEM.TOTL.ZS"}
+};
+const FIRST=1996,LAST=2025;
+let data={fdi:[],fdi_gdp:[],gdp:[],unemployment:[]};
+const $=id=>document.getElementById(id);
+const fmtUSD=v=>{if(v===null||!Number.isFinite(v))return "—";let a=Math.abs(v);let n=a>=1e9?(v/1e9).toFixed(2)+"bn":a>=1e6?(v/1e6).toFixed(1)+"m":(v/1e3).toFixed(0)+"k";return (v<0?"−":"")+n;};
+const fmtFull=v=>v===null||!Number.isFinite(v)?"—":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(v);
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function getVal(series,code,year){let r=data[series].find(x=>x.code===code&&x.year===year);return r?r.value:null;}
+function years(){let a=Number($("startYear").value),b=Number($("endYear").value);return Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);}
+function chartLayout(extra={}){return Object.assign({paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{color:"#d9e0e8",family:"Inter,Arial"},margin:{l:65,r:20,t:20,b:50},xaxis:{gridcolor:"#26364a",zerolinecolor:"#53657a"},yaxis:{gridcolor:"#26364a",zerolinecolor:"#53657a"},legend:{orientation:"h",y:-.22}},extra);}
+function pearson(points){
+ if(points.length<3)return null;
+ let xs=points.map(p=>p.x),ys=points.map(p=>p.y),mx=mean(xs),my=mean(ys),num=0,dx=0,dy=0;
+ for(let i=0;i<points.length;i++){let a=xs[i]-mx,b=ys[i]-my;num+=a*b;dx+=a*a;dy+=b*b;}
+ return dx&&dy?num/Math.sqrt(dx*dy):null;
+}
+function initControls(){
+ for(let y=FIRST;y<=LAST;y++){let a=document.createElement("option");a.value=y;a.textContent=y;$("startYear").append(a);let b=document.createElement("option");b.value=y;b.textContent=y;$("endYear").append(b);}
+ $("startYear").value=FIRST;$("endYear").value=LAST;
+ COUNTRIES.forEach(c=>{let o=document.createElement("option");o.value=c.code;o.textContent=c.name;$("country").append(o);});
+ ["startYear","endYear","country"].forEach(id=>$(id).addEventListener("change",render));
+}
+async function fetchRetry(url,tries=3){
+ let last;
+ for(let i=0;i<tries;i++){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  try{const r=await fetch(url,{cache:"no-store",signal:ctl.signal});clearTimeout(t);if(r.ok||r.status<500)return r;last=new Error("HTTP "+r.status);}
+  catch(e){clearTimeout(t);last=e.name==="AbortError"?new Error("request timed out"):e;}
+  await new Promise(r=>setTimeout(r,800*(i+1)));
+ }
+ throw last;
+}
+async function loadData(){
+ if(typeof Plotly==="undefined"){$("status").textContent="Charting library failed to load";$("status").className="status error";$("dataTable").innerHTML='<tr><td colspan="6" class="error">Plotly could not be loaded from cdn.plot.ly. Check your connection and reload.</td></tr>';return;}
+ $("refresh").disabled=true;
+ $("status").textContent="Fetching four annual indicators…";$("status").className="status loading";
+ $("dataTable").innerHTML='<tr><td colspan="6">Loading FDI, GDP growth and unemployment observations…</td></tr>';
+ const codes=COUNTRIES.map(c=>c.code).join(";");
+ try{
+  const entries=Object.entries(INDICATORS);
+  const results=await Promise.all(entries.map(async ([key,meta])=>{
+   const url=`https://api.worldbank.org/v2/country/${codes}/indicator/${meta.code}?format=json&date=${FIRST}:${LAST}&per_page=20000`;
+   const res=await fetchRetry(url);if(!res.ok)throw new Error(`${meta.code}: HTTP ${res.status}`);
+   const json=await res.json();if(!Array.isArray(json)||!Array.isArray(json[1]))throw new Error(`Unexpected API response for ${meta.code}`);
+   return [key,json[1].map(d=>({code:d.countryiso3code,year:Number(d.date),value:d.value===null?null:Number(d.value)})).filter(d=>d.year>=FIRST&&d.year<=LAST)];
+  }));
+  results.forEach(([key,observations])=>data[key]=observations);
+  $("retrieved").textContent=new Date().toLocaleString();
+  const count=Object.values(data).reduce((n,a)=>n+a.filter(d=>d.value!==null).length,0);
+  $("status").textContent=`Live source connected · ${count.toLocaleString()} indicator observations`;$("status").className="status";render();
+ }catch(e){
+  $("status").textContent="Data connection unavailable";$("status").className="status error";
+  $("dataTable").innerHTML=`<tr><td colspan="6" class="error">${String(e.message).replace(/[<>&]/g,"")}. Check your connection or try Refresh data.</td></tr>`;
+  ["kpiTotal","kpiGDP","kpiUnemp","kpiCoverage"].forEach(id=>$(id).textContent="—");
+ }finally{$("refresh").disabled=false;}
+}
+function render(){
+ if(!data.fdi.length)return;
+ let ys=years();if(!ys.length){let a=$("startYear").value;$("startYear").value=$("endYear").value;$("endYear").value=a;ys=years();}
+ let selected=$("country").value,focus=selected==="ALL"?COUNTRIES:COUNTRIES.filter(c=>c.code===selected);
+ let nRep=y=>COUNTRIES.filter(c=>getVal("fdi",c.code,y)!==null).length;
+ let availableYears=ys.filter(y=>nRep(y)>=8);
+ if(!availableYears.length)availableYears=ys.filter(y=>nRep(y)>0);
+ let ly=availableYears.length?availableYears[availableYears.length-1]:null;
+ let latest=ly===null?[]:COUNTRIES.map(c=>({country:c.name,code:c.code,value:getVal("fdi",c.code,ly)})).filter(x=>x.value!==null);
+ let regional=ys.map(y=>{let v=COUNTRIES.map(c=>getVal("fdi",c.code,y)).filter(v=>v!==null);return{year:y,total:v.length?v.reduce((a,b)=>a+b,0):null};});
+ let gdpLatest=ly===null?[]:COUNTRIES.map(c=>getVal("gdp",c.code,ly)).filter(v=>v!==null);
+ let unempLatest=ly===null?[]:COUNTRIES.map(c=>getVal("unemployment",c.code,ly)).filter(v=>v!==null);
+ $("kpiTotal").textContent=ly===null?"—":fmtUSD(regional.find(x=>x.year===ly).total);
+ $("kpiYear").textContent=ly===null?"No observations in selected period":`Reported-country sum · ${ly} · ${latest.length}/16 countries`;
+ $("kpiGDP").textContent=gdpLatest.length?mean(gdpLatest).toFixed(2)+"%":"—";
+ $("kpiGDPYear").textContent=`Unweighted country mean · ${ly||"—"} · ${gdpLatest.length} countries`;
+ $("kpiUnemp").textContent=unempLatest.length?mean(unempLatest).toFixed(2)+"%":"—";
+ $("kpiUnempYear").textContent=`ILO modelled estimate · ${ly||"—"} · ${unempLatest.length} countries`;
+ $("kpiCoverage").textContent=`${latest.length}/16`;$("kpiCoverageText").textContent=`Reporting FDI in ${ly||"latest available year"}`;
+ Plotly.react("regionalChart",[{x:regional.map(x=>x.year),y:regional.map(x=>x.total===null?null:x.total/1e9),type:"bar",name:"Reported-country total",marker:{color:"#c49a58"},hovertemplate:"%{x}<br>US$%{y:.2f}bn<extra></extra>"}],chartLayout({yaxis:{title:"US$ billions",gridcolor:"#26364a",zerolinecolor:"#53657a"},xaxis:{dtick:2,gridcolor:"#26364a"}}),{responsive:true,displaylogo:false});
+ let top=latest.filter(x=>x.value>0).sort((a,b)=>b.value-a.value).slice(0,10);
+ Plotly.react("countryChart",[{x:top.map(x=>x.value/1e9),y:top.map(x=>x.country),type:"bar",orientation:"h",marker:{color:"#c49a58"},hovertemplate:"%{y}<br>US$%{x:.2f}bn<extra></extra>"}],chartLayout({margin:{l:105,r:20,t:10,b:45},xaxis:{title:"US$ billions",gridcolor:"#26364a"},yaxis:{autorange:"reversed",gridcolor:"#26364a"}}),{responsive:true,displaylogo:false});
+ $("countryChartSub").textContent=ly?`Top positive net inflows · ${ly}`:"No data available";
+ const lines=(series,div,unit)=>{let traces=focus.map(c=>({x:ys,y:ys.map(y=>getVal(series,c.code,y)),type:"scatter",mode:"lines",connectgaps:false,name:c.name,line:{width:2},hovertemplate:`${c.name}<br>%{x}: %{y:.2f}${unit}<extra></extra>`}));Plotly.react(div,traces,chartLayout({margin:{l:65,r:15,t:10,b:55},xaxis:{dtick:2,gridcolor:"#26364a"},yaxis:{title:unit,gridcolor:"#26364a"},legend:{orientation:"h",y:-.25}}),{responsive:true,displaylogo:false});};
+ lines("gdp","gdpChart","%");lines("unemployment","unempChart","%");
+ let fdiGDP=[],fdiUnemp=[];
+ focus.forEach(c=>ys.forEach(year=>{
+  let x=getVal("fdi_gdp",c.code,year),g=getVal("gdp",c.code,year),u=getVal("unemployment",c.code,year);
+  if(x!==null&&g!==null)fdiGDP.push({code:c.code,year,x,y:g});
+  if(x!==null&&u!==null)fdiUnemp.push({code:c.code,year,x,y:u});
+ }));
+ const drawScatter=(points,div,xTitle,yTitle)=>{
+  let traces=COUNTRIES.filter(c=>points.some(p=>p.code===c.code)).map(c=>{let q=points.filter(p=>p.code===c.code);return{x:q.map(p=>p.x),y:q.map(p=>p.y),text:q.map(p=>`${c.name} · ${p.year}`),mode:"markers",type:"scatter",name:c.name,marker:{size:7,opacity:.7},hovertemplate:"%{text}<br>"+xTitle+": %{x:.2f}<br>"+yTitle+": %{y:.2f}<extra></extra>"};});
+  Plotly.react(div,traces,chartLayout({xaxis:{title:xTitle,gridcolor:"#26364a",zerolinecolor:"#53657a"},yaxis:{title:yTitle,gridcolor:"#26364a",zerolinecolor:"#53657a"},margin:{l:65,r:15,t:15,b:65},legend:{orientation:"h",y:-.35}}),{responsive:true,displaylogo:false});
+ };
+ drawScatter(fdiGDP,"fdiGdpScatter","FDI net inflows (% GDP)","Real GDP growth (%)");
+ drawScatter(fdiUnemp,"fdiUnempScatter","FDI net inflows (% GDP)","Unemployment (%)");
+ let r1=pearson(fdiGDP),r2=pearson(fdiUnemp);
+ $("fdiGdpStats").textContent=`Matched observations: ${fdiGDP.length} · Pearson correlation: ${r1===null?"not available":r1.toFixed(3)}.`;
+ $("fdiUnempStats").textContent=`Matched observations: ${fdiUnemp.length} · Pearson correlation: ${r2===null?"not available":r2.toFixed(3)}.`;
+ $("dataTable").innerHTML=COUNTRIES.map(c=>{
+  let v=ly===null?null:getVal("fdi",c.code,ly),g=ly===null?null:getVal("gdp",c.code,ly),u=ly===null?null:getVal("unemployment",c.code,ly),z=ly===null?null:getVal("fdi_gdp",c.code,ly);
+  return `<tr><td>${c.name}</td><td>${ly??"—"}</td><td class="${v<0?"negative":v>0?"positive":""}">${fmtFull(v)}</td><td>${g===null?"—":g.toFixed(2)+"%"}</td><td>${u===null?"—":u.toFixed(2)+"%"}</td><td>${z===null?"—":z.toFixed(2)+"%"}</td></tr>`;
+ }).join("");
+}
+function exportCSV(){
+ let ys=years(),out=[["country_code","country","year","fdi_net_inflows_current_usd","fdi_net_inflows_pct_gdp","real_gdp_growth_pct","unemployment_pct_ilo_modelled","source"]];
+ COUNTRIES.forEach(c=>ys.forEach(y=>{let vals=["fdi","fdi_gdp","gdp","unemployment"].map(k=>getVal(k,c.code,y));out.push([c.code,c.name,y,...vals.map(v=>v===null?"":v),"World Bank World Development Indicators"]);}));
+ let csv=out.map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(",")).join("\r\n");
+ let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`SADC_FDI_GDP_Unemployment_${ys[0]}_${ys[ys.length-1]}.csv`;a.click();URL.revokeObjectURL(url);
+}
+$("refresh").addEventListener("click",loadData);$("export").addEventListener("click",exportCSV);
+initControls();loadData();
+</script>
+</body>
+</html>
