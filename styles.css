@@ -328,3 +328,31 @@ tbody th { font-weight: 500; }
 .finance-group h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; margin-bottom: .25rem; }
 .finance-group .group-note { color: var(--muted); margin-bottom: 1.25rem; }
 .finance-group .finance-list li:first-child { border-top: 1px solid var(--rule); }
+
+/* Evidence labels, capability grid and data-status strips */
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; list-style: none; padding: 0; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .03em; padding: .15rem .6rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--navy); background: var(--paper); }
+.badge.kind { border-color: var(--bronze); color: var(--bronze); }
+.badge.status { border-color: var(--green); color: var(--green); }
+.status-strip { margin-top: 1rem; max-width: 62ch; font-size: .9375rem; color: #3B4453; }
+.status-strip strong { color: var(--navy); }
+.caps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 1rem; }
+.caps > li { margin: 0; padding: 1.5rem 1.5rem 1.5rem 0; border-top: 1px solid var(--rule); }
+.caps > li + li { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+.caps h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+.caps p, .caps ul { color: var(--muted); font-size: .9375rem; }
+.caps ul { margin: .6rem 0 0 1.1rem; }
+.caps .n { font-family: var(--serif); color: var(--bronze); }
+.footnote { font-size: .8125rem; color: #C2C5CC; max-width: var(--wrap); margin: 0 auto; padding: 1rem var(--gutter) 2rem; }
+.footnote a { color: var(--gold); }
+.table-wrap { overflow-x: auto; margin-top: 1rem; }
+.evidence-table { width: 100%; border-collapse: collapse; font-size: .9375rem; min-width: 38rem; }
+.evidence-table th, .evidence-table td { text-align: left; vertical-align: top; padding: .75rem .75rem .75rem 0; border-top: 1px solid var(--rule); }
+.evidence-table thead th { border-top: 0; border-bottom: 1px solid var(--navy); font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 860px) {
+  .caps { grid-template-columns: 1fr; }
+  .caps > li, .caps > li + li { padding: 1.25rem 0; border-left: 0; }
+}
+.section-intro { margin-top: 1rem; max-width: 62ch; color: var(--muted); }
+.caps ul li { margin: .25rem 0; padding: 0; border: 0; }
+.caps ul { list-style: disc; }

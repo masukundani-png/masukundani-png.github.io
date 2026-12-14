@@ -1,6 +1,6 @@
 # Khumbulani Lindani Masuku: Portfolio
 
-Live site: https://masukundani-png.github.io/ | [Projects](https://masukundani-png.github.io/projects.html) | [Prompt engineering](https://masukundani-png.github.io/prompt-engineering.html)
+Live site: https://masukundani-png.github.io/ | [Projects](https://masukundani-png.github.io/projects.html) | [Finance](https://masukundani-png.github.io/finance.html) | [Evidence](https://masukundani-png.github.io/evidence.html) | [Prompt engineering](https://masukundani-png.github.io/prompt-engineering.html)
 
 ## Projects
 
@@ -154,4 +154,6 @@ Static HTML, CSS and one small script, with no build step and no dependencies. G
 - `assets/site.js`: mobile menu toggle. Pages work without it
 - `fonts/`: self-hosted Newsreader and Inter (SIL Open Font License, see `fonts/LICENSE.txt`)
 - `images/`: screenshots. Use demo data only and remove names, student numbers and other personal data first.
-- **CV:** replace `Khumbulani_Masuku_CV.pdf`. Keep it a public version without referees, phone numbers, ID details or date of birth.
+- **CV:** replace `Khumbulani_Masuku_CV.pdf`. Keep it a public version without referees, phone numbers, street or suburb address, ID or licence details, or date of birth. (The site's contact section lists two phone numbers at the owner's request; the CV does not.)
+- **Evidence:** headline figures are self-reported. When a figure changes, update `index.html`, `projects.html`, `evidence.html` and the CV together, and do not add a figure that cannot be explained on `evidence.html`.
+- **Labels:** every case study and prototype carries a type (Professional, Academic research, Personal project, Experimental prototype) and a status. Do not describe prototypes as deployed commercially or inside an institution. Every finance page opens with its type, data and how to reproduce it.
