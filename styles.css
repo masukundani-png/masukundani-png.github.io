@@ -368,3 +368,33 @@ tbody th { font-weight: 500; }
 .footnote strong { color: var(--ivory); font-weight: 600; }
 .more { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 @media (max-width: 860px) { .portrait { order: 0; } .portrait img { max-width: 200px; } }
+
+/* Black theme: near-black pages, ivory text, bronze and gold accents.
+   Overrides the light theme above; remove this block to restore navy and ivory. */
+:root {
+  color-scheme: dark;
+  --navy: #F1EDE2;          /* primary text and borders on black */
+  --navy-2: #1A1A1A;
+  --paper: #121212;
+  --ink: #D6D2C7;
+  --muted: #A5A29A;
+  --bronze: #C9A45C;
+  --green: #86BFA3;
+  --rule: #2B2B2B;
+  --bg: #0A0A0A;
+  --black: #000000;
+}
+html, body { background: var(--bg); }
+::selection { background: var(--gold); color: #000; }
+.skip { background: var(--gold); color: #000; }
+.site { background: rgba(10, 10, 10, .94); }
+.site nav a.cv:hover { background: var(--navy); color: #000; }
+.hero, .section.dark, .contact, footer { background: var(--black); }
+.section.alt { background: var(--paper); }
+.btn.primary { color: #000; }
+.btn.primary:hover { background: var(--ivory); border-color: var(--ivory); color: #000; }
+.facts li, article.entry p, .note, .status-strip { color: var(--ink); }
+code { background: #1D1D1D; }
+pre { background: var(--black); border: 1px solid var(--rule); }
+.hero, .section.dark, .contact { border-bottom: 1px solid var(--rule); }
+footer p a { display: inline-block; padding: .65rem 0; }
