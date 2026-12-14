@@ -13,6 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
+import sys; sys.path.insert(0, str(HERE.parent)); from fetch_yahoo import ensure; ensure("fx-hedge")      # downloads missing raw data from Yahoo Finance
 IMG = HERE.parent.parent / "images"
 GAP = 0.04          # ASSUMPTION: rand 3-month rate minus US 3-month rate, per year. Forward = spot x (1 + GAP x 0.25)
 TENOR = 63          # trading days to the payment date (about three months)

@@ -135,7 +135,9 @@ Each folder under `models/` holds a Python script, a `results.json` (the numbers
 | `monte-carlo-npv`, `retirement-fees` | None. All inputs are assumptions set at the top of the script. |
 | `procurement` | None. Builds the Excel model; `check_model.py` recomputes it independently. |
 | `crypto-risk`, `portfolio`, `wacc` | Download Yahoo Finance data into `data/` on first run. |
-| `distress`, `dividends`, `earnings-quality`, `fx-hedge`, `gold-miners`, `momentum`, `working-capital` | Read raw Yahoo Finance downloads kept in `data/` on the author's machine. Those files are not committed (see `.gitignore`) and the scripts do not yet download them, so a fresh clone cannot rerun these seven until a download step is added. |
+| `distress`, `dividends`, `earnings-quality`, `fx-hedge`, `gold-miners`, `momentum`, `working-capital` | Download missing Yahoo Finance data into `data/` on first run, using `models/fetch_yahoo.py` (also runnable alone: `python models/fetch_yahoo.py distress`). |
+
+Yahoo Finance's endpoints are unofficial and can change or refuse requests. Prices and statements update daily, so a fresh run gives slightly different numbers from the pages (in a test from a clean copy, headline figures matched, with one company moving between score zones in the distress screen and the top dividend yield moving from 14.4% to 14.5%). Raw downloads are not committed.
 
 The Solar, credit, valuation and forecast memos have no folder here; their models are in the separate [finance-portfolio](https://github.com/masukundani-png/finance-portfolio) repository.
 

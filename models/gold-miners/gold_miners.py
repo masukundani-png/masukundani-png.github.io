@@ -15,6 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
+import sys; sys.path.insert(0, str(HERE.parent)); from fetch_yahoo import ensure; ensure("gold-miners")      # downloads missing raw data from Yahoo Finance
 IMG = HERE.parent.parent / "images"
 MINERS = {"GFI.JO": "Gold Fields", "HAR.JO": "Harmony", "DRD.JO": "DRDGOLD", "PAN.JO": "Pan African Resources", "SSW.JO": "Sibanye-Stillwater"}
 WIN = 104        # rolling window, weeks (two years)

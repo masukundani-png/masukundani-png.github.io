@@ -17,6 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).parent
+import sys; sys.path.insert(0, str(HERE.parent)); from fetch_yahoo import ensure; ensure("earnings-quality")      # downloads missing raw data from Yahoo Finance
 IMG = HERE.parent.parent / "images"
 CUT = -1.78
 CO = {"SHP": "Shoprite", "PIK": "Pick n Pay", "WHL": "Woolworths", "SPP": "Spar", "SOL": "Sasol", "MTN": "MTN", "VOD": "Vodacom",
