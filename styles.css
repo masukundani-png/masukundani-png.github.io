@@ -371,7 +371,7 @@ tbody th { font-weight: 500; }
 
 /* Black theme: near-black pages, ivory text, bronze and gold accents.
    Overrides the light theme above; remove this block to restore navy and ivory. */
-:root {
+html:not([data-theme="light"]) {
   color-scheme: dark;
   --navy: #F1EDE2;          /* primary text and borders on black */
   --navy-2: #1A1A1A;
@@ -384,17 +384,22 @@ tbody th { font-weight: 500; }
   --bg: #0A0A0A;
   --black: #000000;
 }
-html, body { background: var(--bg); }
-::selection { background: var(--gold); color: #000; }
-.skip { background: var(--gold); color: #000; }
-.site { background: rgba(10, 10, 10, .94); }
-.site nav a.cv:hover { background: var(--navy); color: #000; }
-.hero, .section.dark, .contact, footer { background: var(--black); }
-.section.alt { background: var(--paper); }
-.btn.primary { color: #000; }
-.btn.primary:hover { background: var(--ivory); border-color: var(--ivory); color: #000; }
-.facts li, article.entry p, .note, .status-strip { color: var(--ink); }
-code { background: #1D1D1D; }
-pre { background: var(--black); border: 1px solid var(--rule); }
-.hero, .section.dark, .contact { border-bottom: 1px solid var(--rule); }
-footer p a { display: inline-block; padding: .65rem 0; }
+html:not([data-theme="light"]), html:not([data-theme="light"]) body { background: var(--bg); }
+html:not([data-theme="light"]) ::selection { background: var(--gold); color: #000; }
+html:not([data-theme="light"]) .skip { background: var(--gold); color: #000; }
+html:not([data-theme="light"]) .site { background: rgba(10, 10, 10, .94); }
+html:not([data-theme="light"]) .site nav a.cv:hover { background: var(--navy); color: #000; }
+html:not([data-theme="light"]) .hero,html:not([data-theme="light"]) .section.dark,html:not([data-theme="light"]) .contact,html:not([data-theme="light"]) footer { background: var(--black); }
+html:not([data-theme="light"]) .section.alt { background: var(--paper); }
+html:not([data-theme="light"]) .btn.primary { color: #000; }
+html:not([data-theme="light"]) .btn.primary:hover { background: var(--ivory); border-color: var(--ivory); color: #000; }
+html:not([data-theme="light"]) .facts li,html:not([data-theme="light"]) article.entry p,html:not([data-theme="light"]) .note,html:not([data-theme="light"]) .status-strip { color: var(--ink); }
+html:not([data-theme="light"]) code { background: #1D1D1D; }
+html:not([data-theme="light"]) pre { background: var(--black); border: 1px solid var(--rule); }
+html:not([data-theme="light"]) .hero,html:not([data-theme="light"]) .section.dark,html:not([data-theme="light"]) .contact { border-bottom: 1px solid var(--rule); }
+html:not([data-theme="light"]) footer p a { display: inline-block; padding: .65rem 0; }
+
+/* Theme toggle (shown only when JavaScript is available) */
+.theme-toggle { display: none; font: inherit; font-size: .8125rem; font-weight: 600; background: none; color: var(--navy); border: 1px solid var(--rule); padding: .45rem .85rem; border-radius: 2px; cursor: pointer; min-height: 2.25rem; }
+.theme-toggle:hover { border-color: var(--bronze); }
+.js .theme-toggle { display: inline-block; }

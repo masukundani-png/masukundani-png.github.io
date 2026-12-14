@@ -15,3 +15,25 @@
     if (e.key === 'Escape') btn.setAttribute('aria-expanded', 'false');
   });
 })();
+
+// Theme toggle: black by default, light on request. The choice is remembered on this device.
+(function () {
+  var btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function paint() {
+    var light = root.getAttribute('data-theme') === 'light';
+    btn.textContent = light ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('aria-pressed', String(light));
+    if (meta) meta.setAttribute('content', light ? '#0F1B2D' : '#000000');
+  }
+  btn.addEventListener('click', function () {
+    var light = root.getAttribute('data-theme') === 'light';
+    if (light) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+    try { localStorage.setItem('theme', light ? 'dark' : 'light'); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
