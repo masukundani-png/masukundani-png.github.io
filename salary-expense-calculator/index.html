@@ -196,22 +196,22 @@ const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
 const annualise=(a,f)=>r2((+a||0)*(FREQ[f]||1));
 
 const PRESETS={
- us:{label:'United States (federal, single filer)',cfg:{cur:'$',code:'USD',year:'Tax year 2025',allowance:15750,allowanceLabel:'Standard deduction',taperFrom:null,taperRate:0.5,credit:0,creditLabel:'Tax credit',retCap:23500,retCapPct:null,
-  brackets:[{upTo:11925,rate:.10},{upTo:48475,rate:.12},{upTo:103350,rate:.22},{upTo:197300,rate:.24},{upTo:250525,rate:.32},{upTo:626350,rate:.35},{upTo:null,rate:.37}],
-  payroll:[{label:'Social Security',rate:.062,from:0,to:176100},{label:'Medicare',rate:.0145,from:0,to:null}],
+ us:{label:'United States (federal, single filer)',cfg:{cur:'$',code:'USD',tv:'2026',year:'Tax year 2026',allowance:16100,allowanceLabel:'Standard deduction',taperFrom:null,taperRate:0.5,credit:0,creditLabel:'Tax credit',retCap:24500,retCapPct:null,
+  brackets:[{upTo:12400,rate:.10},{upTo:50400,rate:.12},{upTo:105700,rate:.22},{upTo:201775,rate:.24},{upTo:256225,rate:.32},{upTo:640600,rate:.35},{upTo:null,rate:.37}],
+  payroll:[{label:'Social Security',rate:.062,from:0,to:184500},{label:'Medicare',rate:.0145,from:0,to:null}],
   vatRate:0,vatLabel:'Sales tax',vatThreshold:null,corpRate:.21,corpLabel:'Federal corporate income tax',employerRate:.0765,employerLabel:'Employer payroll tax (FICA)',
-  note:'Federal income tax only. Sales tax varies by state, so the rate is set to 0 here; enter your state rate under Tax settings if you charge it. State and local income tax, credits and itemised deductions are not included. Rates are the 2025 tables, so check them for the current year.'},scale:1},
- uk:{label:'United Kingdom (England, Wales, NI)',cfg:{cur:'£',code:'GBP',year:'Tax year 2025/26',allowance:12570,allowanceLabel:'Personal allowance',taperFrom:100000,taperRate:0.5,credit:0,creditLabel:'Tax credit',retCap:60000,retCapPct:null,
+  note:'Federal income tax only. Sales tax varies by state, so the rate is set to 0 here; enter your state rate under Tax settings if you charge it. State and local income tax, credits and itemised deductions are not included. Rates are the 2026 tables published by the IRS and SSA; check them each year.'},scale:1},
+ uk:{label:'United Kingdom (England, Wales, NI)',cfg:{cur:'£',code:'GBP',tv:'2026-27',year:'Tax year 2026/27',allowance:12570,allowanceLabel:'Personal allowance',taperFrom:100000,taperRate:0.5,credit:0,creditLabel:'Tax credit',retCap:60000,retCapPct:null,
   brackets:[{upTo:37700,rate:.20},{upTo:125140,rate:.40},{upTo:null,rate:.45}],
   payroll:[{label:'Employee National Insurance',rate:.08,from:12570,to:50270},{label:'Employee National Insurance (above upper limit)',rate:.02,from:50270,to:null}],
   vatRate:.20,vatLabel:'VAT',vatThreshold:90000,corpRate:.25,corpLabel:'Corporation tax',employerRate:.15,employerLabel:'Employer National Insurance',
-  note:'Income tax bands apply to income after the personal allowance, which tapers away between 100,000 and 125,140. Scottish rates, student loans and the employer NI threshold are not modelled. Rates are 2025/26, so check them for the current year.'},scale:.8},
- za:{label:'South Africa (SARS)',cfg:{cur:'R',code:'ZAR',year:'Tax year 2025/26',allowance:0,allowanceLabel:'Tax-free allowance',taperFrom:null,taperRate:0.5,credit:17235,creditLabel:'Primary rebate',retCap:350000,retCapPct:.275,
-  brackets:[{upTo:237100,rate:.18},{upTo:370500,rate:.26},{upTo:512800,rate:.31},{upTo:673000,rate:.36},{upTo:857900,rate:.39},{upTo:1817000,rate:.41},{upTo:null,rate:.45}],
+  note:'Income tax bands apply to income after the personal allowance, which tapers away between 100,000 and 125,140. Scottish rates, student loans and the employer NI threshold are not modelled. Rates are the 2026/27 tables from GOV.UK, which freezes these thresholds to April 2028; check them each year.'},scale:.8},
+ za:{label:'South Africa (SARS)',cfg:{cur:'R',code:'ZAR',tv:'2026-27',year:'Tax year 2026/27',allowance:0,allowanceLabel:'Tax-free allowance',taperFrom:null,taperRate:0.5,credit:17820,creditLabel:'Primary rebate',retCap:430000,retCapPct:.275,
+  brackets:[{upTo:245100,rate:.18},{upTo:383100,rate:.26},{upTo:530200,rate:.31},{upTo:695800,rate:.36},{upTo:887000,rate:.39},{upTo:1878600,rate:.41},{upTo:null,rate:.45}],
   payroll:[{label:'UIF (employee)',rate:.01,from:0,to:212544}],
-  vatRate:.15,vatLabel:'VAT',vatThreshold:1000000,corpRate:.27,corpLabel:'Corporate income tax',employerRate:.02,employerLabel:'Employer UIF and SDL',
-  note:'Primary rebate only. Secondary and tertiary rebates (age 65+), medical credits and the small business tax tables are not applied. Rates are the 2025/26 tables, so check SARS for the current year.'},scale:9},
- custom:{label:'Custom (set your own rates)',cfg:{cur:'$',code:'',year:'Financial year',allowance:0,allowanceLabel:'Tax-free allowance',taperFrom:null,taperRate:0.5,credit:0,creditLabel:'Tax credit',retCap:null,retCapPct:null,
+  vatRate:.15,vatLabel:'VAT',vatThreshold:2300000,corpRate:.27,corpLabel:'Corporate income tax',employerRate:.02,employerLabel:'Employer UIF and SDL',
+  note:'Primary rebate only. Secondary and tertiary rebates (age 65+), medical credits and the small business tax tables are not applied. Rates are the 2026/27 tables from Budget 2026; check SARS each year.'},scale:9},
+ custom:{label:'Custom (set your own rates)',cfg:{cur:'$',code:'',tv:'custom',year:'Financial year',allowance:0,allowanceLabel:'Tax-free allowance',taperFrom:null,taperRate:0.5,credit:0,creditLabel:'Tax credit',retCap:null,retCapPct:null,
   brackets:[{upTo:20000,rate:.10},{upTo:80000,rate:.25},{upTo:null,rate:.40}],
   payroll:[{label:'Payroll contribution',rate:.05,from:0,to:null}],
   vatRate:.15,vatLabel:'VAT',vatThreshold:null,corpRate:.25,corpLabel:'Corporate income tax',employerRate:0,employerLabel:'Employer payroll tax',
@@ -497,7 +497,7 @@ function fresh(presetId){
   const st={report:{journal:true,ledger:false,years:true},proj:{years:5,income:6,exp:5,index:5},mode:'person',presetId,tax:clone(p.cfg),person:sampleData('person',p.scale),business:sampleData('business',p.scale)};
   st.person.period=st.business.period=p.cfg.year;return st;
 }
-function load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.person&&o.business&&o.tax&&PRESETS[o.presetId]){const d=PRESETS[o.presetId].cfg;['vatRate','vatLabel','vatThreshold'].forEach(k=>{if(o.tax[k]===undefined)o.tax[k]=d[k];});if(!o.report)o.report={journal:true,ledger:false,years:true};if(!o.proj)o.proj={years:5,income:6,exp:5,index:5};if(o.business.vatReg===undefined){o.business.vatReg=true;o.business.vatPaidPct=90;}return o;}}}catch(e){}return null;}
+function load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.person&&o.business&&o.tax&&PRESETS[o.presetId]){const d=PRESETS[o.presetId].cfg;if(o.tax.tv!==d.tv){const old=o.tax.year,cc=o.currencyChosen;o.tax=JSON.parse(JSON.stringify(d));if(cc){const c=CURR.find(x=>x[0]===cc);if(c){o.tax.cur=c[1];o.tax.code=c[0];}}['person','business'].forEach(m=>{if(!o[m].period||o[m].period===old)o[m].period=d.year;});}['vatRate','vatLabel','vatThreshold'].forEach(k=>{if(o.tax[k]===undefined)o.tax[k]=d[k];});if(!o.report)o.report={journal:true,ledger:false,years:true};if(!o.proj)o.proj={years:5,income:6,exp:5,index:5};if(o.business.vatReg===undefined){o.business.vatReg=true;o.business.vatPaidPct=90;}return o;}}}catch(e){}return null;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 S=load()||fresh('za');
 

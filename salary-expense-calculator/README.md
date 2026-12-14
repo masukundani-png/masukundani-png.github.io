@@ -22,6 +22,6 @@ Open `index.html` in any modern browser, or host the folder on GitHub Pages.
 
 ## Important
 
-The built-in tax tables are the **2025** figures. Check them against the current tax year before relying on the results, and edit them under *Tax settings* if they have changed. Results are planning estimates, not tax or legal advice. State and local taxes, VAT edge cases and carrying business losses forward are not modelled.
+The built-in tax tables are South Africa **2026/27** (SARS, Budget 2026), United Kingdom **2026/27** (GOV.UK) and United States **2026** (IRS and SSA), checked against those official pages in December 2026. Check them again each tax year, and edit them under *Tax settings* if they have changed. Results are planning estimates, not tax or legal advice. State and local taxes, VAT edge cases and carrying business losses forward are not modelled.
 
 The PDF export loads the open-source libraries [jsPDF](https://github.com/parallax/jsPDF) and [jsPDF-AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) from a CDN when the page opens.
