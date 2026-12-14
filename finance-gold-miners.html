@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold miners, gold and the rand | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="How much of five JSE miners' share-price swings comes from gold, the rand and the market, and how stable the link is.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gold miners, gold and the rand | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="How much of five JSE miners' share-price swings comes from gold, the rand and the market, and how stable the link is.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-gold-miners.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Commodity and currency exposure</p>
+    <h1>How much do JSE gold miners really follow gold and the rand?</h1>
+    <p class="summary">Regression and rolling-window analysis of five JSE miners against dollar gold, USD/ZAR and the market, 2016 to 2026, built with AI assistance. Not investment advice.</p>
+    <p class="note">Unverified: prices are from Yahoo Finance and were not checked against another source. The results describe 2016 to 2026 only, a period with an unusually strong gold rally.</p>
+        <div class="links"><a href="models/gold-miners/gold_miners.py">Python model</a><a href="models/gold-miners/results.json">Results (JSON)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Conclusion</h2>
+      <p>For the three large gold producers, the gold price in dollars does most of the work. Over 570 weeks, a 1% move in gold went with a move of about 1.8% to 2.0% in Gold Fields, Harmony and DRDGOLD, and gold on its own explains 33% to 42% of their weekly share-price swings. The rand adds a smaller effect in the same direction: a 1% weaker rand went with about 0.3% to 0.4% higher shares, holding gold and the market fixed.</p>
+      <p>The link is not stable. Measured against the rand gold price over rolling two-year windows, Gold Fields' sensitivity has ranged from 0.2 to 2.3, and the latest window sits near 0.9. A single full-period number overstates how reliably a miner follows gold today.</p>
+      <p>Sibanye-Stillwater behaves differently. Its gold link is weaker (1.1), the rand effect is not distinguishable from zero, and the overall market matters far more (1.6). That fits a business weighted toward platinum-group metals, but I have not checked its product mix.</p>
+      <h2 class="memo">The question</h2>
+      <p>A rand-based investor or treasurer holding a gold miner faces two bets at once: the dollar gold price and the exchange rate. How much of the share's movement comes from each, and is the relationship stable enough to plan around?</p>
+      <h2 class="memo">Method and assumptions</h2>
+      <ul class="bullets"><li><strong>Data:</strong> Yahoo Finance daily closes from 2016 to December 2026 for COMEX gold futures, USD/ZAR, the JSE All Share index and five JSE miners (dividends included). Everything is converted to weekly (Friday) log returns.</li><li><strong>Model:</strong> for each share, weekly return = a + b x gold + c x USD/ZAR + d x All Share. Errors are corrected for weekly autocorrelation (Newey-West, 4 lags). Ranges are 95% confidence intervals.</li><li><strong>Rolling check:</strong> a two-year (104-week) rolling beta of each share to the rand price of gold (gold return plus rand return).</li><li><strong>Cleaning:</strong> two weeks of Pan African Resources were dropped because a bad price print (9 against about 800) reversed the next week.</li></ul>
+      <figure class="chart"><img src="images/gold-miners.png" alt="Left: bars showing each miner's sensitivity to the gold price (about 1.1 to 2.0) and to USD/ZAR (about 0.3 to 0.4, none for Sibanye), with 95 percent ranges. Right: two-year rolling beta to the rand gold price for the five miners, ranging between about zero and 2.3 and converging near 1 at the end." loading="lazy"><figcaption>Left: sensitivity of each share to gold and to the rand, holding the market fixed, with 95% ranges. Right: how the sensitivity to the rand gold price has drifted over two-year windows.</figcaption></figure>
+      <h2 class="memo">The numbers</h2>
+      <div class="table"><table><thead><tr><th scope="col">Share</th><th scope="col">Weeks</th><th scope="col">From</th><th scope="col">Sensitivity to gold (95% range)</th><th scope="col">Sensitivity to USD/ZAR (95% range)</th><th scope="col">Sensitivity to All Share</th><th scope="col">Explained by gold alone</th><th scope="col">Explained by all three</th></tr></thead><tbody><tr><th scope="row">Gold Fields</th><td>570</td><td>2016</td><td>1.89 (1.61 to 2.18)</td><td>0.31 (0.11 to 0.52)</td><td>0.56</td><td>42%</td><td>46%</td></tr><tr><th scope="row">Harmony</th><td>570</td><td>2016</td><td>2.01 (1.68 to 2.34)</td><td>0.35 (0.08 to 0.62)</td><td>0.55</td><td>36%</td><td>39%</td></tr><tr><th scope="row">DRDGOLD</th><td>570</td><td>2016</td><td>1.83 (1.53 to 2.12)</td><td>0.36 (0.10 to 0.61)</td><td>0.30</td><td>33%</td><td>34%</td></tr><tr><th scope="row">Pan African Resources</th><td>566</td><td>2016</td><td>1.39 (1.08 to 1.70)</td><td>0.42 (0.23 to 0.62)</td><td>0.34</td><td>26%</td><td>29%</td></tr><tr><th scope="row">Sibanye-Stillwater</th><td>355</td><td>2020</td><td>1.12 (0.84 to 1.40)</td><td>-0.06 (-0.34 to 0.21)</td><td>1.61</td><td>34%</td><td>55%</td></tr></tbody></table></div>
+      <p>A sensitivity of 1.9 means a 1% rise in gold went with a 1.9% rise in the share, other drivers held fixed. Over this period gold's weekly volatility was 16% a year and the rand's 19%; the two were slightly negatively correlated (-0.16).</p>
+      <h2 class="memo">How stable is it?</h2>
+      <div class="table"><table><thead><tr><th scope="col">Share</th><th scope="col">Beta to rand gold price, full period</th><th scope="col">Range across two-year windows</th><th scope="col">Latest window</th></tr></thead><tbody><tr><th scope="row">Gold Fields</th><td>1.02</td><td>0.23 to 2.27</td><td>0.88</td></tr><tr><th scope="row">Harmony</th><td>1.09</td><td>0.48 to 2.05</td><td>0.97</td></tr><tr><th scope="row">DRDGOLD</th><td>1.00</td><td>0.43 to 2.17</td><td>0.96</td></tr><tr><th scope="row">Pan African Resources</th><td>0.90</td><td>0.50 to 1.46</td><td>1.01</td></tr><tr><th scope="row">Sibanye-Stillwater</th><td>0.66</td><td>-0.18 to 1.05</td><td>0.89</td></tr></tbody></table></div>
+      <h2 class="memo">A rough scenario</h2>
+      <p>If the full-period estimates held, gold falling 10% would cost the shares about the first figure below, and a 10% gold fall with a 5% stronger rand would cost about the second. This is simple arithmetic on past relationships, not a forecast.</p>
+      <div class="table"><table><thead><tr><th scope="col">Share</th><th scope="col">Gold -10%</th><th scope="col">Gold -10% and rand 5% stronger</th></tr></thead><tbody><tr><th scope="row">Gold Fields</th><td>-19%</td><td>-21%</td></tr><tr><th scope="row">Harmony</th><td>-20%</td><td>-22%</td></tr><tr><th scope="row">DRDGOLD</th><td>-18%</td><td>-20%</td></tr><tr><th scope="row">Pan African Resources</th><td>-14%</td><td>-16%</td></tr><tr><th scope="row">Sibanye-Stillwater</th><td>-11%</td><td>-11%</td></tr></tbody></table></div>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>Each company's actual hedging, costs in rand and output mix, which explain why sensitivities differ and drift.</li><li>Prices at the same moment: COMEX futures and JSE shares close at different times on a Friday, which blurs weekly links slightly.</li><li>A longer or different window. 2016 to 2026 includes an exceptional gold rally, so the sensitivities may not describe a flat or falling gold market.</li></ul>
+      <p><strong>Limitations. </strong>These are statistical associations, not causes. R-squared is 29% to 55%, so most weekly movement comes from something other than the three drivers. Gold Fields has operations outside South Africa, so a rand effect is not obviously a cost effect; I did not investigate it. Sibanye-Stillwater has data only from February 2020. Data is from Yahoo Finance's unofficial endpoints and was not checked against other sources. Not investment advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>
