@@ -1,8 +1,8 @@
 """Government bond yield curve and interest-rate shock analysis.
 
-Input: data/zar_curve.csv (tenor in years, yield in %). THE SHIPPED CURVE IS ILLUSTRATIVE: only the 10-year level
-is tied to a published figure. Replace the CSV with real South African government bond yields and rerun to
-regenerate results.json and the charts. Run:  python bond_curve.py     Needs: numpy pandas scipy matplotlib
+Input: data/zar_curve.csv (tenor in years, yield in %). The shipped curve was supplied by the site owner; its
+source and date are not stated. Replace the CSV with another curve and rerun to regenerate results.json and the chart.
+Run:  python bond_curve.py     Needs: numpy pandas scipy matplotlib
 """
 import json
 from pathlib import Path
@@ -83,7 +83,7 @@ NAVY, GOLD, GREEN, RED, GREY = "#0F1B2D", "#9A7430", "#2C5A4A", "#B23A2E", "#AEB
 fig, ax = plt.subplots(1, 2, figsize=(9.8, 4))
 tt = np.linspace(1, 30, 120)
 ax[0].plot(tt, ns(tt, b0, b1, b2, lam) * 100, color=NAVY, lw=2, label="Nelson-Siegel fit")
-ax[0].scatter(T, Y * 100, color=GOLD, zorder=3, label="Input yields (illustrative)")
+ax[0].scatter(T, Y * 100, color=GOLD, zorder=3, label="Input yields")
 for nm, s, c in (("+200bp", SCEN["Parallel +200bp"], RED), ("Steepener", SCEN["Steepener (2y -100bp, 20y +100bp)"], GREEN)):
     ax[0].plot([n for n in HOLD], [ytm[n] * 100 + s[n] / 100 for n in HOLD], "--o", color=c, ms=4, lw=1.2, label=f"Bond yields after {nm}")
 ax[0].set_xlabel("Maturity (years)"); ax[0].set_ylabel("Yield (%)"); ax[0].set_title("Yield curve and two shocks", fontsize=10); ax[0].legend(frameon=False, fontsize=8, loc="lower right")
