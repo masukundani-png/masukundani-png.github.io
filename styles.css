@@ -343,7 +343,6 @@ tbody th { font-weight: 500; }
 .caps p, .caps ul { color: var(--muted); font-size: .9375rem; }
 .caps ul { margin: .6rem 0 0 1.1rem; }
 .caps .n { font-family: var(--serif); color: var(--bronze); }
-.footnote { font-size: .8125rem; color: #C2C5CC; max-width: var(--wrap); margin: 0 auto; padding: 1rem var(--gutter) 2rem; }
 .footnote a { color: var(--gold); }
 .table-wrap { overflow-x: auto; margin-top: 1rem; }
 .evidence-table { width: 100%; border-collapse: collapse; font-size: .9375rem; min-width: 38rem; }
@@ -357,10 +356,15 @@ tbody th { font-weight: 500; }
 .caps ul li { margin: .25rem 0; padding: 0; border: 0; }
 .caps ul { list-style: disc; }
 
-/* Justified running text (hyphenation limits gaps on narrow screens) */
-main p, main li, main dd, main figcaption, .intro, .summary, .note {
-  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+/* Long prose only is justified; short or narrow blocks stay ragged-right to avoid word-gap rivers */
+@media (min-width: 760px) {
+  .case dd, .page-body section > p, .page-body section > ul > li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+  .case dd.results, .case dd ul, .note, .status-strip, .meta { text-align: left; hyphens: none; }
 }
-.metrics span, .metrics li, .badge, .tags li, .links, .meta, .eyebrow, .kicker, .case-result, .case-result span, .stat, .stat small, .btn, .actions, .flow li, .flow p, .cred li, .evidence-table td, .evidence-table th, main td, main th, footer p, nav a, .caps .n, .num { text-align: left; hyphens: none; }
-.caps ul li, .caps p, .note, .status-strip { text-align: justify; hyphens: auto; }
-h1, h2, h3, h4, summary, dt, figure.flow, .pillars li { text-align: left; hyphens: none; }
+/* Hero strapline sits under the name, sentence case */
+.hero .strap { margin-top: 1rem; color: var(--gold); font-weight: 600; font-size: 1.0625rem; line-height: 1.5; max-width: 40ch; }
+/* Results caveat: readable, left-aligned, unhyphenated */
+.footnote { font-size: .9375rem; color: #D5D3CC; text-align: left; hyphens: none; }
+.footnote strong { color: var(--ivory); font-weight: 600; }
+.more { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+@media (max-width: 860px) { .portrait { order: 0; } .portrait img { max-width: 200px; } }
