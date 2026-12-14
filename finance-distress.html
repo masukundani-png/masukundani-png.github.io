@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which JSE companies look financially fragile? | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Altman Z-score screen of 31 non-financial JSE companies, with an interest-cover cross-check.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Which JSE companies look financially fragile? | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Altman Z-score screen of 31 non-financial JSE companies, with an interest-cover cross-check.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-distress.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Credit screening</p>
+    <h1>Which JSE companies look financially fragile?</h1>
+    <p class="summary">Altman Z'' screen of 31 non-financial JSE companies, built with AI assistance. Not investment or credit advice.</p>
+    <p class="note">Unverified: the score and its zones are Altman's published ones, not tested on South African failures. Statements are from Yahoo Finance and were not tied back to annual reports by hand.</p>
+        <div class="links"><a href="models/distress/distress.py">Python model</a><a href="models/distress/results.json">Results (JSON)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Conclusion</h2>
+      <p>On the standard Altman Z'' test, none of 31 listed non-financial companies sits in the distress zone. 23 are in the safe zone and 8 in the grey zone: Sappi, Spar, Life Healthcare, Pick n Pay, Sibanye-Stillwater, Woolworths, MTN, Dis-Chem. The weakest scores belong to Sappi (3.8) and Spar (3.9).</p>
+      <p>The score is a triage tool, not a verdict. It flags Pick n Pay as grey but not alarming (4.4), even though its operating profit did not cover its interest bill (0.96x). It rates Aspen comfortably safe (9.6) while its latest operating profit covered interest only 0.72x. The reason is the formula: large retained earnings and equity can mask a thin current year. A second test on interest cover and cash flow is needed, and I show it in the table below.</p>
+      <p>Direction matters as much as level. Over the years available, the biggest falls in score were Sibanye-Stillwater (-3.4), Sappi (-3.2) and African Rainbow (-2.6), and the biggest rise was Telkom (+3.4).</p>
+      <h2 class="memo">The question</h2>
+      <p>If you had to pick out the listed South African companies whose finances deserve a closer look, where would you start? This screen uses only public annual statements, so anyone can repeat it.</p>
+      <h2 class="memo">Method and assumptions</h2>
+      <ul class="bullets"><li><strong>Score:</strong> Altman's Z'' for non-US and non-manufacturing firms: 3.25 + 6.56 x (working capital / assets) + 3.26 x (retained earnings / assets) + 6.72 x (operating profit / assets) + 1.05 x (book equity / liabilities).</li><li><strong>Zones:</strong> above 5.85 safe, 1.10 to 5.85 grey, below 1.10 distress. These are Altman's published cut-offs, not ones I fitted.</li><li><strong>Companies:</strong> 31 large and mid-cap non-financial JSE shares chosen by me from retail, mining, telecoms, health and food. Banks, insurers and property funds are left out because the formula does not suit them.</li><li><strong>Data:</strong> latest annual statements from Yahoo Finance, with up to three earlier years for trend. Book values only.</li></ul>
+      <figure class="chart"><img src="images/distress-zscores.png" alt="Horizontal bar chart of Altman Z'' scores for 31 JSE companies, sorted from Sappi and Spar near 3.9 at the bottom up to Impala Platinum near 11.5. Eight companies from Sappi to Dis-Chem are in the grey zone, the rest are safe. Black dots mark each company's earliest year." loading="lazy"><figcaption>Latest Z'' score by company. Dashed lines mark the zone cut-offs at 1.10 and 5.85. Black dots show the same company's score in the earliest year available.</figcaption></figure>
+      <h2 class="memo">The numbers</h2>
+      <div class="table"><table><thead><tr><th scope="col">Company</th><th scope="col">Latest year end</th><th scope="col">Z''</th><th scope="col">Zone</th><th scope="col">Change since earliest year</th><th scope="col">Operating profit / interest</th></tr></thead><tbody><tr><th scope="row">Sappi</th><td>2026-09</td><td>3.8</td><td>grey</td><td>-3.2</td><td>-5.0x</td></tr><tr><th scope="row">Spar</th><td>2025-09</td><td>3.9</td><td>grey</td><td>-0.4</td><td>2.0x</td></tr><tr><th scope="row">Life Healthcare</th><td>2025-09</td><td>4.3</td><td>grey</td><td>-0.7</td><td>-0.8x</td></tr><tr><th scope="row">Pick n Pay</th><td>2026-02</td><td>4.4</td><td>grey</td><td>+1.1</td><td>1.0x</td></tr><tr><th scope="row">Sibanye-Stillwater</th><td>2025-12</td><td>4.6</td><td>grey</td><td>-3.4</td><td>0.9x</td></tr><tr><th scope="row">Woolworths</th><td>2026-06</td><td>5.0</td><td>grey</td><td>-0.2</td><td>2.8x</td></tr><tr><th scope="row">MTN</th><td>2025-12</td><td>5.2</td><td>grey</td><td>-0.2</td><td>3.4x</td></tr><tr><th scope="row">Dis-Chem</th><td>2026-02</td><td>5.3</td><td>grey</td><td>-0.0</td><td>3.5x</td></tr><tr><th scope="row">Shoprite</th><td>2026-06</td><td>5.9</td><td>safe</td><td>-0.2</td><td>3.0x</td></tr><tr><th scope="row">Vodacom</th><td>2026-03</td><td>5.9</td><td>safe</td><td>+0.3</td><td>5.5x</td></tr><tr><th scope="row">Pepkor</th><td>2025-09</td><td>6.0</td><td>safe</td><td>+0.0</td><td>3.3x</td></tr><tr><th scope="row">Netcare</th><td>2025-09</td><td>6.0</td><td>safe</td><td>+0.3</td><td>3.1x</td></tr><tr><th scope="row">Bidcorp</th><td>2026-06</td><td>6.3</td><td>safe</td><td>+0.4</td><td>9.8x</td></tr><tr><th scope="row">RCL Foods</th><td>2026-06</td><td>6.6</td><td>safe</td><td>+1.1</td><td>6.3x</td></tr><tr><th scope="row">Sasol</th><td>2026-06</td><td>6.8</td><td>safe</td><td>+0.7</td><td>3.0x</td></tr><tr><th scope="row">Telkom</th><td>2026-03</td><td>6.8</td><td>safe</td><td>+3.4</td><td>4.4x</td></tr><tr><th scope="row">Anglo American</th><td>2025-12</td><td>7.1</td><td>safe</td><td>-1.2</td><td>2.0x</td></tr><tr><th scope="row">Harmony</th><td>2026-06</td><td>7.7</td><td>safe</td><td>+2.0</td><td>20.9x</td></tr><tr><th scope="row">Famous Brands</th><td>2026-02</td><td>8.2</td><td>safe</td><td>+1.4</td><td>8.2x</td></tr><tr><th scope="row">Mr Price</th><td>2026-03</td><td>8.3</td><td>safe</td><td>+0.4</td><td>7.2x</td></tr><tr><th scope="row">Gold Fields</th><td>2025-12</td><td>9.0</td><td>safe</td><td>+1.1</td><td>44.9x</td></tr><tr><th scope="row">Omnia</th><td>2026-03</td><td>9.1</td><td>safe</td><td>-0.1</td><td>10.1x</td></tr><tr><th scope="row">Northam Platinum</th><td>2026-06</td><td>9.3</td><td>safe</td><td>+2.2</td><td>16.2x</td></tr><tr><th scope="row">Truworths</th><td>2026-06</td><td>9.3</td><td>safe</td><td>-0.4</td><td>9.3x</td></tr><tr><th scope="row">Aspen</th><td>2026-06</td><td>9.6</td><td>safe</td><td>+1.6</td><td>0.7x</td></tr><tr><th scope="row">Exxaro</th><td>2025-12</td><td>9.8</td><td>safe</td><td>-0.6</td><td>11.7x</td></tr><tr><th scope="row">Kumba Iron Ore</th><td>2025-12</td><td>10.2</td><td>safe</td><td>+0.1</td><td>29.9x</td></tr><tr><th scope="row">DRDGOLD</th><td>2026-06</td><td>10.6</td><td>safe</td><td>+0.4</td><td>over 50x</td></tr><tr><th scope="row">Tiger Brands</th><td>2025-09</td><td>10.8</td><td>safe</td><td>+1.1</td><td>over 50x</td></tr><tr><th scope="row">African Rainbow</th><td>2026-06</td><td>11.1</td><td>safe</td><td>-2.6</td><td>23.1x</td></tr><tr><th scope="row">Impala Platinum</th><td>2026-06</td><td>11.5</td><td>safe</td><td>+1.4</td><td>over 50x</td></tr></tbody></table></div>
+      <p>Interest cover below 2 times in the latest year: Sappi (-5.0x), Spar (2.0x), Life Healthcare (-0.8x), Pick n Pay (1.0x), Sibanye-Stillwater (0.9x), Aspen (0.7x). Of these, only Sappi, Spar, Life Healthcare, Pick n Pay, Sibanye-Stillwater are in the grey zone; Aspen score as safe. Interest cover uses the interest-expense line from Yahoo Finance, which is not reported in the same way by every company, so treat the values as a prompt for a closer look.</p>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>A list of actual South African failures, rescues and restructurings, to test whether the score really warned of them. I have not done this, so I cannot say how accurate the zones are for this market.</li><li>A version using market value of equity, which reacts faster than book value.</li><li>Sector adjustments: miners earn volatile profits and retailers carry large leases, so one set of cut-offs is rough.</li></ul>
+      <p><strong>Limitations. </strong>Altman's model was built on a different set of firms and period; I have not re-estimated it for South Africa. Financial years end in different months. Retained earnings and working capital are book figures. The statements come from Yahoo Finance's unofficial endpoints and were not tied back to published annual reports by hand. This is a screen to prompt questions, not a prediction that any company will or will not fail. Not investment or credit advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>

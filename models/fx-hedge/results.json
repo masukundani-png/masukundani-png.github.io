@@ -1,0 +1,98 @@
+{
+ "period": [
+  "2015-03-26",
+  "2026-12-08"
+ ],
+ "n": 143,
+ "gap": 0.04,
+ "spot_now": 17.643590927124023,
+ "us_bill_now": 4.244999885559082,
+ "vol_now": 10.364308529954162,
+ "avg_option_premium_pct": 3.4355099740544244,
+ "strategies": {
+  "unhedged": {
+   "name": "Unhedged",
+   "extra_vs_unhedged_rm": 0.0,
+   "mean_over_budget_pct": 0.9494227120919336,
+   "sd_over_budget_pct": 6.9813064485183896,
+   "p95_over_budget_pct": 11.871349574529159,
+   "best_over_budget_pct": -15.520705240584709,
+   "worst_over_budget_pct": 31.011025045993556,
+   "worst_over_budget_rm": 4.521500587463379,
+   "cheaper_than_unhedged_pct": null
+  },
+  "forward": {
+   "name": "Forward on all",
+   "extra_vs_unhedged_rm": 0.053837408986125095,
+   "mean_over_budget_pct": 1.0000000000000009,
+   "sd_over_budget_pct": 0.0,
+   "p95_over_budget_pct": 1.0000000000000009,
+   "best_over_budget_pct": 1.0000000000000009,
+   "worst_over_budget_pct": 1.0000000000000009,
+   "worst_over_budget_rm": 0.1910180091857896,
+   "cheaper_than_unhedged_pct": 41.95804195804196
+  },
+  "half": {
+   "name": "Forward on half",
+   "extra_vs_unhedged_rm": 0.026918704493062384,
+   "mean_over_budget_pct": 0.9747113560459663,
+   "sd_over_budget_pct": 3.4906532242591943,
+   "p95_over_budget_pct": 6.435674787264569,
+   "best_over_budget_pct": -7.260352620292343,
+   "worst_over_budget_pct": 16.005512522996778,
+   "worst_over_budget_rm": 2.3336517953872686,
+   "cheaper_than_unhedged_pct": 41.95804195804196
+  },
+  "option": {
+   "name": "Call option",
+   "extra_vs_unhedged_rm": 0.17309748858102625,
+   "mean_over_budget_pct": 1.7825921536435572,
+   "sd_over_budget_pct": 4.018999580936257,
+   "p95_over_budget_pct": 4.517445979760768,
+   "best_over_budget_pct": -12.960394360466587,
+   "worst_over_budget_pct": 19.35349829926116,
+   "worst_over_budget_rm": 3.5812757354341187,
+   "cheaper_than_unhedged_pct": 29.37062937062937
+  }
+ },
+ "sensitivity": {
+  "2%": {
+   "forward_minus_unhedged_rm": -0.024175914217543663,
+   "option_minus_unhedged_rm": 0.13727492603085076,
+   "forward_pct_cheaper": 46.15384615384615
+  },
+  "4%": {
+   "forward_minus_unhedged_rm": 0.053837408986125095,
+   "option_minus_unhedged_rm": 0.17309748858102625,
+   "forward_pct_cheaper": 41.95804195804196
+  },
+  "6%": {
+   "forward_minus_unhedged_rm": 0.13185073218979046,
+   "option_minus_unhedged_rm": 0.2055885100827005,
+   "forward_pct_cheaper": 38.46153846153847
+  }
+ },
+ "periods": {
+  "2015 to 2019": {
+   "n": 60,
+   "rand_move_pct": 1.6408034191343297,
+   "forward_minus_unhedged_rm": -0.048771389166513905,
+   "worst_unhedged_over_budget_pct": 26.65434864198626
+  },
+  "2020 to 2022": {
+   "n": 37,
+   "rand_move_pct": 1.4212059240435,
+   "forward_minus_unhedged_rm": -0.02071664810180654,
+   "worst_unhedged_over_budget_pct": 31.011025045993556
+  },
+  "2023 to 2026": {
+   "n": 46,
+   "rand_move_pct": -0.33185601105484225,
+   "forward_minus_unhedged_rm": 0.24764236553855576,
+   "worst_unhedged_over_budget_pct": 8.750771384807997
+  }
+ },
+ "rand_move_mean_pct": 0.9494227120919339,
+ "rand_move_sd_pct": 6.98130644851839,
+ "forward_premium_pct": 1.0
+}

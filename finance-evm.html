@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earned value tracking for a project portfolio | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Earned value management on six hypothetical projects: cost and schedule indexes and forecast cost at completion.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Earned value tracking for a project portfolio | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Earned value management on six hypothetical projects: cost and schedule indexes and forecast cost at completion.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-evm.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Project control</p>
+    <h1>Which projects are over budget or behind, and what will each cost to finish?</h1>
+    <p class="summary">Earned value management on a portfolio of six hypothetical projects, built with AI assistance.</p>
+    <p class="note">Illustrative only: every project, budget and cost figure here is invented to demonstrate the method. None is a real project.</p>
+        <div class="links"><a href="models/evm/evm.py">Python model</a><a href="models/evm/data/projects.csv">Project inputs (CSV)</a><a href="models/evm/results.json">Results (JSON)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Conclusion</h2>
+      <p>This is a worked example on six hypothetical projects with a combined budget of R184 million, eight months into their plans. On these invented numbers, the portfolio has earned R104.2 million of work for R109.7 million spent, so it is slightly over budget (cost index 0.95) and slightly behind plan (schedule index 0.97). If current cost efficiency continues, it finishes at R196.6 million, R12.6 million over budget (6.9%).</p>
+      <p>The overrun is concentrated. Water reticulation alone accounts for R11.2 million and ERP rollout for R4.0 million, while road resurfacing, student housing fit-out and solar installation are forecast to finish under budget by R4.4 million together. The averages hide that, which is the case for tracking each project separately.</p>
+      <p>The "to-complete" index shows how hard recovery would be. ERP rollout would need 2.00 of work per rand from here on, against 0.75 so far, and the clinic upgrade and water reticulation would need 1.20 and 1.23. Recoveries of that size are rare, so the forecast overrun is the safer number to plan around than the original budget.</p>
+      <h2 class="memo">The question</h2>
+      <p>Part-way through several projects, which ones are going wrong, by how much, and what will each cost by the end? Earned value management answers this with a handful of numbers that compare work done, work planned and money spent.</p>
+      <h2 class="memo">Method and assumptions</h2>
+      <ul class="bullets"><li><strong>All data are invented</strong> for this demonstration. The projects, budgets, percent complete and costs are not real, and nothing here describes my own or anyone else's project.</li><li><strong>Planned value (PV):</strong> budget times the planned share of work done by month 8, from a standard S-shaped plan over each project's duration.</li><li><strong>Earned value (EV):</strong> budget times the percent complete. <strong>Actual cost (AC):</strong> money spent to date.</li><li><strong>Cost index (CPI)</strong> = EV / AC. <strong>Schedule index (SPI)</strong> = EV / PV. Below 1 is bad in both.</li><li><strong>Forecast at completion (EAC):</strong> budget / CPI, that is, today's cost efficiency continues. A pessimistic version, AC + (budget - EV) / (CPI x SPI), is in the data file.</li><li><strong>To-complete index (TCPI):</strong> (budget - EV) / (budget - AC), the efficiency needed from now on to finish within budget.</li></ul>
+      <figure class="chart"><img src="images/evm-portfolio.png" alt="Left: scatter of schedule index against cost index for six hypothetical projects, with only Road resurfacing and Solar installation in the on-schedule, under-budget corner. Right: bars of budget against forecast cost for each project, with Water reticulation forecast about R11 million over." loading="lazy"><figcaption>Left: where each project stands (green top-right corner is ahead and under budget). Right: forecast cost against budget, in R million.</figcaption></figure>
+      <h2 class="memo">The numbers (R million)</h2>
+      <div class="table"><table><thead><tr><th scope="col">Project</th><th scope="col">Budget</th><th scope="col">PV</th><th scope="col">EV</th><th scope="col">AC</th><th scope="col">CPI</th><th scope="col">SPI</th><th scope="col">Forecast (EAC)</th><th scope="col">Over / under</th><th scope="col">TCPI</th></tr></thead><tbody><tr><th scope="row">Clinic upgrade</th><td>24</td><td>17.8</td><td>16.8</td><td>18.0</td><td>0.93</td><td>0.94</td><td>25.7</td><td>-1.7</td><td>1.20</td></tr><tr><th scope="row">Road resurfacing</th><td>60</td><td>30.0</td><td>31.2</td><td>30.0</td><td>1.04</td><td>1.04</td><td>57.7</td><td>+2.3</td><td>0.96</td></tr><tr><th scope="row">Student housing fit-out</th><td>18</td><td>16.1</td><td>13.5</td><td>13.0</td><td>1.04</td><td>0.84</td><td>17.3</td><td>+0.7</td><td>0.90</td></tr><tr><th scope="row">ERP rollout</th><td>12</td><td>8.9</td><td>7.2</td><td>9.6</td><td>0.75</td><td>0.81</td><td>16.0</td><td>-4.0</td><td>2.00</td></tr><tr><th scope="row">Solar installation</th><td>30</td><td>18.2</td><td>19.5</td><td>18.6</td><td>1.05</td><td>1.07</td><td>28.6</td><td>+1.4</td><td>0.92</td></tr><tr><th scope="row">Water reticulation</th><td>40</td><td>16.7</td><td>16.0</td><td>20.5</td><td>0.78</td><td>0.96</td><td>51.2</td><td>-11.2</td><td>1.23</td></tr><tr><th scope="row">Portfolio</th><td>184</td><td>107.7</td><td>104.2</td><td>109.7</td><td>0.95</td><td>0.97</td><td>196.6</td><td>-12.6</td><td></td></tr></tbody></table></div>
+      <p>Under the pessimistic forecast the portfolio finishes at R199.0 million. Over or under is budget minus forecast, so a minus sign means overspend.</p>
+      <h2 class="memo">What I would do with each result</h2>
+      <ul class="bullets"><li><strong>Water reticulation:</strong> on schedule but spending too fast. Review contractor rates and scope changes before more work is committed.</li><li><strong>ERP rollout:</strong> behind and over budget, with the weakest indices. Decide whether to cut scope or reset the budget.</li><li><strong>Clinic upgrade:</strong> modestly behind and over. Watch closely; finishing on budget needs 1.20 of work per rand against 0.93 so far.</li><li><strong>Student housing fit-out:</strong> under budget but behind. Check whether cost savings are really delays in work.</li><li><strong>Road resurfacing and solar installation:</strong> ahead and under budget. Keep monthly reporting.</li></ul>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>Real project data. The method works with any monthly cost report and honest percent-complete estimates.</li><li>A month-by-month history for each project, so the trend in the two indices can be tracked and not just the latest value.</li></ul>
+      <p><strong>Limitations. </strong>Every input is invented. Percent complete is a judgement and the easiest number to get wrong. The planned S-curve is generic. The forecast assumes today's efficiency continues, and it ignores risk reserves, inflation and scope changes. Not project-management or financial advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>
