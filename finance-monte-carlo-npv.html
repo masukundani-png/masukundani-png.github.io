@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Carlo NPV: how likely is a project to lose money? | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Simulation of a hypothetical R120 million warehouse with uncertain cost, delay, revenue and margin.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Monte Carlo NPV: how likely is a project to lose money? | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Simulation of a hypothetical R120 million warehouse with uncertain cost, delay, revenue and margin.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-monte-carlo-npv.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Capital budgeting under uncertainty</p>
+    <h1>How likely is a capital project to lose money?</h1>
+    <p class="summary">Monte Carlo NPV simulation of a hypothetical R120 million project, built with AI assistance.</p>
+    <p class="note">Illustrative only: every input is invented to demonstrate the method. The project is not real.</p>
+        <div class="links"><a href="models/monte-carlo-npv/monte_carlo_npv.py">Python model</a><a href="models/monte-carlo-npv/results.json">Results (JSON)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Conclusion</h2>
+      <p>This is a worked example on a hypothetical R120 million cold-storage warehouse. Its base case, which assumes the budget holds and it opens on time, shows a healthy NPV of +R15.8 million. Once cost overruns, delays, revenue and margin are allowed to vary, the picture changes: the project loses money in 57% of 20,000 simulated outcomes, with an average NPV of -R2.5 million. The middle 80% of outcomes run from -R39 million to +R37 million, and the worst 5% average a loss of R56 million.</p>
+      <p>Revenue matters most (rank correlation +0.75), then margin (+0.50), then construction overrun (-0.32) and delay (-0.18). But the cost risks are one-directional: a project can only come in a little under budget but can run 40% over. Even with no overrun and no delay, the loss probability is 29%, because revenue is uncertain. Capping overruns at 10% and removing delay still leaves it at 41%.</p>
+      <p>The lesson is about method: a single base-case NPV hides how often a project fails. The break-even steady-state revenue is about R54 million a year against a median assumption of R62 million, a narrow cushion.</p>
+      <h2 class="memo">The question</h2>
+      <p>A project looks good on a spreadsheet. How likely is it to lose money once the things that usually go wrong are given realistic odds?</p>
+      <h2 class="memo">Method and assumptions</h2>
+      <p><strong>Every input is invented</strong> to demonstrate the method. None describes a real project.</p>
+      <ul class="bullets"><li><strong>Project:</strong> R120 million budget, 12 months to build, then 12 years of operation. Monthly cash flows, discounted at 12% a year (nominal).</li><li><strong>Overrun:</strong> triangular between -5% and +40%, most likely +10% (mean 15%).</li><li><strong>Delay:</strong> none 40%, 3 months 25%, 6 months 20%, 12 months 15%, each month costing R0.8 million.</li><li><strong>Revenue:</strong> steady state R62 million a year (median, lognormal, spread 20%), climbing from 40% to 100% over 24 months and growing 5% a year. <strong>Margin:</strong> EBITDA 40% (standard deviation 5 points).</li><li><strong>Other:</strong> tax 27%, straight-line depreciation over 15 years, sustaining capital 2% of revenue, no terminal value. Inputs are independent of one another.</li></ul>
+      <figure class="chart"><img src="images/monte-carlo-npv.png" alt="Left: histogram of simulated NPV in R million, centred around minus 5, with 57 percent of the area in red below zero and the base case marked at plus 16. Right: bars of rank correlation showing revenue and margin help NPV and overrun and delay hurt it." loading="lazy"><figcaption>Left: distribution of NPV across 20,000 runs (red is a loss). Right: how strongly each uncertain input moves the answer.</figcaption></figure>
+      <h2 class="memo">The numbers</h2>
+      <div class="table"><table><thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Base-case NPV (no overrun, no delay, median revenue)</th><td>+R15.8m</td></tr><tr><th scope="row">Average NPV across runs</th><td>-R2.5m</td></tr><tr><th scope="row">Median NPV</th><td>-R5.0m</td></tr><tr><th scope="row">Chance of a negative NPV</th><td>57%</td></tr><tr><th scope="row">10th to 90th percentile</th><td>-R39m to +R37m</td></tr><tr><th scope="row">Average of the worst 5% of outcomes</th><td>-R56m</td></tr><tr><th scope="row">Chance of loss with no overrun and no delay</th><td>29%</td></tr><tr><th scope="row">Chance of loss with overrun capped at 10% and no delay</th><td>41%</td></tr><tr><th scope="row">Break-even steady-state revenue</th><td>R54m a year</td></tr></tbody></table></div>
+      <h2 class="memo">What I would do with this</h2>
+      <ul class="bullets"><li>Secure revenue first: signed customer contracts reduce the biggest uncertainty.</li><li>Fix the cost and the opening date contractually, and price in a contingency; both overrun and delay only move one way.</li><li>Report the chance of a loss alongside the NPV when a board approves the project.</li></ul>
+      <p><strong>Limitations. </strong>All inputs are invented, and the answer depends on them. Independence between inputs is unrealistic: overruns and delays tend to arrive together, which would make results worse. No financing structure, working capital or tax losses are modelled. 20,000 runs with a fixed random seed. Not investment or project advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>

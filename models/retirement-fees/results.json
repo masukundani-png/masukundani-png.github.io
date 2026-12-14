@@ -1,0 +1,89 @@
+{
+ "assumptions": {
+  "start_age": 30,
+  "end_age": 65,
+  "monthly": 3000.0,
+  "escalation": 0.06,
+  "gross": 0.1,
+  "inflation": 0.05,
+  "drawdown": 0.04
+ },
+ "no_fee_real": 3481208.376437739,
+ "scenarios": {
+  "0.5%": {
+   "nominal": 17292051.635494217,
+   "real": 3134880.975330242,
+   "paid_nominal": 4011652.075387411,
+   "paid_real": 1451261.6234197319,
+   "lost_vs_half_percent_real": 0.0,
+   "share_lost_vs_half_percent": 0.0,
+   "income_real_annual": 125395.23901320968,
+   "income_real_monthly": 10449.603251100807,
+   "real_growth_multiple_of_contributions": 2.160107402236169
+  },
+  "1.0%": {
+   "nominal": 15601390.684066286,
+   "real": 2828380.569011413,
+   "paid_nominal": 4011652.075387411,
+   "paid_real": 1451261.6234197319,
+   "lost_vs_half_percent_real": 306500.40631882893,
+   "share_lost_vs_half_percent": 0.09777098675541929,
+   "income_real_annual": 113135.22276045653,
+   "income_real_monthly": 9427.935230038043,
+   "real_growth_multiple_of_contributions": 1.9489115700218531
+  },
+  "1.5%": {
+   "nominal": 14103877.435923653,
+   "real": 2556895.964936371,
+   "paid_nominal": 4011652.075387411,
+   "paid_real": 1451261.6234197319,
+   "lost_vs_half_percent_real": 577985.010393871,
+   "share_lost_vs_half_percent": 0.18437223452574103,
+   "income_real_annual": 102275.83859745484,
+   "income_real_monthly": 8522.986549787904,
+   "real_growth_multiple_of_contributions": 1.7618435736702927
+  },
+  "2.0%": {
+   "nominal": 12776232.304857245,
+   "real": 2316206.8002783824,
+   "paid_nominal": 4011652.075387411,
+   "paid_real": 1451261.6234197319,
+   "lost_vs_half_percent_real": 818674.1750518596,
+   "share_lost_vs_half_percent": 0.2611500026617811,
+   "income_real_annual": 92648.2720111353,
+   "income_real_monthly": 7720.689334261275,
+   "real_growth_multiple_of_contributions": 1.5959953483924603
+  },
+  "2.5%": {
+   "nominal": 11598034.183879271,
+   "real": 2102610.9267244153,
+   "paid_nominal": 4011652.075387411,
+   "paid_real": 1451261.6234197319,
+   "lost_vs_half_percent_real": 1032270.0486058267,
+   "share_lost_vs_half_percent": 0.32928524455289176,
+   "income_real_annual": 84104.43706897661,
+   "income_real_monthly": 7008.703089081384,
+   "real_growth_multiple_of_contributions": 1.44881590803032
+  }
+ },
+ "sensitivity": {
+  "8%": {
+   "low": 1986089.9613325975,
+   "high": 1657288.7583540143,
+   "gap": 328801.2029785833,
+   "gap_pct": 0.16555201898204508
+  },
+  "10%": {
+   "low": 2828380.569011413,
+   "high": 2316206.8002783824,
+   "gap": 512173.76873303065,
+   "gap_pct": 0.18108375313582625
+  },
+  "12%": {
+   "low": 4132146.4401801773,
+   "high": 3324850.9652014817,
+   "gap": 807295.4749786956,
+   "gap_pct": 0.19536952203066027
+  }
+ }
+}

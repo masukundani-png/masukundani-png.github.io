@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Working capital: who ties up the most cash? | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Debtor, stock and creditor days for 22 JSE companies, with trends and the rand value of five days.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Working capital: who ties up the most cash? | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Debtor, stock and creditor days for 22 JSE companies, with trends and the rand value of five days.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-working-capital.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Working capital</p>
+    <h1>Which JSE companies tie up the most cash in stock and debtors?</h1>
+    <p class="summary">Cash conversion cycle benchmark of 22 JSE companies, built with AI assistance. Not investment or management advice.</p>
+    <p class="note">Unverified: statements are from Yahoo Finance and were not tied back to annual reports. Debtor days for retailers with credit books include lending.</p>
+        <div class="links"><a href="models/working-capital/working_capital.py">Python model</a><a href="models/working-capital/results.json">Results (JSON)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Conclusion</h2>
+      <p>The cash conversion cycle measures how many days a company's cash is tied up between paying suppliers and collecting from customers: stock days plus debtor days minus creditor days. Across 22 JSE companies, it runs from -28 days at Life Healthcare (suppliers fund its cash needs) to 273 days at Aspen. Food retailers sit near zero (median 8 days), while clothing and pharmacy retailers (75) and food and chemicals producers (81) hold much more cash in stock and debtors.</p>
+      <p>The direction of travel matters. Over the years available, the biggest improvements were Aspen (-74 days), Tiger Brands (-36) and Omnia (-25). The cycle lengthened most at Pepkor (+40), Sasol (+26) and Libstar (+23). A lengthening cycle can be growth, new businesses or a warning sign; the numbers alone cannot say which.</p>
+      <p>The last column of the table shows why the cycle matters in rand: cutting stock days by just five would release the amount shown, without a single extra sale.</p>
+      <h2 class="memo">The question</h2>
+      <p>Which listed companies tie up the most cash in stock and debtors, who is funded by suppliers, and who is getting better or worse? For a finance or treasury team, working capital is often the cheapest source of cash.</p>
+      <h2 class="memo">Method and assumptions</h2>
+      <ul class="bullets"><li><strong>Debtor days</strong> = receivables / sales x 365. <strong>Stock days</strong> = inventory / cost of sales x 365. <strong>Creditor days</strong> = trade payables / cost of sales x 365. <strong>Cycle</strong> = debtor days + stock days - creditor days. Sales are gross profit plus cost of revenue.</li><li><strong>Data:</strong> Yahoo Finance annual statements, rand reporters only, year-end balances, 3 to 4 years each.</li><li><strong>Five-day value:</strong> 5 x cost of sales / 365 for stock.</li></ul>
+      <figure class="chart"><img src="images/working-capital.png" alt="Left: stacked bars of stock days, debtor days and creditor days for 22 companies with the cash conversion cycle marked, from Aspen at about 273 days down to Life Healthcare at about minus 28. Right: change in the cycle over the years available, from Aspen down 74 days to Pepkor up 40 days." loading="lazy"><figcaption>Left: what ties up cash (stock and debtors) and what funds it (creditors), latest year. Right: change in the cycle between the earliest and latest year available.</figcaption></figure>
+      <h2 class="memo">The numbers (days)</h2>
+      <div class="table"><table><thead><tr><th scope="col">Company</th><th scope="col">Group</th><th scope="col">Debtor days</th><th scope="col">Stock days</th><th scope="col">Creditor days</th><th scope="col">Cycle</th><th scope="col">Change in cycle</th><th scope="col">Cash released by 5 fewer stock days</th></tr></thead><tbody><tr><th scope="row">Aspen</th><td>Distribution, healthcare & other</td><td>92</td><td>245</td><td>64</td><td><strong>273</strong></td><td>-74</td><td>R285m</td></tr><tr><th scope="row">Truworths</th><td>Clothing & pharmacy retail</td><td>89</td><td>94</td><td>44</td><td><strong>139</strong></td><td>-10</td><td>R142m</td></tr><tr><th scope="row">AVI</th><td>Food & chemicals producers</td><td>46</td><td>122</td><td>45</td><td><strong>123</strong></td><td>+8</td><td>R128m</td></tr><tr><th scope="row">Pepkor</th><td>Clothing & pharmacy retail</td><td>56</td><td>118</td><td>76</td><td><strong>98</strong></td><td>+40</td><td>R786m</td></tr><tr><th scope="row">Sasol</th><td>Food & chemicals producers</td><td>43</td><td>121</td><td>69</td><td><strong>95</strong></td><td>+26</td><td>R2,077m</td></tr><tr><th scope="row">Libstar</th><td>Food & chemicals producers</td><td>59</td><td>69</td><td>45</td><td><strong>83</strong></td><td>+23</td><td>R132m</td></tr><tr><th scope="row">RCL Foods</th><td>Food & chemicals producers</td><td>45</td><td>75</td><td>39</td><td><strong>81</strong></td><td>-10</td><td>R258m</td></tr><tr><th scope="row">Mr Price</th><td>Clothing & pharmacy retail</td><td>23</td><td>124</td><td>73</td><td><strong>75</strong></td><td>-3</td><td>R333m</td></tr><tr><th scope="row">Bidvest</th><td>Distribution, healthcare & other</td><td>45</td><td>56</td><td>36</td><td><strong>65</strong></td><td>+0</td><td>R1,280m</td></tr><tr><th scope="row">Tiger Brands</th><td>Food & chemicals producers</td><td>36</td><td>93</td><td>71</td><td><strong>59</strong></td><td>-36</td><td>R324m</td></tr><tr><th scope="row">Omnia</th><td>Food & chemicals producers</td><td>63</td><td>91</td><td>96</td><td><strong>57</strong></td><td>-25</td><td>R258m</td></tr><tr><th scope="row">Astral Foods</th><td>Food & chemicals producers</td><td>33</td><td>47</td><td>38</td><td><strong>42</strong></td><td>-4</td><td>R256m</td></tr><tr><th scope="row">Famous Brands</th><td>Distribution, healthcare & other</td><td>20</td><td>42</td><td>30</td><td><strong>32</strong></td><td>-3</td><td>R69m</td></tr><tr><th scope="row">Dis-Chem</th><td>Clothing & pharmacy retail</td><td>16</td><td>86</td><td>76</td><td><strong>26</strong></td><td>-1</td><td>R458m</td></tr><tr><th scope="row">Woolworths</th><td>Food & general retail</td><td>7</td><td>54</td><td>35</td><td><strong>26</strong></td><td>-1</td><td>R749m</td></tr><tr><th scope="row">Netcare</th><td>Distribution, healthcare & other</td><td>47</td><td>14</td><td>41</td><td><strong>20</strong></td><td>-3</td><td>R182m</td></tr><tr><th scope="row">Shoprite</th><td>Food & general retail</td><td>8</td><td>57</td><td>47</td><td><strong>17</strong></td><td>-11</td><td>R2,799m</td></tr><tr><th scope="row">Bidcorp</th><td>Distribution, healthcare & other</td><td>33</td><td>37</td><td>57</td><td><strong>12</strong></td><td>-0</td><td>R2,495m</td></tr><tr><th scope="row">Spar</th><td>Food & general retail</td><td>40</td><td>14</td><td>55</td><td><strong>-1</strong></td><td>-13</td><td>R1,607m</td></tr><tr><th scope="row">Pick n Pay</th><td>Food & general retail</td><td>12</td><td>44</td><td>57</td><td><strong>-2</strong></td><td>+0</td><td>R1,338m</td></tr><tr><th scope="row">Clicks</th><td>Clothing & pharmacy retail</td><td>29</td><td>82</td><td>114</td><td><strong>-4</strong></td><td>-11</td><td>R530m</td></tr><tr><th scope="row">Life Healthcare</th><td>Distribution, healthcare & other</td><td>45</td><td>19</td><td>92</td><td><strong>-28</strong></td><td>+2</td><td>R108m</td></tr></tbody></table></div>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>Splitting retail credit books from trade debtors. Truworths, Pepkor, Mr Price and others lend to customers, so their debtor days include a lending business, not just trade credit.</li><li>Seasonal balances: year-end figures can flatter or distort the average position.</li><li>Why a cycle changed: an acquisition, a one-off, or a real improvement.</li></ul>
+      <p><strong>Limitations. </strong>Year-end balances, not averages. Financial year ends differ. Yahoo Finance's receivables and payables lines are not defined identically across companies and were not checked against published statements. Companies such as Aspen hold long-dated stock for good reasons, so a long cycle is not by itself bad management. Dollar reporters are excluded. Not investment or management advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>

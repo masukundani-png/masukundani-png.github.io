@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does momentum work on the JSE? | Khumbulani Lindani Masuku</title>
+  <meta name="description" content="Monthly 12-1 momentum back-test on 48 JSE shares, 2016 to 2026, with costs and a survivorship-bias warning.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Does momentum work on the JSE? | Khumbulani Lindani Masuku">
+  <meta property="og:description" content="Monthly 12-1 momentum back-test on 48 JSE shares, 2016 to 2026, with costs and a survivorship-bias warning.">
+  <meta property="og:url" content="https://masukundani-png.github.io/finance-momentum.html">
+  <meta property="og:image" content="https://masukundani-png.github.io/images/preview.png">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F1B2D">
+  <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="./">Khumbulani Masuku<span>.</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="projects.html">Case studies</a>
+        <a href="finance.html">Finance</a>
+        <a href="./#research">Research</a>
+        <a href="./#contact">Contact</a>
+        <a class="cv" href="./Khumbulani_Masuku_CV.pdf" download>CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap">
+    <p class="eyebrow">Quantitative investing</p>
+    <h1>Does buying last year's winners beat the market on the JSE?</h1>
+    <p class="summary">Momentum back-test on 48 JSE shares, built with AI assistance. Not investment advice.</p>
+    <p class="note">Unverified and biased: the share list is today's survivors chosen with hindsight, and prices come from Yahoo Finance without a second source. Trading costs are my assumption.</p>
+        <div class="links"><a href="models/momentum/momentum.py">Python model</a><a href="models/momentum/results.json">Results (JSON)</a></div>
+      </div>
+    </header>
+    <div class="page-body">
+      <div class="wrap">
+
+    <section>
+      <h2 class="memo">Conclusion</h2>
+      <p>A simple momentum strategy beat the market in this test, but not by enough to call it free money. Each month I bought the ten JSE shares with the best 12-month record (skipping the latest month) from a list of 48. After 0.25% trading costs, that earned 15.6% a year from 2016-02 to 2026-11, against 10.2% for holding all 48 shares equally and 8.1% for the Satrix 40 ETF.</p>
+      <p>It was a much bumpier ride: volatility of 24% against 15%, a worst fall of 30% against 27%, and return per unit of risk of 0.65 against 0.68 for the equal-weight benchmark. The winners beat the benchmark in only 5 of 11 calendar years, and one year (2025) carries much of the result: without it, the winners earned 10.7% a year against 8.9% for equal weight.</p>
+      <p>The list of shares is the biggest weakness. It contains companies that are still large and listed today, picked with hindsight, so every portfolio here is flattered, and a real investor could not have known this list in 2016. The comparison between winners and the benchmark is fairer than the absolute returns, but still not clean.</p>
+      <h2 class="memo">The question</h2>
+      <p>Does buying last year's winners and avoiding last year's losers work on the JSE after costs, and is it reliable enough to rely on?</p>
+      <h2 class="memo">Method and assumptions</h2>
+      <ul class="bullets"><li><strong>Signal:</strong> price return over the 12 months to one month ago (the standard "12-1" momentum measure).</li><li><strong>Portfolios:</strong> equal-weight top 10 (winners), bottom 10 (losers) and all 48, rebalanced monthly. The benchmark ETF is Satrix 40.</li><li><strong>Costs:</strong> 0.25% of every rand traded, my assumption. Winners and losers turn over about 54% of the portfolio a month (buys plus sells), so costs take roughly 1.6 points a year.</li><li><strong>Data:</strong> Yahoo Finance daily prices with dividends included, 2015 to 2026. 8 bad price prints (one-day spikes that reverse) were removed. The unfinished current month is dropped.</li></ul>
+      <figure class="chart"><img src="images/momentum.png" alt="Left: growth of one rand on a log scale for winners, losers, equal-weight and Satrix 40, with winners ending near R4.8 and the others between R2.3 and R2.9. Right: calendar-year gap between winners and equal weight, positive in five of eleven years, with 2025 the largest at about 55 points." loading="lazy"><figcaption>Left: growth of R1 after costs. Right: winners minus the equal-weight benchmark for each calendar year (2016 and 2026 are partial years).</figcaption></figure>
+      <h2 class="memo">The numbers</h2>
+      <div class="table"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Return a year</th><th scope="col">Volatility</th><th scope="col">Return / risk</th><th scope="col">Worst fall</th><th scope="col">R1 became</th><th scope="col">Traded each month</th></tr></thead><tbody><tr><th scope="row">Winners (top 10)</th><td>15.6%</td><td>24.1%</td><td>0.65</td><td>-30%</td><td>R4.82</td><td>54%</td></tr><tr><th scope="row">Losers (bottom 10)</th><td>8.5%</td><td>25.5%</td><td>0.34</td><td>-44%</td><td>R2.43</td><td>54%</td></tr><tr><th scope="row">All 48 shares, equal weight</th><td>10.2%</td><td>14.9%</td><td>0.68</td><td>-27%</td><td>R2.85</td><td>7%</td></tr><tr><th scope="row">Satrix 40 ETF</th><td>8.1%</td><td>15.0%</td><td>0.54</td><td>-23%</td><td>R2.32</td><td>n/a</td></tr></tbody></table></div>
+      <h2 class="memo">Year by year</h2>
+      <div class="table"><table><thead><tr><th scope="col">Year</th><th scope="col">Winners</th><th scope="col">All 48, equal</th><th scope="col">Losers</th><th scope="col">Satrix 40</th><th scope="col">Winners minus equal (points)</th></tr></thead><tbody><tr><th scope="row">2016</th><td>+8%</td><td>+27%</td><td>+77%</td><td>-0%</td><td>-19</td></tr><tr><th scope="row">2017</th><td>+27%</td><td>+13%</td><td>-0%</td><td>+20%</td><td>+14</td></tr><tr><th scope="row">2018</th><td>-17%</td><td>-6%</td><td>+4%</td><td>-11%</td><td>-11</td></tr><tr><th scope="row">2019</th><td>+35%</td><td>+7%</td><td>+6%</td><td>+9%</td><td>+28</td></tr><tr><th scope="row">2020</th><td>+43%</td><td>+5%</td><td>-2%</td><td>+7%</td><td>+38</td></tr><tr><th scope="row">2021</th><td>+19%</td><td>+28%</td><td>+27%</td><td>+24%</td><td>-8</td></tr><tr><th scope="row">2022</th><td>-8%</td><td>+0%</td><td>-1%</td><td>-0%</td><td>-9</td></tr><tr><th scope="row">2023</th><td>-5%</td><td>+8%</td><td>+14%</td><td>+6%</td><td>-12</td></tr><tr><th scope="row">2024</th><td>+27%</td><td>+12%</td><td>+4%</td><td>+7%</td><td>+15</td></tr><tr><th scope="row">2025</th><td>+78%</td><td>+23%</td><td>-0%</td><td>+43%</td><td>+55</td></tr><tr><th scope="row">2026</th><td>-7%</td><td>-1%</td><td>-14%</td><td>-6%</td><td>-6</td></tr></tbody></table></div>
+      <p>Split in half, winners earned 16.4% a year in the first half against 10.6% for equal weight, and 14.8% against 9.8% in the second. Losers earned 16.0% and 1.5%. The worst single month for the winners was -17% (2026-03).</p>
+      <h2 class="memo">What would change my view</h2>
+      <ul class="bullets"><li>A point-in-time list of JSE shares, including companies that were delisted or collapsed, to remove the survivorship bias.</li><li>Real trading costs, which are higher for smaller shares and for a strategy that trades half the portfolio every month.</li><li>A longer period. Eleven years, with a few big winners, is a short sample.</li></ul>
+      <p><strong>Limitations. </strong>Survivorship and hindsight bias in the list of shares, as above. Results depend on one rebalancing rule and one set of costs. 2016 and 2026 are partial years. Past results do not predict future returns. Prices come from Yahoo Finance's unofficial endpoints. Not investment advice.</p>
+
+    </section>
+  </div></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Khumbulani Lindani Masuku</p>
+      <p><a href="mailto:masukundani@gmail.com">Email</a><a href="https://www.linkedin.com/in/lkmasuku/">LinkedIn</a><a href="projects.html">Case studies</a><a href="finance.html">Finance</a><a href="prompt-engineering.html">Prompt engineering</a></p>
+    </div>
+  </footer>
+</body>
+</html>
