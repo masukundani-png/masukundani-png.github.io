@@ -356,3 +356,11 @@ tbody th { font-weight: 500; }
 .section-intro { margin-top: 1rem; max-width: 62ch; color: var(--muted); }
 .caps ul li { margin: .25rem 0; padding: 0; border: 0; }
 .caps ul { list-style: disc; }
+
+/* Justified running text (hyphenation limits gaps on narrow screens) */
+main p, main li, main dd, main figcaption, .intro, .summary, .note {
+  text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+}
+.metrics span, .metrics li, .badge, .tags li, .links, .meta, .eyebrow, .kicker, .case-result, .case-result span, .stat, .stat small, .btn, .actions, .flow li, .flow p, .cred li, .evidence-table td, .evidence-table th, main td, main th, footer p, nav a, .caps .n, .num { text-align: left; hyphens: none; }
+.caps ul li, .caps p, .note, .status-strip { text-align: justify; hyphens: auto; }
+h1, h2, h3, h4, summary, dt, figure.flow, .pillars li { text-align: left; hyphens: none; }
