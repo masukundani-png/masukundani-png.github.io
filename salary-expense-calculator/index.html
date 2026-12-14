@@ -520,12 +520,13 @@ function renderInputs(){
   const m=S.mode,W=S[m],biz=m==='business',b=m+'.';
   let h='';
   h+=`<section class="card"><h2>Setup</h2><div class="grid2">
-    ${fld('Name for the report',inp(b+'name',W.name,'text'))}
+    ${fld('Name for the report',inp(b+'name',W.name,'text',{ph:biz?'Business name':'Your name'}))}
     ${fld('Period',inp(b+'period',W.period,'text'))}
     <label class="f" style="grid-column:1/3"><span>Currency</span><select id="f-currency" data-act="currency">${CURR.map(c=>`<option value="${c[0]}"${c[0]===S.tax.code?' selected':''}>${esc(c[0]+' ('+c[1].trim()+'), '+c[2])}</option>`).join('')}${CURR.some(c=>c[0]===S.tax.code)?'':`<option value="custom" selected>Custom (${esc(S.tax.cur||'')})</option>`}</select></label>
     <label class="f" style="grid-column:1/3"><span>Tax rules</span>${`<select id="f-preset" data-act="preset">${Object.entries(PRESETS).map(([k,p])=>`<option value="${k}"${k===S.presetId?' selected':''}>${esc(p.label)}</option>`).join('')}</select>`}</label></div>
     <p class="hint">${esc(S.tax.note)}</p>
-    <div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="sample">Load example numbers</button><button type="button" class="btn" data-act="clear">Clear all numbers</button></div></section>`;
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="sample">Load example numbers</button><button type="button" class="btn" data-act="clear">Clear all numbers</button><button type="button" class="btn" data-act="scratch">Start from scratch</button></div>
+    <p class="hint">Clear all numbers keeps the example lines and sets their amounts to zero. Start from scratch removes the examples and leaves one blank line to fill in.</p></section>`;
 
   h+=`<section class="card"><h2>${biz?'Revenue':'Income'}</h2>`;
   W.incomes.forEach((r,i)=>{const p=`${b}incomes.${i}.`;
@@ -617,6 +618,9 @@ document.addEventListener('click',e=>{
   else if(a==='rep'){S.report[b.dataset.opt]=!S.report[b.dataset.opt];renderOut();save();}
   else if(a==='pdf'){doPdf();}
   else if(a==='csv'){doCsv();}
+  else if(a==='scratch'){const m=S.mode,biz=m==='business';S[m]={name:'',period:S.tax.year,retPct:0,drawings:0,ar:{open:0,close:0},ap:{open:0,close:0},taxPaidPct:100,vatReg:biz,vatPaidPct:100,
+    incomes:[{name:biz?'Sales':'Salary',amount:0,freq:'monthly',kind:biz?'sales':'salary'}],expenses:[{name:biz?'Operating costs':'Living costs',cat:CATS[m][CATS[m].length-1],amount:0,freq:'monthly'}],
+    assets:[{name:'Cash and bank',type:'cash',open:0,buy:0,dep:0}],debts:[]};showExport=false;renderInputs();renderOut();save();}
   else if(a==='export'){showExport=!showExport;renderOut();}
   else if(a==='copy'){const ta=$('#exp-text');if(!ta)return;ta.select();let ok=false;try{ok=!!(navigator.clipboard&&navigator.clipboard.writeText(ta.value));}catch(x){}b.textContent=ok?'Copied':'Press Ctrl+C to copy';}
 });
