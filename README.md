@@ -161,6 +161,7 @@ Static HTML, CSS and one small script, with no build step and no dependencies. G
 - `sitemap.xml`, `robots.txt`: search-engine hints; update `lastmod` when pages change
 - `africa-jobs-model/`: a self-contained interactive model with its own styles
 - `sadc-fdi-monitor/`: a self-contained FDI dashboard that loads Plotly from a CDN and reads the World Bank API in the browser
+- `salary-expense-calculator/`: a self-contained salary and expense calculator that produces a surplus or deficit, tax, and a full set of books (income statement, balance sheet, cash flow, journal, ledger, trial balance) in the browser. Live: https://masukundani-png.github.io/salary-expense-calculator/
 - `styles.css`: the whole theme. Colours and fonts are at the top in `:root`
 - `assets/site.js`: mobile menu toggle. Pages work without it
 - `fonts/`: self-hosted Newsreader and Inter (SIL Open Font License, see `fonts/LICENSE.txt`)
