@@ -317,3 +317,13 @@ tbody th { font-weight: 500; }
   .metrics strong, .hero h1 em { color: #000; }
   .portrait { display: none; }
 }
+
+/* finance page groups */
+.finance-jump { display: flex; flex-wrap: wrap; gap: .5rem .75rem; margin-bottom: 1rem; }
+.finance-jump a { font-size: .9375rem; text-decoration: none; border: 1px solid var(--rule); padding: .4rem .9rem; border-radius: 999px; color: var(--navy); }
+.finance-jump a:hover { border-color: var(--bronze); color: var(--bronze); }
+.finance-group { margin-top: 3.5rem; scroll-margin-top: 5rem; }
+.finance-group:first-of-type { margin-top: 2rem; }
+.finance-group h2 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; margin-bottom: .25rem; }
+.finance-group .group-note { color: var(--muted); margin-bottom: 1.25rem; }
+.finance-group .finance-list li:first-child { border-top: 1px solid var(--rule); }

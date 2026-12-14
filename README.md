@@ -88,7 +88,8 @@ Static HTML, CSS and one small script, with no build step and no dependencies. G
 
 - `index.html`: home page (hero, profile, experience, case-study index, research, skills, credentials, contact)
 - `projects.html`: case studies (overview, problem, role, solution, results, tools) and the smaller projects with instructions
-- `finance*.html`, `prompt-engineering.html`: memo and article pages
+- `finance*.html`, `prompt-engineering.html`: memo and article pages (list each new finance page under a group in `finance.html` and add it to `sitemap.xml`)
+- `sitemap.xml`, `robots.txt`: search-engine hints; update `lastmod` when pages change
 - `africa-jobs-model/`: a self-contained interactive model with its own styles
 - `styles.css`: the whole theme. Colours and fonts are at the top in `:root`
 - `assets/site.js`: mobile menu toggle. Pages work without it
