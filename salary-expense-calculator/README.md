@@ -13,6 +13,7 @@ A free, single-page calculator for a person or a small business. Enter income, e
 - **Books:** general journal, general ledger and trial balance, all from one double-entry journal so everything agrees
 - **Multi-year comparison** with growth assumptions
 - **Printable report** and **PDF download**, plus **CSV download**
+- **Invoicing tab**: quantity x unit price, per-line discounts and VAT, prices with or without VAT; make a tax invoice or work out a buying price, with PDF and CSV download
 - **Currency selector** (25 currencies) and a light and dark theme
 - Tax rules for **South Africa**, the **United States (federal)** and the **United Kingdom**, plus a custom option. Every rate and band is editable under *Tax settings*
 

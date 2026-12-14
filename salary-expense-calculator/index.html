@@ -72,6 +72,9 @@ input[type=number]{font-family:var(--mono);font-size:14px;text-align:right}
   .r-debt{grid-template-columns:repeat(3,minmax(0,1fr)) 30px}.r-debt .nm{grid-column:1/4}
   .r-ast{grid-template-columns:repeat(2,minmax(0,1fr)) 30px}.r-ast .nm{grid-column:1/3}.r-ast .ty{grid-column:1/3}
 }
+.inv-row{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr) 30px}
+@media (max-width:640px){.inv-row{grid-template-columns:repeat(2,minmax(0,1fr)) 30px}}
+input[type=date]{font-family:var(--mono);font-size:13px}
 .x{border:1px solid var(--line);background:transparent;border-radius:7px;height:33px;width:30px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
 .x:hover{color:var(--bad);border-color:var(--bad)}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:500;font-size:13.5px}
@@ -600,8 +603,9 @@ const NEW={incomes:()=>S.mode==='business'?{name:'New revenue',amount:0,freq:'mo
   brackets:()=>({upTo:null,rate:0}),payroll:()=>({label:'New contribution',rate:0,from:0,to:null})};
 const listOf=n=>(n==='brackets'||n==='payroll')?S.tax[n]:S[S.mode][n];
 
-document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;setPath(k,e.target);if(e.target.dataset.rerender||e.target.id==='f-tax-vatRate'){const id=e.target.id,pos=e.target.selectionStart;if(e.target.dataset.rerender)renderInputs();}renderOut();save();});
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.inv){invSet(e.target);if(!e.target.dataset.re){invRefresh();save();}return;}const k=e.target.dataset&&e.target.dataset.k;if(!k)return;setPath(k,e.target);if(e.target.dataset.rerender||e.target.id==='f-tax-vatRate'){const id=e.target.id,pos=e.target.selectionStart;if(e.target.dataset.rerender)renderInputs();}renderOut();save();});
 document.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.inv&&e.target.dataset.re){invSet(e.target);renderOut();save();return;}
   if(e.target.id==='f-currency'){if(e.target.value!=='custom')applyCur(e.target.value);renderInputs();renderOut();save();return;}
   if(e.target.id==='f-preset'){const id=e.target.value,old=PRESETS[S.presetId].cfg.year;S.presetId=id;S.tax=clone(PRESETS[id].cfg);if(S.currencyChosen)applyCur(S.currencyChosen);
     ['person','business'].forEach(m=>{if(!S[m].period||S[m].period===old)S[m].period=PRESETS[id].cfg.year;});renderInputs();renderOut();save();}
@@ -621,13 +625,19 @@ document.addEventListener('click',e=>{
   else if(a==='scratch'){const m=S.mode,biz=m==='business';S[m]={name:'',period:S.tax.year,retPct:0,drawings:0,ar:{open:0,close:0},ap:{open:0,close:0},taxPaidPct:100,vatReg:biz,vatPaidPct:100,
     incomes:[{name:biz?'Sales':'Salary',amount:0,freq:'monthly',kind:biz?'sales':'salary'}],expenses:[{name:biz?'Operating costs':'Living costs',cat:CATS[m][CATS[m].length-1],amount:0,freq:'monthly'}],
     assets:[{name:'Cash and bank',type:'cash',open:0,buy:0,dep:0}],debts:[]};showExport=false;renderInputs();renderOut();save();}
+  else if(a==='inv-add'){S.inv.lines.push({d:'',q:1,p:0,disc:0,vat:null});renderOut();save();}
+  else if(a==='inv-del'){S.inv.lines.splice(+b.dataset.i,1);if(!S.inv.lines.length)S.inv.lines.push({d:'',q:1,p:0,disc:0,vat:null});renderOut();save();}
+  else if(a==='inv-sample'){const k=S.inv.kind,vm=S.inv.vatMode;S.inv=invSample();S.inv.kind=k;S.inv.vatMode=vm;renderOut();save();}
+  else if(a==='inv-clear'){const k=S.inv.kind,vm=S.inv.vatMode;S.inv=newInv();S.inv.kind=k;S.inv.vatMode=vm;renderOut();save();}
+  else if(a==='inv-pdf'){invSave('pdf');}
+  else if(a==='inv-csv'){invSave('csv');}
   else if(a==='export'){showExport=!showExport;renderOut();}
   else if(a==='copy'){const ta=$('#exp-text');if(!ta)return;ta.select();let ok=false;try{ok=!!(navigator.clipboard&&navigator.clipboard.writeText(ta.value));}catch(x){}b.textContent=ok?'Copied':'Press Ctrl+C to copy';}
 });
 function modeBtns(){document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===S.mode));}
 
 /* ---------- output ---------- */
-const TABS=[['summary','Summary'],['pl','Income statement'],['bs','Balance sheet'],['cf','Cash flow'],['tax','Tax'],['years','Compare years'],['report','Printable report'],['journal','Journal'],['ledger','Ledger'],['tb','Trial balance']];
+const TABS=[['summary','Summary'],['pl','Income statement'],['bs','Balance sheet'],['cf','Cash flow'],['tax','Tax'],['years','Compare years'],['report','Printable report'],['journal','Journal'],['ledger','Ledger'],['tb','Trial balance'],['inv','Invoicing']];
 function table(rows,heads,pct,base){
   let h=`<div class="tw"><table class="st"><thead><tr><th scope="col"><span class="sr">&nbsp;</span></th>${heads.map(x=>`<th class="n" scope="col">${esc(x)}</th>`).join('')}${pct?'<th class="n" scope="col">% of '+(pct)+'</th>':''}</tr></thead><tbody>`;
   const span=heads.length+1+(pct?1:0);
@@ -1008,17 +1018,125 @@ async function doPdf(){
   catch(e){const c=e&&e.code;say(c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app cannot save files. Open the page in a browser on a computer.':c==='rate_limited'?'Wait a moment and try again.':'Could not save the PDF ('+(c||(e&&e.message)||'error')+').');}
 }
 let R=null;
+/* ---------- invoicing ---------- */
+function todayISO(){return new Date().toISOString().slice(0,10);}
+function addDays(iso,n){const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+function newInv(){const d=todayISO();return{kind:'sell',vatMode:'excl',num:'INV-0001',date:d,due:addDays(d,30),from:'',fromVat:'',to:'',notes:'',disc:0,
+  lines:[{d:'Item or service',q:1,p:0,disc:0,vat:null}]};}
+function invSample(){const I=newInv();I.from='Your business name';I.to='Customer name';I.notes='Payment due within 30 days.';
+  I.lines=[{d:'Widget',q:10,p:250,disc:0,vat:null},{d:'Delivery',q:1,p:150,disc:0,vat:null},{d:'Installation (per hour)',q:3,p:400,disc:10,vat:null}];return I;}
+function invCalc(I){
+  const dr=Math.round((S.tax.vatRate||0)*10000)/100,inc=I.vatMode==='incl';
+  const rows=I.lines.map(l=>{
+    const q=+l.q||0,p=+l.p||0,ld=Math.min(Math.max(+l.disc||0,0),100)/100,r=(l.vat==null||l.vat===''?dr:+l.vat)/100;
+    const entered=q*p*(1-ld);const net=inc?entered/(1+r):entered;return{l,q,p,r,net,entered};});
+  const sub=rows.reduce((a,x)=>a+x.net,0),od=Math.min(Math.max(+I.disc||0,0),100)/100,f=1-od;
+  let vat=0;const by={};
+  const r2=v=>Math.round(v*100)/100;rows.forEach(x=>{if(inc){x.gross=r2(x.entered*f);x.net2=r2(x.gross/(1+x.r));x.vat=r2(x.gross-x.net2);}else{x.net2=x.net*f;x.vat=r2(x.net2*x.r);x.gross=x.net2+x.vat;}vat+=x.vat;const k=(x.r*100).toFixed(2).replace(/\.?0+$/,'');by[k]=by[k]||{net:0,vat:0};by[k].net+=x.net2;by[k].vat+=x.vat;});
+  const net=rows.reduce((q,x)=>q+x.net2,0),total=net+vat,units=rows.reduce((a,x)=>a+x.q,0);
+  return{rows,sub:od>0?sub:net,disc:od>0?sub-net:0,net,vat,by,total,units,dr};
+}
+const ntag=(p,v)=>`<input type="number" step="any" data-inv="${p}" data-t="n" value="${v==null?'':v}" inputmode="decimal">`;
+function invForm(I,C){
+  const sell=I.kind==='sell';
+  const f=(l,h,w)=>`<label class="f" style="${w||''}"><span>${l}</span>${h}</label>`;
+  const tx=(p,v)=>`<input type="text" data-inv="${p}" data-t="s" value="${esc(v)}">`;
+  let h=`<div class="card noprint"><h2>Invoice details<span><button type="button" class="btn" data-act="inv-sample">Example</button> <button type="button" class="btn" data-act="inv-clear">Clear</button></span></h2>
+  <div class="grid2">
+   ${f('What are you doing?',`<select data-inv="kind" data-t="s" data-re="1"><option value="sell"${sell?' selected':''}>Selling: make an invoice</option><option value="buy"${sell?'':' selected'}>Buying: work out the price</option></select>`)}
+   ${f('Do the prices you enter include VAT?',`<select data-inv="vatMode" data-t="s"><option value="excl"${I.vatMode==='excl'?' selected':''}>No, VAT is added on top</option><option value="incl"${I.vatMode==='incl'?' selected':''}>Yes, prices already include VAT</option></select>`)}
+   ${sell?f('Invoice number',tx('num',I.num)):''}${sell?f('Your VAT number',tx('fromVat',I.fromVat)):''}
+   ${sell?f('Invoice date',`<input type="date" data-inv="date" data-t="s" value="${esc(I.date)}">`):''}${sell?f('Due date',`<input type="date" data-inv="due" data-t="s" value="${esc(I.due)}">`):''}
+   ${f(sell?'From (your name and address)':'Supplier',`<textarea rows="2" data-inv="from" data-t="s">${esc(I.from)}</textarea>`)}
+   ${f(sell?'Bill to (customer)':'Reference or quote number',`<textarea rows="2" data-inv="to" data-t="s">${esc(I.to)}</textarea>`)}
+  </div>
+  <h2 style="margin-top:16px">Items</h2>`;
+  I.lines.forEach((l,i)=>{h+=`<div class="row inv-row">
+    ${f('Description',`<input type="text" data-inv="lines.${i}.d" data-t="s" value="${esc(l.d)}">`,'grid-column:1/-1')}
+    ${f('Quantity',ntag('lines.'+i+'.q',l.q))}${f('Unit price',ntag('lines.'+i+'.p',l.p))}
+    ${f('Discount %',ntag('lines.'+i+'.disc',l.disc))}${f('VAT %',`<input type="number" step="any" data-inv="lines.${i}.vat" data-t="nul" value="${l.vat==null?'':l.vat}" placeholder="${C.dr}" inputmode="decimal">`)}
+    <div class="f"><span>Line total</span><b class="num" data-lt="${i}" style="padding:7px 0;text-align:right"></b></div>
+    <button type="button" class="x" data-act="inv-del" data-i="${i}" aria-label="Remove item ${i+1}">×</button></div>`;});
+  h+=`<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-act="inv-add">Add item</button></div>
+  <div class="grid2" style="margin-top:12px">${f('Discount on whole invoice %',ntag('disc',I.disc))}${f('Notes or payment details',`<textarea rows="2" data-inv="notes" data-t="s">${esc(I.notes)}</textarea>`)}</div>
+  <p class="hint">Leave VAT % empty to use the standard rate (${C.dr}%). Enter 0 for zero-rated or exempt items.</p></div>`;
+  return h;
+}
+function invSheet(I,C){
+  const sell=I.kind==='sell',m=n=>money(n,true);
+  let h=`<div class="sheet"><h3>${sell?(C.vat>0?'Tax invoice':'Invoice'):'Buying price'}</h3>
+   <div class="sub">${sell?esc(I.num)+' | '+esc(I.date)+(I.due?' | due '+esc(I.due):''):'Amounts in '+esc(S.tax.code||S.tax.cur||'')+', '+(I.vatMode==='incl'?'prices entered include VAT':'VAT added on top')}</div>`;
+  if(sell)h+=`<div class="grid2" style="margin-bottom:6px"><div><h4 style="margin-top:0">From</h4><div style="white-space:pre-line">${esc(I.from)||'<span class="hint">Your details</span>'}${I.fromVat?'\nVAT no. '+esc(I.fromVat):''}</div></div><div><h4 style="margin-top:0">Bill to</h4><div style="white-space:pre-line">${esc(I.to)||'<span class="hint">Customer details</span>'}</div></div></div>`;
+  else if(I.from||I.to)h+=`<div class="hint" style="white-space:pre-line">${esc((I.from+'\n'+I.to).trim())}</div>`;
+  h+=`<div class="tw"><table class="st"><thead><tr><th scope="col">Description</th><th class="n" scope="col">Qty</th><th class="n" scope="col">Unit price</th><th class="n" scope="col">VAT</th><th class="n" scope="col">Amount</th>${sell?'':'<th class="n" scope="col">Cost each, incl. VAT</th>'}</tr></thead><tbody>`;
+  C.rows.forEach(x=>{h+=`<tr><td>${esc(x.l.d)}${+x.l.disc?` <span class="hint">(${+x.l.disc}% off)</span>`:''}</td><td class="n">${x.q}</td><td class="n">${num(x.p)}</td><td class="n">${(x.r*100).toFixed(2).replace(/\.?0+$/,'')}%</td><td class="n">${num(sell?x.net2:x.gross)}</td>${sell?'':`<td class="n">${x.q?num(x.gross/x.q):''}</td>`}</tr>`;});
+  const sp=sell?4:5,row=(l,v,c)=>`<tr class="${c||''}"><td colspan="${sp}" class="lb" style="text-align:right">${l}</td><td class="n">${v}</td>${sell?'':'<td></td>'}</tr>`;
+  h+=row('Subtotal before VAT',num(C.sub)||'0.00','s');
+  if(C.disc>0.004)h+=row('Discount '+(+I.disc)+'%','('+num(C.disc)+')');
+  const ks=Object.keys(C.by).sort((a,b)=>b-a);
+  ks.forEach(k=>{if(+k>0||ks.length>1)h+=row('VAT at '+k+'% on '+num(C.by[k].net),num(C.by[k].vat)||'0.00');});
+  h+=row('Total VAT',num(C.vat)||'0.00');
+  h+=`<tr class="G"><td colspan="${sp}" style="text-align:right">${sell?'Total due':'Total buying price'}</td><td class="n">${m(C.total)}</td>${sell?'':'<td></td>'}</tr></tbody></table></div>`;
+  if(!sell){h+=`<div class="hint" style="margin-top:10px">${C.units?`Average cost per unit: <b>${m(C.total/C.units)}</b> including VAT, <b>${m(C.net/C.units)}</b> before VAT. `:''}${C.vat>0?`If you are VAT-registered and can claim the input VAT, your real cost is <b>${m(C.net)}</b>.`:''}</div>`;}
+  if(sell&&I.notes)h+=`<h4>Notes</h4><div style="white-space:pre-line">${esc(I.notes)}</div>`;
+  return h+'</div>';
+}
+function invoiceTab(){const I=S.inv,C=invCalc(I);return invForm(I,C)+'<div id="inv-out">'+invSheet(I,C)+'</div><div class="actions noprint">'+(dl?'<button type="button" class="btn pri" data-act="inv-pdf">Download invoice PDF</button><button type="button" class="btn" data-act="inv-csv">Download CSV</button><span id="inv-status" class="hint" role="status" aria-live="polite" style="margin:0"></span>':'')+'</div>';}
+function invRefresh(){const I=S.inv,C=invCalc(I),o=$('#inv-out');if(o)o.innerHTML=invSheet(I,C);document.querySelectorAll('[data-lt]').forEach(e=>{const x=C.rows[+e.dataset.lt];e.textContent=x?(num(I.kind==='sell'?x.net2:x.gross)||'0.00'):'';});}
+function invSet(el){const parts=el.dataset.inv.split('.');let o=S.inv;for(let i=0;i<parts.length-1;i++)o=o[parts[i]];const k=parts[parts.length-1],t=el.dataset.t;let v=el.value;
+  if(t==='n'){v=parseFloat(v);if(isNaN(v))v=0;}if(t==='nul'){v=v===''?null:parseFloat(v);if(v!=null&&isNaN(v))v=null;}o[k]=v;}
+function invFile(ext){const n=(S.inv.kind==='sell'?S.inv.num||'invoice':'buying-price').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return (n||'invoice')+'.'+ext;}
+function invCsv(){const I=S.inv,C=invCalc(I),q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',o=[];
+  o.push([I.kind==='sell'?'INVOICE':'BUYING PRICE',q(I.num)].join(','));o.push('Description,Quantity,Unit price,Discount %,VAT %,Net,VAT,Total');
+  C.rows.forEach(x=>o.push([q(x.l.d),x.q,x.p,+x.l.disc||0,(x.r*100).toFixed(2),x.net2.toFixed(2),x.vat.toFixed(2),x.gross.toFixed(2)].join(',')));
+  o.push(['Total','','','','',C.net.toFixed(2),C.vat.toFixed(2),C.total.toFixed(2)].join(','));return o.join('\n');}
+function buildInvPdf(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',compress:true}),I=S.inv,C=invCalc(I),sell=I.kind==='sell',t=ascii,M=14;
+  const c=sym(),cs=/^[\x20-\x7E\xA0-\xFF€]*$/.test(c)?c:((S.tax.code||'')+' ');
+  const a=n=>{const r=Math.round(n*100)/100,s=Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return r<0?'-'+s:s;};
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFont('helvetica','bold').setFontSize(20).setTextColor(17,24,39).text(t(sell?(C.vat>0?'Tax invoice':'Invoice'):'Buying price'),M,22);
+  doc.setFont('helvetica','normal').setFontSize(9.5).setTextColor(75,85,99);
+  let y=29;
+  if(sell){doc.text(t('No. '+I.num+'   Date '+I.date+(I.due?'   Due '+I.due:'')),M,y);y+=9;
+    doc.setFont('helvetica','bold').setTextColor(17,24,39).text('From',M,y);doc.text('Bill to',M+95,y);doc.setFont('helvetica','normal');
+    const f=doc.splitTextToSize(t(I.from+(I.fromVat?'\nVAT no. '+I.fromVat:'')),85),b=doc.splitTextToSize(t(I.to),85);doc.text(f,M,y+5);doc.text(b,M+95,y+5);y+=6+5*Math.max(f.length,b.length);}
+  else{doc.text(t('Amounts in '+(S.tax.code||'')+(I.vatMode==='incl'?', prices entered include VAT':', VAT added on top')),M,y);y+=6;
+    if(I.from||I.to){const ft=doc.splitTextToSize(t((I.from+'\n'+I.to).trim()),W-2*M);doc.text(ft,M,y);y+=5*ft.length;}}
+  const head=[['Description','Qty','Unit price','VAT','Amount'].concat(sell?[]:['Cost each'])];
+  const body=C.rows.map(x=>[t(x.l.d+(+x.l.disc?' ('+(+x.l.disc)+'% off)':'')),String(x.q),a(x.p),(x.r*100).toFixed(2).replace(/\.?0+$/,'')+'%',a(sell?x.net2:x.gross)].concat(sell?[]:[x.q?a(x.gross/x.q):'']));
+  const ncol=head[0].length,foot=[];
+  const fr=(l,v,bold)=>{const st={halign:'right',fontStyle:bold?'bold':'normal'};const r=[{content:t(l),colSpan:ncol-(sell?1:2),styles:st},{content:t(v),styles:st}];if(!sell)r.push('');foot.push(r);};
+  fr('Subtotal before VAT',a(C.sub));if(C.disc>0.004)fr('Discount '+(+I.disc)+'%','-'+a(C.disc));
+  const ks=Object.keys(C.by).sort((x,z)=>z-x);ks.forEach(k=>{if(+k>0||ks.length>1)fr('VAT at '+k+'% on '+a(C.by[k].net),a(C.by[k].vat));});
+  fr('Total VAT',a(C.vat));fr((sell?'Total due':'Total buying price')+' ('+(S.tax.code||cs.trim())+')',cs+a(C.total),true);
+  const R_={halign:'right'},cst={1:R_,2:R_,3:R_,4:R_};if(!sell)cst[5]=R_;
+  doc.autoTable({startY:y+4,head,body,foot,showFoot:'lastPage',theme:'plain',margin:{left:M,right:M},styles:{font:'helvetica',fontSize:9.5,cellPadding:2,textColor:[17,24,39]},
+    headStyles:{fontStyle:'bold',fillColor:[234,239,249],textColor:[39,71,143]},footStyles:{fillColor:false,textColor:[17,24,39]},columnStyles:cst,
+    didParseCell:d=>{if(d.section==='head'&&d.column.index>0)d.cell.styles.halign='right';},
+    didDrawCell:d=>{if(d.section==='body'){doc.setDrawColor(207,213,222).setLineWidth(.2).line(d.cell.x,d.cell.y+d.cell.height,d.cell.x+d.cell.width,d.cell.y+d.cell.height);}}});
+  let fy=doc.lastAutoTable.finalY+8;
+  if(!sell&&C.units){doc.setFont('helvetica','normal').setFontSize(9.5).setTextColor(75,85,99);const ln=doc.splitTextToSize(t('Average cost per unit: '+cs+a(C.total/C.units)+' including VAT, '+cs+a(C.net/C.units)+' before VAT.'+(C.vat>0?' Real cost if the input VAT can be claimed: '+cs+a(C.net)+'.':'')),W-2*M);doc.text(ln,M,fy);}
+  if(sell&&I.notes){doc.setFont('helvetica','bold').setFontSize(9.5).setTextColor(17,24,39).text('Notes',M,fy);doc.setFont('helvetica','normal').setTextColor(75,85,99).text(doc.splitTextToSize(t(I.notes),W-2*M),M,fy+5);}
+  doc.setProperties({title:t(sell?'Invoice '+I.num:'Buying price'),creator:'Salary and expense calculator'});return doc;
+}
+async function invSave(kind){const say=m=>{const e=$('#inv-status');if(e)e.textContent=m;};if(!dl)return;
+  try{if(kind==='pdf'){if(!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)){say('The PDF tools did not load. Check your connection and reload the page.');return;}
+      await dl.save({filename:invFile('pdf'),data:buildInvPdf().output('blob')});}
+    else await dl.save({filename:invFile('csv'),data:'﻿'+invCsv()});say('Saved.');}
+  catch(e){const c=e&&e.code;say(c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app cannot save files. Open the page in a browser on a computer.':'Could not save the file ('+(c||(e&&e.message)||'error')+').');}}
 function renderOut(){
   R=compute(S);
   const v=R.sum.netResult;
   $('#live-v').textContent=money(v);$('#live-v').className=v<0?'neg':'pos';
   $('#live-l').textContent=(R.biz?(v<0?'net loss':'net profit'):(v<0?'net deficit':'net surplus'))+' for the year';
-  const fn={summary:summaryTab,pl:plTab,bs:bsTab,cf:cfTab,tax:taxTab,years:yearsTab,report:reportTab,journal:journalTab,ledger:ledgerTab,tb:tbTab}[tab];
+  const fn={summary:summaryTab,pl:plTab,bs:bsTab,cf:cfTab,tax:taxTab,years:yearsTab,report:reportTab,journal:journalTab,ledger:ledgerTab,tb:tbTab,inv:invoiceTab}[tab];
   let h=`<div class="tabs" role="tablist" aria-label="Reports">${TABS.map(([k,l])=>`<button type="button" role="tab" id="t-${k}" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}</div>`;
-  h+=`<div class="actions">${dl?'<button type="button" class="btn pri" data-act="csv">Download CSV</button>':''}<button type="button" class="btn" data-act="export">${showExport?'Hide':'Show'} CSV text</button>${dl?'<span id="csv-status" class="hint" role="status" aria-live="polite" style="margin:0"></span>':''}</div>`;
-  if(showExport)h+=`<div class="sheet"><h3>Export</h3><div class="sub">Copy this into a spreadsheet or send it to your accountant</div><div class="actions"><button type="button" class="btn pri" data-act="copy">Copy to clipboard</button></div><textarea id="exp-text" class="exp" readonly aria-label="CSV export">${esc(exportText(R))}</textarea></div>`;
+  if(tab!=='inv')h+=`<div class="actions">${dl?'<button type="button" class="btn pri" data-act="csv">Download CSV</button>':''}<button type="button" class="btn" data-act="export">${showExport?'Hide':'Show'} CSV text</button>${dl?'<span id="csv-status" class="hint" role="status" aria-live="polite" style="margin:0"></span>':''}</div>`;
+  if(showExport&&tab!=='inv')h+=`<div class="sheet"><h3>Export</h3><div class="sub">Copy this into a spreadsheet or send it to your accountant</div><div class="actions"><button type="button" class="btn pri" data-act="copy">Copy to clipboard</button></div><textarea id="exp-text" class="exp" readonly aria-label="CSV export">${esc(exportText(R))}</textarea></div>`;
   h+=`<div role="tabpanel" aria-labelledby="t-${tab}">${fn(R)}</div>`;
   $('#out').innerHTML=h;
+  if(tab==='inv')invRefresh();
 }
 const root=document.documentElement,TK='salary-expense-calc-theme',mq=window.matchMedia('(prefers-color-scheme: dark)');
 try{const s=localStorage.getItem(TK);if(s==='dark'||s==='light')root.setAttribute('data-theme',s);}catch(e){}
@@ -1028,6 +1146,7 @@ const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function themeBtn(){const d=eff()==='dark',b=$('#theme');b.innerHTML=(d?SUN:MOON)+'<span>'+(d?'Light mode':'Dark mode')+'</span>';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
 $('#theme').addEventListener('click',()=>{const n=eff()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(TK,n);}catch(e){}themeBtn();});
 if(mq.addEventListener)mq.addEventListener('change',themeBtn);
+if(!S.inv||!S.inv.lines)S.inv=invSample();
 themeBtn();modeBtns();renderInputs();renderOut();
 try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{if(x){dl=x;renderOut();}}).catch(()=>{});}catch(e){}
 })();
