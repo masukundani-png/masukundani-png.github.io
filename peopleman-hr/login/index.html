@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | PeopleHub HR demo</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--ink:#14233a;--muted:#5d6b80;--line:#dfe4ec;--accent:#0f7c82;--accent-soft:#e2f3f3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1623;--panel:#16202f;--ink:#e8edf5;--muted:#9aa8bc;--line:#26334a;--accent:#3fb6bc;--accent-soft:#12383b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+main{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+h1{margin:0 0 4px;font-size:24px}
+p{margin:0 0 18px;color:var(--muted)}
+a.acct{display:block;padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}
+a.acct:hover,a.acct:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+a.acct b{display:block}a.acct span{color:var(--muted);font-size:14px}
+small{display:block;margin-top:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>PeopleHub</h1>
+  <p>Demo sign-in. No password needed; pick an account to explore.</p>
+  <a class="acct" href="../?as=hr#dashboard"><b>Naledi Mokoena</b><span>HR admin: everything</span></a>
+  <a class="acct" href="../?as=mgr#dashboard"><b>Sipho Dlamini</b><span>Operations manager: own record and team</span></a>
+  <a class="acct" href="../?as=emp#dashboard"><b>Thandi Naidoo</b><span>Employee: own record and directory</span></a>
+  <small>Prototype on fictional data for a made-up company. Nothing is stored or sent anywhere.</small>
+</main>
+</body>
+</html>
