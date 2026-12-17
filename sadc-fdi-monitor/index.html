@@ -149,7 +149,7 @@ function initControls(){
 async function fetchRetry(url,tries=3){
  let last;
  for(let i=0;i<tries;i++){
-  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),25000);
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),60000);
   try{const r=await fetch(url,{cache:"no-store",signal:ctl.signal});clearTimeout(t);if(r.ok||r.status<500)return r;last=new Error("HTTP "+r.status);}
   catch(e){clearTimeout(t);last=e.name==="AbortError"?new Error("request timed out"):e;}
   await new Promise(r=>setTimeout(r,800*(i+1)));
@@ -175,9 +175,17 @@ async function loadData(){
   const count=Object.values(data).reduce((n,a)=>n+a.filter(d=>d.value!==null).length,0);
   $("status").textContent=`Live source connected · ${count.toLocaleString()} indicator observations`;$("status").className="status";render();
  }catch(e){
-  $("status").textContent="Data connection unavailable";$("status").className="status error";
-  $("dataTable").innerHTML=`<tr><td colspan="6" class="error">${String(e.message).replace(/[<>&]/g,"")}. Check your connection or try Refresh data.</td></tr>`;
-  ["kpiTotal","kpiGDP","kpiUnemp","kpiCoverage"].forEach(id=>$(id).textContent="—");
+  let snap=null;
+  try{const r=await fetch("snapshot.json",{cache:"no-store"});if(r.ok)snap=await r.json();}catch(_){}
+  if(snap&&snap.data&&snap.data.fdi&&snap.data.fdi.length){
+   Object.keys(data).forEach(k=>{data[k]=(snap.data[k]||[]).map(([code,year,value])=>({code,year,value}));});
+   $("retrieved").textContent=snap.retrieved+" (saved snapshot)";
+   $("status").textContent="Live source slow or unavailable · showing saved snapshot from "+snap.retrieved+". Refresh data to retry.";$("status").className="status error";render();
+  }else{
+   $("status").textContent="Data connection unavailable";$("status").className="status error";
+   $("dataTable").innerHTML=`<tr><td colspan="6" class="error">${String(e.message).replace(/[<>&]/g,"")}. Check your connection or try Refresh data.</td></tr>`;
+   ["kpiTotal","kpiGDP","kpiUnemp","kpiCoverage"].forEach(id=>$(id).textContent="—");
+  }
  }finally{$("refresh").disabled=false;}
 }
 function render(){
