@@ -1,0 +1,38 @@
+name: Refresh FDI monitor snapshot
+
+# The FDI monitor reads the World Bank API live and falls back to
+# sadc-fdi-monitor/snapshot.json when the API is slow or down. This keeps that
+# fallback current. World Bank data is updated a few times a year, so weekly is plenty.
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-fdi-snapshot
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/refresh_fdi_snapshot.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- sadc-fdi-monitor/snapshot.json; then
+            echo "Snapshot unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sadc-fdi-monitor/snapshot.json
+          git commit -m "Refresh FDI monitor snapshot"
+          git push
