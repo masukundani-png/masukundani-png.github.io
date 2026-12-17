@@ -92,6 +92,14 @@ A browser game that teaches students to use the Moodle learning platform through
 
 <img src="images/moodle-quest.jpg" alt="Level 1, where the player must submit a lab report before the deadline" width="600">
 
+#### Nexus Scientific Pro: scientific calculator
+
+A scientific calculator in the browser with exact and high-precision arithmetic, graphing, algebra and calculus tools, complex numbers, statistics, financial maths, unit conversion and a programmer mode. Source is private.
+
+*React, TypeScript, Vite, Express*
+
+<img src="images/calculator.jpg" alt="Graphing view plotting x squared minus 4x plus 3, with its roots at 1 and 3" width="600">
+
 ## Finance projects
 
 Nineteen decisions, each a short memo with a working model, built with AI assistance from public information. Not investment, credit or treasury advice. Index: [finance.html](https://masukundani-png.github.io/finance.html). Grouped by risk type:
