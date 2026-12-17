@@ -403,3 +403,15 @@ html:not([data-theme="light"]) footer p a { display: inline-block; padding: .65r
 .theme-toggle { display: none; font: inherit; font-size: .8125rem; font-weight: 600; background: none; color: var(--navy); border: 1px solid var(--rule); padding: .45rem .85rem; border-radius: 2px; cursor: pointer; min-height: 2.25rem; }
 .theme-toggle:hover { border-color: var(--bronze); }
 .js .theme-toggle { display: inline-block; }
+
+/* Navigation: keep links on one line; collapse into the menu button on tablet widths. */
+.site nav a { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1180px) {
+  .menu { display: block; }
+  .js .site nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 0; padding: .5rem 0 1.25rem; }
+  .js .menu[aria-expanded="true"] ~ nav { display: flex; }
+  .js .site nav a { padding: .7rem 0; width: 100%; border-bottom: 1px solid var(--rule); }
+  .js .site nav a.cv { width: auto; margin-top: .75rem; padding: .55rem 1.25rem; border: 1px solid var(--navy); }
+  .js .site nav .theme-toggle { margin-top: .75rem; }
+  .js .site .bar { flex-wrap: wrap; }
+}
