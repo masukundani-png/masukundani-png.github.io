@@ -97,12 +97,6 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .section.dark .num, .hero .num, .contact .num { color: var(--gold); }
 
 /* Profile pillars */
-.pillars { list-style: none; display: grid; gap: 0; }
-.pillars li { margin: 0; padding: 1.75rem 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; }
-.pillars li:first-child { border-top: 0; padding-top: 0; }
-.pillars .n { font-family: var(--serif); color: var(--bronze); font-size: 1.1rem; }
-.pillars h3 { font-size: 1.5rem; margin-bottom: .4rem; }
-.pillars p { color: var(--muted); max-width: 56ch; }
 
 /* Experience: a career narrative */
 .role { padding: 2.5rem 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3.5rem); }
@@ -117,8 +111,6 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px soli
 .result { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
 .result p { margin: 0; font-size: .875rem; color: var(--muted); max-width: 20ch; line-height: 1.4; }
 .result strong { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 500; line-height: 1.1; color: var(--green); }
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; }
-.tags li { margin: 0; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--navy); border: 1px solid var(--rule); padding: .2rem .65rem; border-radius: 999px; background: var(--paper); }
 
 /* Process flow (laptop distribution) */
 .flow { margin-top: 1.75rem; }
