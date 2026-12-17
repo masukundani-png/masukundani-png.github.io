@@ -348,11 +348,9 @@ tbody th { font-weight: 500; }
 .caps ul li { margin: .25rem 0; padding: 0; border: 0; }
 .caps ul { list-style: disc; }
 
-/* Long prose only is justified; short or narrow blocks stay ragged-right to avoid word-gap rivers */
-@media (min-width: 760px) {
-  .case dd, .page-body section > p, .page-body section > ul > li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-  .case dd.results, .case dd ul, .note, .status-strip, .meta { text-align: left; hyphens: none; }
-}
+/* All running text is justified; hyphenation keeps the word gaps even. Headings, navigation, tables, buttons and figures stay as they are. */
+p, li, dd, figcaption, blockquote { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+.case dd.results, .case dd ul, .status-strip, .meta, .footnote, nav li, .metrics li, .result p, td p, td li, th p { text-align: left; hyphens: none; }
 /* Hero strapline sits under the name, sentence case */
 .hero .strap { margin-top: 1rem; color: var(--gold); font-weight: 600; font-size: 1.0625rem; line-height: 1.5; max-width: 40ch; }
 /* Results caveat: readable, left-aligned, unhyphenated */
