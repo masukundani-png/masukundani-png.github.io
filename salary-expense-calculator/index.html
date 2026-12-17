@@ -177,19 +177,60 @@ textarea.exp{height:260px;font-family:var(--mono);font-size:12px;background:var(
 #theme svg{width:16px;height:16px;flex:none}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--panel:#fff;--ink:#111b2e;--muted:#5b6679;--line:#dde2ea;--rule:#e9edf3;--accent:#27478f;--accent-ink:#fff;--accent-soft:#e6ecf8;--good:#17784a;--good-soft:#e3f4eb;--bad:#b42318;--bad-soft:#fbe9e7;--warn:#8a5a00;--warn-soft:#fdf1d9;color-scheme:light}}
 @media (prefers-reduced-motion:no-preference){.tile,.btn,.seg button{transition:border-color .15s,background .15s}}
+
+/* KME suite sign-in gate */
+#kme-gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px;overflow:auto}
+#kme-gate.on{display:flex}
+#kme-gate .card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+#kme-gate h2{font-size:20px;margin-bottom:4px}
+#kme-gate p{color:var(--muted);font-size:14px;margin-bottom:16px}
+#kme-gate label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+#kme-gate input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+#kme-gate .err{color:#b3261e;font-size:13px;margin-top:10px;min-height:18px}
+#kme-gate .accts{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
+#kme-gate .accts button{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+#kme-gate .row{display:flex;gap:8px;margin-top:16px}
+#kme-gate .row .btn{flex:1;justify-content:center}
 </style>
 </head>
 <body>
+<div id="kme-gate" role="dialog" aria-modal="true" aria-labelledby="kme-gate-t"><div class="card">
+  <h2 id="kme-gate-t">KME Accounting: sign in</h2>
+  <p>One sign-in covers every KME app (CRM, Projects, HR, Accounting, BI). Demo accounts use fictional data kept in this browser.</p>
+  <form id="kme-gate-f" novalidate>
+    <label for="kme-e">Email</label><input id="kme-e" type="email" autocomplete="username">
+    <label for="kme-p">Password</label><input id="kme-p" type="password" autocomplete="current-password">
+    <div class="err" id="kme-err" role="alert"></div>
+    <div class="row"><button class="btn pri" type="submit">Sign in</button><button class="btn" type="button" id="kme-demo">Enter demo mode</button></div>
+  </form>
+  <div class="accts" id="kme-accts"></div>
+</div></div>
 <header class="top"><div class="top-in">
   <div class="brand">Salary and expense calculator<small>Surplus or deficit, tax, and the books behind it</small></div>
   <div class="seg" role="group" aria-label="Who is this for"><button id="m-person" type="button" data-mode="person" aria-pressed="true">Person</button><button id="m-business" type="button" data-mode="business" aria-pressed="false">Business</button></div>
   <button id="theme" type="button" class="btn" aria-label="Switch to dark mode"></button>
+  <button id="kme-out" type="button" class="btn" hidden>Sign out</button>
   <div class="live" aria-live="polite"><b id="live-v">–</b><span id="live-l">net result for the year</span></div>
 </div></header>
 <div class="wrap">
   <aside id="inputs" aria-label="Your numbers"></aside>
   <main class="out" id="out" aria-label="Results"></main>
 </div>
+<script src="/kme-suite.js"></script>
+<script>
+(function(){
+  var K=window.KmeSuite,gate=document.getElementById('kme-gate'),out=document.getElementById('kme-out');
+  if(!K){return;}
+  var acc=document.getElementById('kme-accts');
+  acc.innerHTML='<b>Demo accounts</b><br>'+K.DEMO_ACCOUNTS.map(function(a){return '<button type="button" data-e="'+a.email+'" data-p="'+a.password+'">'+a.email+'</button> / '+a.password+' · '+a.role;}).join('<br>');
+  acc.addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;document.getElementById('kme-e').value=b.dataset.e;document.getElementById('kme-p').value=b.dataset.p;});
+  function sync(){var u=K.getUser();gate.classList.toggle('on',!u);out.hidden=!u;document.getElementById('kme-gate-f').inert=!!u;if(!u)setTimeout(function(){document.getElementById('kme-e').focus();},0);}
+  document.getElementById('kme-gate-f').addEventListener('submit',function(e){e.preventDefault();var u=K.signIn(document.getElementById('kme-e').value,document.getElementById('kme-p').value);document.getElementById('kme-err').textContent=u?'':'That email and password do not match a demo account.';});
+  document.getElementById('kme-demo').addEventListener('click',function(){K.signInDemo();});
+  out.addEventListener('click',function(){K.signOut();});
+  K.onSessionChange(sync);sync();
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.5.31/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
@@ -1125,10 +1166,19 @@ async function invSave(kind){const say=m=>{const e=$('#inv-status');if(e)e.textC
       await dl.save({filename:invFile('pdf'),data:buildInvPdf().output('blob')});}
     else await dl.save({filename:invFile('csv'),data:'﻿'+invCsv()});say('Saved.');}
   catch(e){const c=e&&e.code;say(c==='declined'?'Download cancelled.':c==='host_unavailable'?'This app cannot save files. Open the page in a browser on a computer.':'Could not save the file ('+(c||(e&&e.message)||'error')+').');}}
+/** Publishes annual totals so KME BI can use them (stays in this browser). */
+function shareBooks(R){
+  try{
+    if(!window.KmeSuite||!window.KmeSuite.getUser())return;
+    var m=R.sum,num=function(x){return isFinite(x)?Number(x):0;};
+    window.KmeSuite.publish('books',{currency:S.tax.code||'',income:Math.max(0,num(m.rev)),expenses:Math.max(0,num(m.cogs)+num(m.opex)),tax:Math.max(0,num(m.incomeTax)),netSurplus:num(m.netResult)},'Accounting');
+  }catch(e){}
+}
 function renderOut(){
   R=compute(S);
   const v=R.sum.netResult;
   $('#live-v').textContent=money(v);$('#live-v').className=v<0?'neg':'pos';
+  shareBooks(R);
   $('#live-l').textContent=(R.biz?(v<0?'net loss':'net profit'):(v<0?'net deficit':'net surplus'))+' for the year';
   const fn={summary:summaryTab,pl:plTab,bs:bsTab,cf:cfTab,tax:taxTab,years:yearsTab,report:reportTab,journal:journalTab,ledger:ledgerTab,tb:tbTab,inv:invoiceTab}[tab];
   let h=`<div class="tabs" role="tablist" aria-label="Reports">${TABS.map(([k,l])=>`<button type="button" role="tab" id="t-${k}" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}</div>`;
