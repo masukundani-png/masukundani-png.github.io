@@ -7,7 +7,7 @@
 <meta name="description" content="Free salary and expense calculator for a person or small business. Works out surplus or deficit, income tax and VAT, and produces an income statement, balance sheet, cash flow, journal, ledger and trial balance. Includes tax rules for South Africa, the US and the UK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: two columns. Inputs on the left like a worksheet, statements on the right on ruled ledger paper. */
 :root{
@@ -179,32 +179,61 @@ textarea.exp{height:260px;font-family:var(--mono);font-size:12px;background:var(
 @media (prefers-reduced-motion:no-preference){.tile,.btn,.seg button{transition:border-color .15s,background .15s}}
 
 /* KME suite sign-in gate */
-#kme-gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:flex-start;justify-content:center;padding:8vh 16px;overflow:auto}
+#kme-gate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;overflow:auto;background:#05070C;color:#e2e8f0;font-family:Manrope,system-ui,sans-serif;background-image:linear-gradient(to right,rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.05) 1px,transparent 1px);background-size:32px 32px}
 #kme-gate.on{display:flex}
-#kme-gate .card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
-#kme-gate h2{font-size:20px;margin-bottom:4px}
-#kme-gate p{color:var(--muted);font-size:14px;margin-bottom:16px}
-#kme-gate label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
-#kme-gate input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-#kme-gate .err{color:#b3261e;font-size:13px;margin-top:10px;min-height:18px}
-#kme-gate .accts{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--muted)}
-#kme-gate .accts button{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-#kme-gate .row{display:flex;gap:8px;margin-top:16px}
-#kme-gate .row .btn{flex:1;justify-content:center}
+#kme-gate .gh{border-bottom:1px solid rgba(30,41,59,.8);background:rgba(8,11,18,.85);backdrop-filter:blur(8px);position:sticky;top:0}
+#kme-gate .gh div{max-width:1152px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+#kme-gate .gh b{font:600 18px Outfit,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+#kme-gate .gh a{background:#0ea5e9;color:#020617;font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;text-decoration:none;white-space:nowrap}
+#kme-gate .gm{max-width:1152px;width:100%;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;flex:1}
+@media(max-width:860px){#kme-gate .gm{grid-template-columns:1fr;gap:32px;padding:32px 20px}}
+#kme-gate .eye{font:12px "JetBrains Mono",ui-monospace,monospace;color:#38bdf8;margin-bottom:20px}
+#kme-gate h2{font:700 clamp(32px,5vw,48px)/1.08 Outfit,system-ui,sans-serif;letter-spacing:-.02em;color:#fff;margin:0}
+#kme-gate .lead{color:#94a3b8;font-size:16px;line-height:1.6;max-width:36em;margin:20px 0 0}
+#kme-gate form{max-width:384px;margin-top:32px}
+#kme-gate label{display:block;font:11px "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em;color:#94a3b8;margin:16px 0 6px}
+#kme-gate input{width:100%;height:44px;padding:0 12px;border:1px solid #1e293b;border-radius:6px;background:#0A0E17;color:#f1f5f9;font:14px Manrope,system-ui,sans-serif}
+#kme-gate :focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#kme-gate .err{color:#fda4af;font-size:14px;margin-top:12px;min-height:20px}
+#kme-gate .go{width:100%;height:44px;margin-top:8px;border:0;border-radius:6px;background:#0ea5e9;color:#020617;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+#kme-gate .go:hover{background:#38bdf8}
+#kme-gate .demo{margin-top:16px;background:none;border:0;color:#38bdf8;text-decoration:underline;text-underline-offset:4px;font:14px Manrope,system-ui,sans-serif;cursor:pointer;padding:0}
+#kme-gate .accts{margin-top:32px;font-size:12px;line-height:1.7;color:#94a3b8}
+#kme-gate .accts b{font:11px "JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.18em;color:#64748b;font-weight:400}
+#kme-gate .accts button{background:none;border:0;color:#7dd3fc;cursor:pointer;font:inherit;padding:0}
+#kme-gate .accts button:hover{text-decoration:underline}
+#kme-gate aside{position:relative;border:1px solid #1e293b;border-radius:8px;background:rgba(10,14,23,.95);padding:24px}
+#kme-gate aside i{position:absolute;width:12px;height:12px;border:0 solid #0ea5e9}
+#kme-gate aside .t{font:12px "JetBrains Mono",ui-monospace,monospace;color:#94a3b8}
+#kme-gate aside .u{font:600 14px Outfit,system-ui,sans-serif;color:#fff;margin:4px 0 16px}
+#kme-gate aside a.r{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #1e293b;color:#e2e8f0;font-size:14px;text-decoration:none}
+#kme-gate aside a.r span{font:11px "JetBrains Mono",ui-monospace,monospace;color:#64748b}
+#kme-gate aside .f{border-top:1px solid #1e293b;padding-top:16px;font:11px "JetBrains Mono",ui-monospace,monospace;color:#38bdf8}
 </style>
 </head>
 <body>
-<div id="kme-gate" role="dialog" aria-modal="true" aria-labelledby="kme-gate-t"><div class="card">
-  <h2 id="kme-gate-t">KME Accounting: sign in</h2>
-  <p>One sign-in covers every KME app (CRM, Projects, HR, Accounting, BI). Demo accounts use fictional data kept in this browser.</p>
-  <form id="kme-gate-f" novalidate>
-    <label for="kme-e">Email</label><input id="kme-e" type="email" autocomplete="username">
-    <label for="kme-p">Password</label><input id="kme-p" type="password" autocomplete="current-password">
-    <div class="err" id="kme-err" role="alert"></div>
-    <div class="row"><button class="btn pri" type="submit">Sign in</button><button class="btn" type="button" id="kme-demo">Enter demo mode</button></div>
-  </form>
-  <div class="accts" id="kme-accts"></div>
-</div></div>
+<div id="kme-gate" role="dialog" aria-modal="true" aria-labelledby="kme-gate-t">
+  <div class="gh"><div><b>KME Accounting</b><a href="#kme-e">Sign in</a></div></div>
+  <div class="gm">
+    <section>
+      <p class="eye">&#11042; Income &middot; Tax &middot; Books</p>
+      <h2 id="kme-gate-t">Your numbers, tax and books in one view.</h2>
+      <p class="lead">Work out surplus or deficit, tax and the books behind it, for a person or a business. Annual figures are shared with KME BI.</p>
+      <form id="kme-gate-f" novalidate>
+        <label for="kme-e">Email</label><input id="kme-e" type="email" autocomplete="username">
+        <label for="kme-p">Password</label><input id="kme-p" type="password" autocomplete="current-password">
+        <div class="err" id="kme-err" role="alert"></div>
+        <button class="go" type="submit">Sign in &rarr;</button>
+      </form>
+      <button class="demo" type="button" id="kme-demo">Try the demo (no sign-in required)</button>
+      <div class="accts" id="kme-accts"></div>
+    </section>
+    <aside><i style="left:-1px;top:-1px;border-left-width:1px;border-top-width:1px"></i><i style="right:-1px;top:-1px;border-right-width:1px;border-top-width:1px"></i><i style="left:-1px;bottom:-1px;border-left-width:1px;border-bottom-width:1px"></i><i style="right:-1px;bottom:-1px;border-right-width:1px;border-bottom-width:1px"></i>
+      <p class="t">KME business suite</p><p class="u">One sign-in, every app</p><div id="kme-apps"></div>
+      <p class="f">Shared sign-in &middot; fictional demo data kept in this browser</p>
+    </aside>
+  </div>
+</div>
 <header class="top"><div class="top-in">
   <div class="brand">Salary and expense calculator<small>Surplus or deficit, tax, and the books behind it</small></div>
   <div class="seg" role="group" aria-label="Who is this for"><button id="m-person" type="button" data-mode="person" aria-pressed="true">Person</button><button id="m-business" type="button" data-mode="business" aria-pressed="false">Business</button></div>
@@ -223,6 +252,7 @@ textarea.exp{height:260px;font-family:var(--mono);font-size:12px;background:var(
   if(!K){return;}
   var acc=document.getElementById('kme-accts');
   acc.innerHTML='<b>Demo accounts</b><br>'+K.DEMO_ACCOUNTS.map(function(a){return '<button type="button" data-e="'+a.email+'" data-p="'+a.password+'">'+a.email+'</button> / '+a.password+' · '+a.role;}).join('<br>');
+  document.getElementById('kme-apps').innerHTML=K.SUITE_APPS.map(function(a){return '<a class="r" href="'+a.href+'">'+a.name+'<span>'+a.short+'</span></a>';}).join('');
   acc.addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;document.getElementById('kme-e').value=b.dataset.e;document.getElementById('kme-p').value=b.dataset.p;});
   function sync(){var u=K.getUser();gate.classList.toggle('on',!u);out.hidden=!u;document.getElementById('kme-gate-f').inert=!!u;if(!u)setTimeout(function(){document.getElementById('kme-e').focus();},0);}
   document.getElementById('kme-gate-f').addEventListener('submit',function(e){e.preventDefault();var u=K.signIn(document.getElementById('kme-e').value,document.getElementById('kme-p').value);document.getElementById('kme-err').textContent=u?'':'That email and password do not match a demo account.';});
