@@ -238,6 +238,7 @@ textarea.exp{height:260px;font-family:var(--mono);font-size:12px;background:var(
   <div class="brand">Salary and expense calculator<small>Surplus or deficit, tax, and the books behind it</small></div>
   <div class="seg" role="group" aria-label="Who is this for"><button id="m-person" type="button" data-mode="person" aria-pressed="true">Person</button><button id="m-business" type="button" data-mode="business" aria-pressed="false">Business</button></div>
   <button id="theme" type="button" class="btn" aria-label="Switch to dark mode"></button>
+  <span id="kme-sync" class="hint" role="status" aria-live="polite" style="margin:0"></span>
   <button id="kme-out" type="button" class="btn" hidden>Sign out</button>
   <div class="live" aria-live="polite"><b id="live-v">–</b><span id="live-l">net result for the year</span></div>
 </div></header>
@@ -246,16 +247,23 @@ textarea.exp{height:260px;font-family:var(--mono);font-size:12px;background:var(
   <main class="out" id="out" aria-label="Results"></main>
 </div>
 <script src="/kme-suite.js"></script>
+<script src="/kme-config.js"></script>
+<script src="/kme-live.js"></script>
 <script>
 (function(){
-  var K=window.KmeSuite,gate=document.getElementById('kme-gate'),out=document.getElementById('kme-out');
+  var K=window.KmeLive,gate=document.getElementById('kme-gate'),out=document.getElementById('kme-out');
   if(!K){return;}
   var acc=document.getElementById('kme-accts');
-  acc.innerHTML='<b>Demo accounts</b><br>'+K.DEMO_ACCOUNTS.map(function(a){return '<button type="button" data-e="'+a.email+'" data-p="'+a.password+'">'+a.email+'</button> / '+a.password+' · '+a.role;}).join('<br>');
+  if(!K.live){
+    acc.innerHTML='<b>Demo accounts</b><br>'+K.DEMO_ACCOUNTS.map(function(a){return '<button type="button" data-e="'+a.email+'" data-p="'+a.password+'">'+a.email+'</button> / '+a.password+' · '+a.role;}).join('<br>');
+  }else{
+    document.getElementById('kme-demo').hidden=true;
+    document.querySelector('#kme-gate aside .f').textContent='Signed-in accounts · books kept on the server';
+  }
   document.getElementById('kme-apps').innerHTML=K.SUITE_APPS.map(function(a){return '<a class="r" href="'+a.href+'">'+a.name+'<span>'+a.short+'</span></a>';}).join('');
   acc.addEventListener('click',function(e){var b=e.target.closest('button[data-e]');if(!b)return;document.getElementById('kme-e').value=b.dataset.e;document.getElementById('kme-p').value=b.dataset.p;});
-  function sync(){var u=K.getUser();gate.classList.toggle('on',!u);out.hidden=!u;document.getElementById('kme-gate-f').inert=!!u;if(!u)setTimeout(function(){document.getElementById('kme-e').focus();},0);}
-  document.getElementById('kme-gate-f').addEventListener('submit',function(e){e.preventDefault();var u=K.signIn(document.getElementById('kme-e').value,document.getElementById('kme-p').value);document.getElementById('kme-err').textContent=u?'':'That email and password do not match a demo account.';});
+  function sync(){var u=K.getUser(),wait=K.live&&!K.isLoaded();gate.classList.toggle('on',!u);gate.style.visibility=wait?'hidden':'';out.hidden=!u;document.getElementById('kme-gate-f').inert=!!u;if(!u&&!wait)setTimeout(function(){document.getElementById('kme-e').focus();},0);}
+  document.getElementById('kme-gate-f').addEventListener('submit',function(e){e.preventDefault();var btn=e.target.querySelector('.go');btn.disabled=true;K.signIn(document.getElementById('kme-e').value,document.getElementById('kme-p').value).then(function(m){document.getElementById('kme-err').textContent=m||'';btn.disabled=false;});});
   document.getElementById('kme-demo').addEventListener('click',function(){K.signInDemo();});
   out.addEventListener('click',function(){K.signOut();});
   K.onSessionChange(sync);sync();
@@ -571,9 +579,46 @@ function fresh(presetId){
   const st={report:{journal:true,ledger:false,years:true},proj:{years:5,income:6,exp:5,index:5},mode:'person',presetId,tax:clone(p.cfg),person:sampleData('person',p.scale),business:sampleData('business',p.scale)};
   st.person.period=st.business.period=p.cfg.year;return st;
 }
-function load(){try{const j=localStorage.getItem(KEY);if(j){const o=JSON.parse(j);if(o&&o.person&&o.business&&o.tax&&PRESETS[o.presetId]){const d=PRESETS[o.presetId].cfg;if(o.tax.tv!==d.tv){const old=o.tax.year,cc=o.currencyChosen;o.tax=JSON.parse(JSON.stringify(d));if(cc){const c=CURR.find(x=>x[0]===cc);if(c){o.tax.cur=c[1];o.tax.code=c[0];}}['person','business'].forEach(m=>{if(!o[m].period||o[m].period===old)o[m].period=d.year;});}['vatRate','vatLabel','vatThreshold'].forEach(k=>{if(o.tax[k]===undefined)o.tax[k]=d[k];});if(!o.report)o.report={journal:true,ledger:false,years:true};if(!o.proj)o.proj={years:5,income:6,exp:5,index:5};if(o.business.vatReg===undefined){o.business.vatReg=true;o.business.vatPaidPct=90;}return o;}}}catch(e){}return null;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-S=load()||fresh('za');
+function load(){return parseState(localStorage.getItem(KEY));}
+function parseState(j){try{if(j){const o=JSON.parse(j);if(o&&o.person&&o.business&&o.tax&&PRESETS[o.presetId]){const d=PRESETS[o.presetId].cfg;if(o.tax.tv!==d.tv){const old=o.tax.year,cc=o.currencyChosen;o.tax=JSON.parse(JSON.stringify(d));if(cc){const c=CURR.find(x=>x[0]===cc);if(c){o.tax.cur=c[1];o.tax.code=c[0];}}['person','business'].forEach(m=>{if(!o[m].period||o[m].period===old)o[m].period=d.year;});}['vatRate','vatLabel','vatThreshold'].forEach(k=>{if(o.tax[k]===undefined)o.tax[k]=d[k];});if(!o.report)o.report={journal:true,ledger:false,years:true};if(!o.proj)o.proj={years:5,income:6,exp:5,index:5};if(o.business.vatReg===undefined){o.business.vatReg=true;o.business.vatPaidPct=90;}return o;}}}catch(e){}return null;}
+const L=window.KmeLive&&window.KmeLive.live?window.KmeLive:null; // set when Supabase is configured: books live on the server, not in this browser
+function save(){if(L){queueRemote();return;}try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+S=(L?null:load())||fresh('za');
+/* ---- Server storage (only when /kme-config.js has a Supabase project) ---- */
+let rVer=0,rDirty=false,rTimer=null,rBusy=false;
+function rStatus(m,bad){const e=document.getElementById('kme-sync');if(e){e.textContent=m;e.style.color=bad?'#fda4af':'';}}
+function isOwner(){const u=L&&L.getUser();return !!u&&u.role==='Owner';}
+function summaryOf(){const m=compute(S).sum,num=x=>isFinite(x)?Number(x):0;return{currency:S.tax.code||'',income:Math.max(0,num(m.rev)),expenses:Math.max(0,num(m.cogs)+num(m.opex)),tax:Math.max(0,num(m.incomeTax)),netSurplus:num(m.netResult)};}
+async function pullRemote(force){
+  if(!L||!L.getUser())return;
+  try{const r=await L.loadBooks();
+    if(!r){rVer=0;rStatus(isOwner()?'Nothing is saved on the server yet. Your first change saves it.':'Nothing is saved on the server yet. Only the Owner can save.');return;}
+    if(!force&&rDirty)return;
+    const next=parseState(JSON.stringify(r.data));
+    if(!next){rStatus('The saved books could not be read.',true);return;}
+    S=next;rVer=r.version;rDirty=false;modeBtns();renderInputs();renderOut();rStatus('Saved on the server (version '+r.version+').');
+  }catch(e){rStatus('Could not load from the server: '+e.message,true);}
+}
+function queueRemote(){
+  if(!L||!L.getUser())return;
+  rDirty=true;
+  if(!isOwner()){rStatus('Only the Owner can save. Your changes are not kept.',true);return;}
+  clearTimeout(rTimer);rTimer=setTimeout(pushRemote,900);rStatus('Saving...');
+}
+async function pushRemote(){
+  if(rBusy){rTimer=setTimeout(pushRemote,500);return;}
+  rBusy=true;
+  try{const r=await L.saveBooks(JSON.parse(JSON.stringify(S)),rVer,summaryOf());
+    if(r.ok){rVer=r.version;rDirty=false;rStatus('Saved on the server (version '+r.version+').');}
+    else if(r.conflict){rStatus('Someone else saved first. Loading their version...',true);await pullRemote(true);}
+    else rStatus('Not saved: '+r.error,true);
+  }finally{rBusy=false;}
+}
+if(L){
+  L.onSessionChange(()=>{if(L.getUser()){pullRemote(true);}else{rVer=0;rDirty=false;try{localStorage.removeItem(KEY);}catch(e){}S=fresh('za');rStatus('');}});
+  L.ready.then(()=>{if(L.getUser())pullRemote(true);});
+  setInterval(async()=>{if(!L.getUser()||rDirty||rBusy)return;try{const v=await L.booksVersion();if(v!==null&&v!==rVer)pullRemote(true);}catch(e){}},30000);
+}
 
 const sym=()=>S.tax.cur||'';
 function num(n){if(n==null||isNaN(n))return '';const r=Math.round(n*100)/100;if(r===0)return '–';const s=Math.abs(r).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return r<0?'('+s+')':s;}
