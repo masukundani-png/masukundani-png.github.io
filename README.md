@@ -6,22 +6,6 @@ Live site: https://masukundani-png.github.io/ | [Projects](https://masukundani-p
 
 ### Web applications
 
-#### Water meter reading and billing
-
-A prototype that reads meter photos with a vision model, flags suspicious readings for a person to review, and produces bills.
-
-*Python, FastAPI, PostgreSQL, Expo (React Native), GPT-4o*
-
-<img src="images/water-meter.jpg" alt="Admin dashboard showing reading counts, a 14-day chart and the latest readings (simulated data)" width="600">
-
-#### Emakethe: second-hand marketplace
-
-A marketplace for Eswatini where anyone can open a shop, sell at a fixed price or by auction, and take offers.
-
-*Node.js, SQLite, Render*
-
-<img src="images/thriftly.jpg" alt="Marketplace home page with categories, filters and demo listings" width="600">
-
 #### SnapEvents: event photo sales
 
 Runners and guests find their photos by race number or face match, then pay to download them without a watermark.
