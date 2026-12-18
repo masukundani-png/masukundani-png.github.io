@@ -6,24 +6,6 @@ Live site: https://masukundani-png.github.io/ | [Projects](https://masukundani-p
 
 ### Web applications
 
-#### SnapEvents: event photo sales
-
-Runners and guests find their photos by race number or face match, then pay to download them without a watermark.
-
-*Node.js, Express, SQLite or PostgreSQL, Stripe*
-
-<img src="images/snap-events.jpg" alt="Demo event page with search by race number, face match or browsing" width="600">
-
-#### TTK: online store you can install on a phone
-
-A store prototype in English and siSwati with seller accounts, collection points and business pricing.
-
-*HTML, CSS, JavaScript (installable web app)*
-
-<img src="images/ttk.jpg" alt="Store home page with sale banners and product categories" width="600">
-
-### Data and modelling
-
 #### Bitcoin trading-rule lab
 
 A working toolkit built from my published paper on technical trading rules for Bitcoin. It tests 24 moving-average rules against buy-and-hold, adjusts for risk, corrects for testing 24 rules at once, checks them with walk-forward tests, and fetches live prices. A daily GitHub Action opens an issue when the rules flip. Source: [btc-ta-lab](https://github.com/masukundani-png/btc-ta-lab).
