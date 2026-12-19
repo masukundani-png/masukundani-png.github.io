@@ -405,3 +405,17 @@ html:not([data-theme="light"]) footer p a { display: inline-block; padding: .65r
   .js .site nav .theme-toggle { margin-top: .75rem; }
   .js .site .bar { flex-wrap: wrap; }
 }
+
+/* Business solutions summary grid */
+.tiles { list-style: none; margin: 0 0 2.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+.tile { display: flex; flex-direction: column; gap: .4rem; padding: .85rem .9rem; border: 1px solid var(--rule); background: var(--paper); border-radius: 2px; }
+.tile h3 { font-size: 1rem; margin: 0; }
+.tile h3 a { color: var(--navy); text-decoration-color: var(--rule); }
+.tile h3 a:hover { text-decoration-color: var(--bronze); }
+.tile p { margin: 0; font-size: .85rem; line-height: 1.4; color: var(--muted); flex: 1; text-align: left; hyphens: none; }
+.tile-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .3rem; }
+.chip { font-size: .7rem; font-weight: 600; letter-spacing: .03em; padding: .1rem .5rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.chip.live { color: var(--green); border-color: var(--green); }
+.chip.proto { color: var(--bronze); border-color: var(--bronze); }
+.tile .open { white-space: nowrap; font-size: .8rem; font-weight: 600; padding: .25rem .75rem; border: 1px solid var(--navy); border-radius: 2px; color: var(--navy); text-decoration: none; }
+.tile .open:hover { background: var(--navy); color: var(--paper); }
