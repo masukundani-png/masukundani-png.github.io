@@ -66,6 +66,12 @@ A scientific calculator in the browser with exact and high-precision arithmetic,
 
 <img src="images/calculator.jpg" alt="Graphing view plotting x squared minus 4x plus 3, with its roots at 1 and 3" width="600">
 
+#### CardGuard Ledger: corporate card compliance
+
+A web app for tracking corporate credit cards across departments. A rules engine checks each transaction against monthly spending policies (prohibited merchants, spending caps, receipts, weekend spending, split transactions), raises violation alerts and calculates payroll salary deductions. Source: [CreditCardGaurd](https://github.com/masukundani-png/CreditCardGaurd).
+
+*React, TypeScript, Vite, Firebase, Tailwind, Recharts*
+
 ## Finance projects
 
 Nineteen decisions, each a short memo with a working model, built with AI assistance from public information. Not investment, credit or treasury advice. Index: [finance.html](https://masukundani-png.github.io/finance.html). Grouped by risk type:
