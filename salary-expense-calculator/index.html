@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salary and expense calculator</title>
 <meta name="description" content="Free salary and expense calculator for a person or small business. Works out surplus or deficit, income tax and VAT, and produces an income statement, balance sheet, cash flow, journal, ledger and trial balance. Includes tax rules for South Africa, the US and the UK.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salary and expense calculator | Khumbulani Lindani Masuku">
+<meta property="og:description" content="Free salary and expense calculator for a person or small business. Works out surplus or deficit, income tax and VAT, and produces an income statement, balance sheet, cash flow, journal, ledger and trial balance.">
+<meta property="og:url" content="https://masukundani-png.github.io/salary-expense-calculator/">
+<meta property="og:image" content="https://masukundani-png.github.io/images/salary-expense-calculator.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary and expense calculator | Khumbulani Lindani Masuku">
+<meta name="twitter:description" content="Free salary and expense calculator for a person or small business. Works out surplus or deficit, income tax and VAT, and produces an income statement, balance sheet, cash flow, journal, ledger and trial balance.">
+<meta name="twitter:image" content="https://masukundani-png.github.io/images/salary-expense-calculator.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
 .top-in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{font-weight:600;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.brand{font-weight:600;font-size:17px;letter-spacing:-.01em;margin:0 auto 0 0}
 .brand small{display:block;font-weight:400;font-size:12px;color:var(--muted);letter-spacing:0}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
 .seg button{border:0;background:transparent;padding:7px 14px;cursor:pointer;color:var(--muted);font-weight:500}
@@ -93,7 +102,7 @@ details.card[open]>summary{margin-bottom:12px}
 
 /* output */
 .out{min-width:0}
-.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px;scrollbar-width:thin}
+.tabs{display:flex;flex-wrap:wrap;gap:0 2px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .tabs button{border:0;background:transparent;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
@@ -181,6 +190,7 @@ textarea.exp{height:260px;font-family:var(--mono);font-size:12px;background:var(
 /* KME suite sign-in gate */
 #kme-gate{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;overflow:auto;background:#05070C;color:#e2e8f0;font-family:Manrope,system-ui,sans-serif;background-image:linear-gradient(to right,rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.05) 1px,transparent 1px);background-size:32px 32px}
 #kme-gate.on{display:flex}
+body:has(#kme-gate.on){overflow:hidden}
 #kme-gate .gh{border-bottom:1px solid rgba(30,41,59,.8);background:rgba(8,11,18,.85);backdrop-filter:blur(8px);position:sticky;top:0}
 #kme-gate .gh div{max-width:1152px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 #kme-gate .gh b{font:600 18px Outfit,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
@@ -237,7 +247,7 @@ p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
   </div>
 </div>
 <header class="top"><div class="top-in">
-  <div class="brand">Salary and expense calculator<small>Surplus or deficit, tax, and the books behind it</small></div>
+  <h1 class="brand">Salary and expense calculator<small>Surplus or deficit, tax, and the books behind it</small></h1>
   <div class="seg" role="group" aria-label="Who is this for"><button id="m-person" type="button" data-mode="person" aria-pressed="true">Person</button><button id="m-business" type="button" data-mode="business" aria-pressed="false">Business</button></div>
   <button id="theme" type="button" class="btn" aria-label="Switch to dark mode"></button>
   <span id="kme-sync" class="hint" role="status" aria-live="polite" style="margin:0"></span>
