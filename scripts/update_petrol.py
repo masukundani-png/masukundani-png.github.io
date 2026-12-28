@@ -59,20 +59,22 @@ def parse(text):
     if not when or when[2].lower() not in MONTHS:
         fail("no effective date found in the statement")
     month = f"{when[3]}-{MONTHS.index(when[2].lower()) + 1:02d}"
-    for label in re.finditer(r"Petrol 95", text):
+    # The wording varies: "(352.00 c/l) decrease", "196.00 c/l decrease" or
+    # "(R3,27 per litre) increase", sometimes under "Petrol 93 and 95".
+    for label in re.finditer(r"Petrol (?:93 (?:and|&) )?95\b", text):
         nearby = text[label.end():label.end() + 200]
         nearby = re.split(r"Diesel|Paraffin|LPG", nearby)[0]
-        found = re.search(r"\(\s*(\d+(?:[.,]\d+)?)\s*c/l\s*\)\s*(increase|decrease)", nearby, re.I)
+        found = re.search(r"(?:(\d+(?:[.,]\d+)?)\s*c/l|R\s?(\d+(?:[.,]\d+)?)\s*per litre)"
+                          r"\s*\)?\s*(increase|decrease)", nearby, re.I)
         if found:
-            rand = float(found[1].replace(",", ".")) / 100
-            rand = rand if found[2].lower() == "increase" else -rand
+            rand = (float(found[1].replace(",", ".")) / 100 if found[1]
+                    else float(found[2].replace(",", ".")))
+            rand = rand if found[3].lower() == "increase" else -rand
             if abs(rand) > MAX_CHANGE:
                 fail(f"implausible change of R{rand:.2f} for {month}")
             return month, round(rand, 4)
         if re.match(r"[^.;]{0,80}(no change|unchanged)", nearby, re.I):
             return month, 0.0
-    tail = text[text.find("Octane differentials") if "Octane differentials" in text else len(text) // 2:]
-    print("Second half of the statement:", tail[:3500], file=sys.stderr)
     fail(f"no 95 petrol change found in the statement for {month}")
 
 
