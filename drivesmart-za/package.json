@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test src/finance.test.js"
+    "test": "node --test src/finance.test.js src/report.test.js"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
