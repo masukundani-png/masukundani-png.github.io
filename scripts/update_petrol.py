@@ -64,6 +64,8 @@ def parse(text):
             return month, round(rand, 4)
         if re.match(r"[^.;]{0,80}(no change|unchanged)", nearby, re.I):
             return month, 0.0
+    seen = [text[max(0, m.start() - 100):m.end() + 250] for m in re.finditer(r"(?i)petrol", text)]
+    print("Wording around 'petrol':", *seen[:8], sep="\n  ", file=sys.stderr)
     fail(f"no 95 petrol change found in the statement for {month}")
 
 
