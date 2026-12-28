@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 const js = (await build({
   entryPoints: ['src/main.jsx'], bundle: true, minify: true, write: false, format: 'iife', jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'none',
+  // Only used by jsPDF's HTML and SVG helpers, which the report does not call.
+  external: ['html2canvas', 'dompurify', 'canvg'],
 })).outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 
 execFileSync('npx', ['tailwindcss', '-i', 'src/styles.css', '-o', '.tmp.css', '--minify'], { stdio: 'inherit' });
