@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Africa petrol outlook</title>
+<meta name="description" content="South African 95 inland petrol price, a 12-month statistical forecast, what R100 buys and the link to the food basket.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app-shell.css">
+<link rel="stylesheet" href="../assets/mini-app.css">
+<script src="../assets/app-shell.js"></script>
+</head>
+<body>
+<main>
+<h1>South Africa petrol outlook</h1>
+<p>95 inland pump price. Forecasts are statistical estimates, not advice.</p>
+<p class="note" id="stale"></p>
+<div class="tiles" id="tiles"></div>
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="t-forecast">Forecast</button>
+  <button role="tab" aria-selected="false" aria-controls="t-power">Buying power</button>
+  <button role="tab" aria-selected="false" aria-controls="t-food">Food basket</button>
+</div>
+<section id="t-forecast" role="tabpanel">
+  <div class="card"><h2>Price and 80% range, rand per litre</h2><div id="c-forecast"></div>
+  <p class="muted">Solid line: actual. Dashed line: forecast. Shaded: 80% range.</p></div>
+  <p class="note" id="reliability"></p>
+  <details><summary>Forecast as a table</summary><div class="scroll"><table id="ftable"></table></div></details>
+</section>
+<section id="t-power" role="tabpanel" hidden>
+  <div class="card"><h2>Litres you get for R100</h2><div id="c-power"></div>
+  <p class="muted">Solid line: nominal. Dashed line: in today's rands, adjusted with the Stats SA CPI.</p></div>
+</section>
+<section id="t-food" role="tabpanel" hidden>
+  <div class="card"><h2>Petrol and the household food basket</h2>
+  <p>Correlation of petrol's yearly change, shifted by the lag, with the food basket's yearly change.</p>
+  <table id="lags"></table>
+  <p class="muted" id="lagnote"></p></div>
+  <div class="card"><h2>What if petrol follows the forecast?</h2>
+  <label for="slope">Assumed % change in the basket per 1% change in petrol: <output id="slopev"></output></label>
+  <input type="range" id="slope" min="0" max="0.3" step="0.01" value="0.05">
+  <p class="muted">This is your assumption, not measured from the data. Fuel is only one of many costs in food prices.</p>
+  <div class="tiles"><div class="tile"><span>Basket cost after the forecast petrol move</span><b id="scen"></b><span id="scend"></span></div></div></div>
+</section>
+<p class="muted">Sources: petrol prices from the DMPR fuel price history (2022 to 2023) and oilprices.co.za, which states it syncs DMPR figures (2024 onwards); CPI from Stats SA release P0141; food basket from the PMBEJD Household Affordability Index, with some months taken from later releases or news coverage. The forecast is an ARIMA model run in Python; this page shows its saved results.</p>
+</main>
+<script>
+const D={"months": ["2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03"], "price": [19.61, 20.14, 21.6, 21.96, 21.84, 24.17, 26.74, 25.42, 23.38, 22.36, 22.87, 23.46, 21.4, 21.68, 22.95, 22.97, 23.34, 22.63, 22.46, 22.83, 24.54, 25.68, 23.9, 23.25, 22.49, 23.24, 24.45, 25.12, 25.49, 24.25, 23.26, 23.11, 22.19, 21.05, 21.3, 21.47, 21.59, 22.41, 22.34, 21.62, 21.4, 21.35, 21.87, 21.59, 21.55, 21.63, 21.12, 21.41, 20.75, 20.1, 20.3], "real": [23.8138, 24.3165, 25.8116, 26.0931, 25.7751, 28.2073, 30.7613, 29.1787, 26.8077, 25.5543, 26.0519, 26.6371, 24.3245, 24.4571, 25.6141, 25.5547, 25.9114, 25.07, 24.673, 25.0009, 26.706, 27.6879, 25.7953, 25.0937, 24.2485, 24.8272, 25.9086, 26.5648, 26.9018, 25.5674, 24.4253, 24.2435, 23.2551, 22.0825, 22.3447, 22.5006, 22.5586, 23.2072, 23.0436, 22.2353, 21.9659, 21.8504, 22.1876, 21.9247, 21.8418, 21.9017, 21.406, 21.658, 20.9499, 20.2157, 20.3], "fmonths": ["2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03"], "mean": [20.282, 20.307, 20.3169, 20.3321, 20.3455, 20.3595, 20.3733, 20.3872, 20.401, 20.4149, 20.4288, 20.4427], "low": [19.4005, 18.6703, 18.3036, 17.9782, 17.7104, 17.4721, 17.2587, 17.0638, 16.8841, 16.7168, 16.5601, 16.4125], "high": [21.2037, 22.0872, 22.5516, 22.9943, 23.3726, 23.724, 24.0499, 24.3578, 24.6506, 24.9312, 25.2013, 25.4626], "bt": {"model_mae": 1.5765878060986622, "naive_mae": 1.2252777777777775, "folds": 3}, "lags": [[0, -0.34, 15], [1, -0.67, 15], [2, -0.87, 15], [3, -0.64, 15], [4, -0.21, 15], [5, -0.01, 15], [6, 0.09, 15]], "basket": 5328.53};
+const $=id=>document.getElementById(id), name=m=>new Date(m+'-01T00:00:00Z').toLocaleDateString('en-ZA',{month:'short',year:'numeric',timeZone:'UTC'});
+const rand=v=>'R'+v.toFixed(2), n=D.months.length, last=D.price[n-1], end=D.mean[D.mean.length-1], chg=(end/last-1)*100, sign=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
+const now=new Date(), [y,mo]=D.months[n-1].split('-').map(Number), old=(now.getFullYear()-y)*12+now.getMonth()+1-mo;
+$('stale').textContent='Data ends in '+name(D.months[n-1])+(old>2?', '+old+' months ago, so the forecast starts in '+name(D.fmonths[0])+' and its early months have already happened. Do not rely on it for current prices.':'.');
+$('tiles').innerHTML=[['Latest ('+name(D.months[n-1])+')',rand(last)+'/l'],['Forecast '+name(D.fmonths[11])+' ('+sign(chg)+')',rand(end)+'/l'],['R100 buys at latest price',(100/last).toFixed(2)+' l'],['R100 buys at forecast ('+sign((last/end-1)*100)+')',(100/end).toFixed(2)+' l']].map(([a,b])=>'<div class="tile"><span>'+a+'</span><b>'+b+'</b></div>').join('');
+function chart(el,labels,series,band){
+  const W=Math.max(260,Math.min(900,document.querySelector('main').clientWidth-82)),H=340,L=48,B=28,T=10,R=10,N=labels.length;
+  const all=series.flatMap(s=>s.v.filter(v=>v!=null)).concat(band?band.lo.filter(v=>v!=null).concat(band.hi.filter(v=>v!=null)):[]);
+  const lo=Math.floor(Math.min(...all))-1,hi=Math.ceil(Math.max(...all))+1,X=i=>L+i*(W-L-R)/(N-1),Y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+  let s='';for(let k=0;k<=4;k++){const v=lo+k*(hi-lo)/4;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--pf-line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v.toFixed(1)+'</text>';}
+  labels.forEach((m,i)=>{if(m.endsWith('-01'))s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle">'+m.slice(0,4)+'</text>';});
+  if(band){const pts=band.hi.map((v,i)=>v==null?null:X(i)+','+Y(v)).filter(Boolean).concat(band.lo.map((v,i)=>v==null?null:X(i)+','+Y(v)).filter(Boolean).reverse());s+='<polygon points="'+pts.join(' ')+'" fill="var(--pf-accent)" opacity=".18"/>';}
+  series.forEach(o=>{s+='<polyline fill="none" stroke="'+o.c+'" stroke-width="2"'+(o.dash?' stroke-dasharray="6 4"':'')+' points="'+o.v.map((v,i)=>v==null?null:X(i)+','+Y(v)).filter(Boolean).join(' ')+'"/>';});
+  labels.forEach((m,i)=>{s+='<rect x="'+(X(i)-(W-L-R)/N/2)+'" y="'+T+'" width="'+((W-L-R)/N)+'" height="'+(H-T-B)+'" fill="transparent"><title>'+name(m)+series.map(o=>o.v[i]==null?'':'\n'+o.n+': '+o.v[i].toFixed(2)).join('')+'</title></rect>';});
+  $(el).innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+series.map(o=>o.n).join(', ')+' by month">'+s+'</svg>';
+}
+const months=D.months.concat(D.fmonths), pad=a=>Array(n-1).fill(null).concat([last],a);
+chart('c-forecast',months,[{n:'Actual',v:D.price.concat(Array(12).fill(null)),c:'var(--pf-heading)'},{n:'Forecast',v:pad(D.mean),c:'var(--pf-accent)',dash:true}],{lo:pad(D.low),hi:pad(D.high)});
+chart('c-power',D.months,[{n:'Nominal litres',v:D.price.map(v=>100/v),c:'var(--pf-accent)'},{n:"Litres in today's rands",v:D.real.map(v=>100/v),c:'var(--pf-heading)',dash:true}]);
+$('reliability').textContent='Reliability check: over '+D.bt.folds+" past test windows the model's average error was "+rand(D.bt.model_mae)+'/l, against '+rand(D.bt.naive_mae)+"/l for 'price stays the same'. The model "+(D.bt.model_mae<D.bt.naive_mae?'beats':'does not beat')+' that naive guess. Petrol moves with oil and the rand, which price history cannot predict.';
+$('ftable').innerHTML='<tr><th>Month</th><th>Forecast</th><th>Low</th><th>High</th></tr>'+D.fmonths.map((m,i)=>'<tr><td>'+name(m)+'</td><td>'+rand(D.mean[i])+'</td><td>'+rand(D.low[i])+'</td><td>'+rand(D.high[i])+'</td></tr>').join('');
+$('lags').innerHTML='<tr><th>Lag (months)</th><th>Correlation</th><th>Months compared</th></tr>'+D.lags.map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('');
+$('lagnote').textContent=D.lags.length?'Only '+D.lags[0][2]+' overlapping months. With so few points even a strong number can be coincidence, so treat this as inconclusive.':'';
+function scen(){const k=+$('slope').value,v=D.basket*(1+k*chg/100);$('slopev').textContent=k.toFixed(2);$('scen').textContent='R'+Math.round(v).toLocaleString('en-US');$('scend').textContent=(v>=D.basket?'+':'-')+'R'+Math.abs(Math.round(v-D.basket))+' against the latest R'+Math.round(D.basket).toLocaleString('en-US');}
+$('slope').addEventListener('input',scen);scen();
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(t=>{t.setAttribute('aria-selected',t===b);document.getElementById(t.getAttribute('aria-controls')).hidden=t!==b;});
+}));
+</script>
+</body>
+</html>
