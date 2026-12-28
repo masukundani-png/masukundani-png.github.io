@@ -16,6 +16,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -36,8 +37,14 @@ def fail(message):
 
 def get(url):
     request = urllib.request.Request(url, headers={"User-Agent": "petrol-outlook-updater/1.0"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read().decode("utf-8", "replace")
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.read().decode("utf-8", "replace")
+        except OSError as error:  # gov.za is sometimes slow to answer
+            if attempt == 4:
+                fail(f"could not read {url}: {error}")
+            time.sleep(30 * attempt)
 
 
 def plain(page):
