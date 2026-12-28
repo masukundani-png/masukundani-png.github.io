@@ -71,23 +71,55 @@ def parse(text):
             return month, round(rand, 4)
         if re.match(r"[^.;]{0,80}(no change|unchanged)", nearby, re.I):
             return month, 0.0
-    seen = [text[max(0, m.start() - 100):m.end() + 250] for m in re.finditer(r"(?i)petrol", text)]
-    print("Wording around 'petrol':", *seen[:8], sep="\n  ", file=sys.stderr)
+    tail = text[text.find("Octane differentials") if "Octane differentials" in text else len(text) // 2:]
+    print("Second half of the statement:", tail[:3500], file=sys.stderr)
     fail(f"no 95 petrol change found in the statement for {month}")
 
 
-def statements():
-    """{month: (change, url)} for the newest statements on gov.za."""
+def statement_links():
     links = dict.fromkeys(re.findall(r'href="(/news/media-statements/[^"]*fuel-prices[^"]*)"', get(SEARCH)))
     if not links:
         fail("the gov.za search returned no fuel price statements")
+    return [BASE + link for link in links]
+
+
+def statements(last):
+    """{month: (change, url)} for the statements newer than month `last`."""
     result = {}
-    for link in list(links)[:6]:
-        month, change = parse(plain(get(BASE + link)))
+    for url in statement_links()[:6]:
+        month, change = parse(plain(get(url)))
+        if month <= last:
+            break  # newest first, so the rest are older still
         if month in result and result[month][0] != change:
             fail(f"two statements disagree for {month}")
-        result[month] = (change, BASE + link)
+        result[month] = (change, url)
     return result
+
+
+def check_statements(data):
+    """Compare every recent statement with the page. Changes nothing."""
+    problems = agreed = 0
+    for url in statement_links()[:10]:
+        try:
+            month, change = parse(plain(get(url)))
+        except SystemExit:
+            problems += 1
+            print(f"NOT READ   {url}")
+            continue
+        if month not in data["months"][1:]:
+            print(f"{month}  R{change:+.2f}  not on the page yet  {url}")
+            continue
+        i = data["months"].index(month)
+        stored = round(data["price"][i] - data["price"][i - 1], 4)
+        if abs(stored - change) > 0.001:
+            problems += 1
+            print(f"{month}  DIFFERS: statement R{change:+.2f}, page R{stored:+.2f}  {url}")
+        else:
+            agreed += 1
+            print(f"{month}  R{change:+.2f}  agrees with the page")
+    print(f"{agreed} months agree, {problems} problems.")
+    if problems or not agreed:
+        sys.exit(1)
 
 
 def next_month(month):
@@ -138,19 +170,11 @@ def main(check):
     if not block:
         fail("data block not found in the page")
     data = json.loads(block[1])
-    found = statements()
-
     if check:
-        month = max(found)
-        change, url = found[month]
-        print(f"Newest statement: {month}, change R{change:+.2f}/l, {url}")
-        if month in data["months"]:
-            i = data["months"].index(month)
-            stored = round(data["price"][i] - data["price"][i - 1], 4)
-            if abs(stored - change) > 0.001:
-                fail(f"the page has a change of R{stored:+.2f} for {month}")
-            print("It agrees with the price on the page.")
+        check_statements(data)
         return
+
+    found = statements(data["months"][-1])
 
     added = []
     while (month := next_month(data["months"][-1])) in found:
