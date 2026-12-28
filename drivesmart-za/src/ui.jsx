@@ -4,11 +4,11 @@ import { grouped } from './format.js';
 
 export function Card({ title, subtitle, children, className = '', action }) {
   return (
-    <section className={`min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm sm:p-5 ${className}`}>
+    <section className={`min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-6 ${className}`}>
       {title && (
         <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold">{title}</h2>
+            <h2 className="text-xl font-medium">{title}</h2>
             {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
           </div>
           {action}
