@@ -15,25 +15,41 @@ export const thresholdText = (deal) => (deal.isCash
     ? `You are financing ${zar(deal.financed)}, above the ${zar(BANK_MIN_FINANCE)} mark.`
     : `You are financing ${zar(deal.financed)}, below the ${zar(BANK_MIN_FINANCE)} mark.`);
 
+// Same test as the on-screen note: can the gap be closed from wants alone?
+function savingsGap(bud) {
+  if (bud.trim <= 0.5) return [['Trim needed to save 20%', 'None']];
+  if (bud.trim <= bud.trimmable) return [['Trim needed to save 20%', `${zar(bud.trim)} from wants`]];
+  return [
+    ['Monthly amount to find to save 20%', zar(bud.trim)],
+    ['Warning', `This is more than your whole ${zar(bud.trimmable)} wants budget. Cutting wants alone will not do it: choose a cheaper car, a bigger deposit or lower fixed costs.`],
+  ];
+}
+
 // Every section is [title, header row, ...rows]; both formats are built from this.
 function sections(s, model, rows) {
   const { deal, verdict, health, bud, running, carMonthly, price } = model;
   return [
     ['Affordability verdict', ['Measure', 'Value'],
       ['Health score', `${health.score}/100 (${health.label})`],
-      ['Price verdict', `${verdict.label} (${times(verdict.ratio)} take-home pay)`],
+      ['Price verdict (price against pay only)', `${verdict.label} (${times(verdict.ratio)} take-home pay)`],
       ['Monthly net take-home pay', zar(s.netPay)],
       ['4-month target price', zar(s.netPay * 4)],
       ['Savings rate after car', pct(health.savingsRate * 100, 1)],
-      ['Trim needed to save 20%', zar(bud.trim)]],
+      ...savingsGap(bud)],
     ['Deal', ['Item', 'Value'],
       ['Vehicle price', zar(price)],
       ['Deposit', `${zar(deal.deposit)} (${pct(s.depositPct, 1)})`],
       ['Balloon', zar(deal.balloon)],
       ['Interest rate and term', deal.isCash ? 'Cash purchase' : `${pct(s.rate, 2)} over ${s.term} months`],
-      ['Monthly finance payment', zar(deal.monthly)],
+      ['Monthly finance payment (incl. admin fee)', zar(deal.monthly)],
       ['Total interest', zar(deal.totalInterest)],
+      ['Initiation fee (added to the loan)', zar(deal.initiation)],
+      ['Admin fees over the term', deal.isCash ? zar(0) : `${zar(deal.totalAdmin)} (${zar(deal.adminFee)} a month)`],
       ['Total cost of car', zar(deal.totalCost)],
+      ['Insurance per month', zar(s.insurance)],
+      ['Fuel per month', zar(s.fuel)],
+      ['Maintenance per month', zar(s.maintenance)],
+      ['Licensing per month', zar(s.licensing)],
       ['Monthly running costs', zar(running)],
       ['Total monthly car cost', zar(carMonthly)]],
     ['Monthly budget', ['Category', 'Amount'], ...rows.map((r) => [r.name, zar(r.value)]),
