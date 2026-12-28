@@ -1,0 +1,69 @@
+name: Update petrol outlook
+
+# Prepares the month's petrol price update from the gov.za statement and opens a
+# pull request. Nothing goes live until that pull request is merged.
+on:
+  schedule:
+    # 09:23 South African time on the 1st to 8th. Statements come out just before the
+    # first Wednesday; the job fails (GitHub emails you) if a month is overdue.
+    - cron: "23 7 1-8 * *"
+  workflow_dispatch:
+  # A change to the updater is tested against gov.za, changing nothing.
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/update_petrol.py", "scripts/requirements-petrol.txt", ".github/workflows/update-petrol.yml"]
+
+concurrency:
+  group: update-petrol
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/update_petrol.py --check
+
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r scripts/requirements-petrol.txt
+      - run: python scripts/update_petrol.py | tee /tmp/update.log
+        shell: bash
+      - name: Open a pull request for approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then exit 0; fi
+          month=$(grep -o '^[0-9]\{4\}-[0-9]\{2\}' /tmp/update.log | tail -1)
+          branch="petrol-update/$month"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            echo "Already prepared on $branch."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -am "Petrol price for $month"
+          git push origin "$branch"
+          { echo "Check these figures against the statement, then merge to publish."; echo; cat /tmp/update.log; } > /tmp/body.md
+          gh pr create --base main --head "$branch" --title "Petrol price for $month" --body-file /tmp/body.md || {
+            echo "::error::Update ready. Open it at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+            exit 1
+          }
