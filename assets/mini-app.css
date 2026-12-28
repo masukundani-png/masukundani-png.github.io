@@ -1,0 +1,29 @@
+/* Layout for the small model pages. Colours and fonts come from app-shell.css. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--pf-bg); color: var(--pf-ink); font: 15px/1.6 var(--pf-sans); }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; }
+h1, h2 { font-family: var(--pf-serif); color: var(--pf-heading); font-weight: 500; line-height: 1.15; }
+h1 { font-size: clamp(30px, 5vw, 46px); margin: 0 0 8px; }
+h2 { font-size: 22px; margin: 0 0 12px; }
+a { color: var(--pf-accent); }
+.muted { color: var(--pf-muted); font-size: 13px; }
+.note { border-left: 3px solid var(--pf-accent); background: var(--pf-soft); padding: 10px 14px; margin: 16px 0; }
+.card { border: 1px solid var(--pf-line); background: var(--pf-surface); padding: 20px; margin: 16px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.tile { border: 1px solid var(--pf-line); background: var(--pf-surface); padding: 12px 16px; }
+.tile b { display: block; font: 500 28px var(--pf-serif); color: var(--pf-heading); }
+.tile span { font-size: 13px; color: var(--pf-muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; border-bottom: 1px solid var(--pf-line); margin-top: 24px; }
+.tabs button { font: 500 14px var(--pf-sans); color: var(--pf-muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 0; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--pf-heading); border-color: var(--pf-accent); }
+label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 4px; }
+input[type="range"] { width: 100%; accent-color: var(--pf-accent); }
+input[type="number"], input[type="date"] { font: inherit; color: var(--pf-ink); background: var(--pf-bg); border: 1px solid var(--pf-line); padding: 7px 10px; width: 100%; max-width: 240px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 20px; }
+svg { display: block; width: 100%; height: auto; font: 12px var(--pf-sans); }
+svg text { fill: var(--pf-muted); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--pf-line); }
+th:first-child, td:first-child { text-align: left; }
+.scroll { max-height: 320px; overflow: auto; }
+img { max-width: 100%; height: auto; }

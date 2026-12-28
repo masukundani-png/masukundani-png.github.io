@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South African house price models</title>
+<meta name="description" content="A learning project: price from house size on invented data, and a straight-line trend of the national house price index.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app-shell.css">
+<link rel="stylesheet" href="../assets/mini-app.css">
+<script src="../assets/app-shell.js"></script>
+</head>
+<body>
+<main>
+<h1>South African house price models</h1>
+<p>A learning project. Not financial advice.</p>
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="t-size">House size to price</button>
+  <button role="tab" aria-selected="false" aria-controls="t-index">Price index trend</button>
+</div>
+<section id="t-size" role="tabpanel">
+  <p class="note">This model is trained on invented example data, not real Johannesburg sales. The prices are for learning only.</p>
+  <div class="card"><label for="size">House size: <output id="sizev"></output> m²</label><input type="range" id="size" step="5" value="120">
+  <div class="tiles"><div class="tile"><span>Predicted price</span><b id="price"></b></div></div>
+  <p class="muted">The slider stays within the range of the data, because the model has not seen houses outside it.</p></div>
+</section>
+<section id="t-index" role="tabpanel" hidden>
+  <p class="note">National residential price index (2010 = 100). It covers the whole country, not Johannesburg alone.</p>
+  <div class="card"><label for="date">Pick a date to predict</label><input type="date" id="date" min="2000-01-01" max="2030-12-31" value="2027-01-01">
+  <div class="tiles"><div class="tile"><span>Predicted index</span><b id="idx"></b></div><div class="tile"><span id="lastl"></span><b id="lastv"></b></div></div>
+  <img src="../images/house-prices.jpg" alt="Price index with straight-line and log-linear forecasts after the train and test split" width="1280" height="900">
+  <p class="muted">The prediction is a straight line fitted from 2000 onwards. Trained on 2000 to 2020, it was about 4% off on 2021 to 2026. It uses only the date, so it cannot predict rate changes or shocks.</p></div>
+</section>
+<p class="muted">Index source: Bank for International Settlements, via FRED (series QZAN628BIS). Both models are linear regressions fitted in Python; this page applies their coefficients.</p>
+</main>
+<script>
+const M={"size": [-370638.8304910939, 23125.49192582875], "range": [60, 300], "index": [33.70822928860636, 6.200480372378443], "start": "2000-01-01", "last": "2026-01", "lastValue": 192.1207};
+const $=id=>document.getElementById(id), size=$('size');
+size.min=M.range[0];size.max=M.range[1];size.value=120;
+function a(){$('sizev').textContent=size.value;$('price').textContent='R'+Math.round(M.size[0]+M.size[1]*size.value).toLocaleString('en-US');}
+function b(){const el=$('date'),v=el.value,ok=v&&v>=el.min&&v<=el.max;$('idx').textContent=ok?(M.index[0]+M.index[1]*(Date.parse(v)-Date.parse(M.start))/86400000/365.25).toFixed(1):'Pick 2000 to 2030';}
+$('lastl').textContent='Latest actual in the data ('+M.last+')';$('lastv').textContent=M.lastValue.toFixed(1);
+size.addEventListener('input',a);$('date').addEventListener('input',b);a();b();
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(t=>{t.setAttribute('aria-selected',t===b);document.getElementById(t.getAttribute('aria-controls')).hidden=t!==b;});
+}));
+</script>
+</body>
+</html>
