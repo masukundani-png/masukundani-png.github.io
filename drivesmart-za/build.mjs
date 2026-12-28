@@ -31,6 +31,8 @@ writeFileSync('index.html', `<!DOCTYPE html>
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e5fbf'/%3E%3Cpath d='M7 19l2-7h14l2 7v5h-4v-2H11v2H7z' fill='white'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <style>${css}</style>
 </head>
 <body>

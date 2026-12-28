@@ -14,8 +14,8 @@ export default function Header({ model }) {
     { label: 'Left over', value: zar(bud.after.savings), sub: `${pct(health.savingsRate * 100)} savings rate`, tone: health.savingsRate >= 0.1999 ? 'good' : bud.after.savings >= 0 ? 'warn' : 'risk' },
   ];
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <section aria-label="Your result" className="sticky top-0 z-20 border-b border-line bg-page/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-3 text-left">
           <svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label={`Score ${health.score} out of 100`}>
             <circle cx="28" cy="28" r="22" fill="none" stroke="var(--soft)" strokeWidth="6" />
@@ -35,7 +35,7 @@ export default function Header({ model }) {
           {stats.map((s) => (
             <div key={s.label} className="min-w-0">
               <dt className="text-xs text-muted">{s.label}</dt>
-              <dd className="text-base font-semibold sm:text-xl">{s.value}</dd>
+              <dd className="font-serif text-lg text-heading sm:text-2xl">{s.value}</dd>
               <dd className="flex items-center gap-1 text-xs text-muted">
                 <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: `var(--${s.tone})` }} />{s.sub}
               </dd>
@@ -44,7 +44,7 @@ export default function Header({ model }) {
         </dl>
       </div>
       {open && (
-        <div className="mx-auto max-w-6xl border-t border-line px-4 py-3">
+        <div className="mx-auto max-w-6xl border-t border-line px-5 py-3">
           <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
             {health.parts.map((p) => (
               <li key={p.label} className="text-sm">
@@ -57,6 +57,6 @@ export default function Header({ model }) {
           <p className="mt-2 text-xs text-muted">Full marks: price up to 4× take-home pay, total car costs up to 20% of pay, at least 20% still saved, and no balloon, term over 60 months or deposit under 10%. This is a rule of thumb, not a credit score.</p>
         </div>
       )}
-    </header>
+    </section>
   );
 }

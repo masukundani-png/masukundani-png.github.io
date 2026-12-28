@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
+/* The portfolio's theme (../styles.css): black by default, ivory and navy on request. */
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
 :root {
-  color-scheme: light;
-  --page: #f4f6f8; --surface: #ffffff; --ink: #14181f; --muted: #5d6673; --line: #e2e6ec; --soft: #eef1f5;
-  --accent: #1e5fbf; --accent-ink: #ffffff;
-  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --rest: #b9c0ca;
+  color-scheme: dark;
+  --page: #0a0a0a; --surface: #121212; --ink: #d6d2c7; --heading: #f1ede2; --muted: #a5a29a; --line: #2b2b2b; --soft: #1d1d1d;
+  --accent: #c9a45c; --accent-ink: #000000;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --rest: #565c66;
   --good: #0aac23; --warn: #fbb315; --risk: #dc3c3d;
+  --good-soft: #12301a; --warn-soft: #3a2f0e; --risk-soft: #3d1a1a;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f7f3ea; --surface: #fcfaf5; --ink: #1b2432; --heading: #0f1b2d; --muted: #5a6372; --line: #ddd5c3; --soft: #efe9da;
+  --accent: #7b5a22; --accent-ink: #ffffff;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --rest: #b9c0ca;
   --good-soft: #e5f6e8; --warn-soft: #fef3d8; --risk-soft: #fbe6e6;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #0d0f12; --surface: #191919; --ink: #efefef; --muted: #9ea5af; --line: #2f3238; --soft: #24262b;
-    --accent: #7fb2f5; --accent-ink: #0b1526;
-    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --rest: #565c66;
-    --good-soft: #12301a; --warn-soft: #3a2f0e; --risk-soft: #3d1a1a;
-  }
-}
 @theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --radius-lg: 2px; --radius-xl: 2px; --radius-2xl: 2px;
+  --color-heading: var(--heading);
   --color-page: var(--page); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--muted);
   --color-line: var(--line); --color-soft: var(--soft); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink);
   --color-good: var(--good); --color-warn: var(--warn); --color-risk: var(--risk);
@@ -25,7 +31,8 @@
 }
 
 @layer base {
-  body { background: var(--page); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); }
+  h1, h2 { font-family: var(--font-serif); color: var(--heading); letter-spacing: -0.015em; }
   button, [role="switch"], summary, select, input[type="checkbox"], input[type="range"] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   input[type="range"], input[type="checkbox"] { accent-color: var(--accent); }
