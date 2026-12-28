@@ -27,3 +27,4 @@ th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--pf
 th:first-child, td:first-child { text-align: left; }
 .scroll { max-height: 320px; overflow: auto; }
 img { max-width: 100%; height: auto; }
+.card table + h2 { margin-top: 24px; }
