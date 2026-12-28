@@ -3,19 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monte Carlo business simulation</title>
-<meta name="description" content="Simulates 10,000 possible first years of a coffee kiosk to show the spread of profit. All inputs are illustrative.">
+<title>Business risk simulator (Monte Carlo)</title>
+<meta name="description" content="Enter your own business figures and see the chance of losing money in year one, across 10,000 simulated years. Runs in your browser.">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/app-shell.css">
 <link rel="stylesheet" href="../assets/mini-app.css">
+<style>
+  .fields input[type="text"], .row input { font: inherit; color: var(--pf-ink); background: var(--pf-bg); border: 1px solid var(--pf-line); padding: 7px 10px; width: 100%; min-width: 0; }
+  .fields input[type="text"] { max-width: 240px; }
+  .row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 8px; margin-bottom: 8px; }
+  button.act { font: 500 14px var(--pf-sans); color: var(--pf-heading); background: var(--pf-surface); border: 1px solid var(--pf-line); padding: 8px 14px; cursor: pointer; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .card h2 + p { margin-top: 0; }
+</style>
 <script src="../assets/app-shell.js"></script>
 </head>
 <body>
 <main>
-<h1>Monte Carlo business simulation</h1>
-<p>Simulates 10,000 possible first years of a coffee kiosk, to show the spread of profit rather than one best guess.</p>
-<p class="note">The kiosk and its figures are an illustrative example, not a real business. Change them to your own. This is a demonstration, not business advice.</p>
-<div class="card"><h2>Assumptions</h2><div class="fields" id="fields"></div></div>
+<h1>Business risk simulator</h1>
+<p>Enter your own business figures to see the chance of losing money in the first year. It replays that year 10,000 times (a Monte Carlo simulation) to show the spread of profit, not one best guess.</p>
+<p class="note">It starts with an illustrative coffee kiosk. Change anything to match your business. Your figures stay in your browser. This is a planning aid, not business advice.</p>
+<div class="actions">
+  <button type="button" class="act" id="example">Coffee kiosk example</button>
+  <button type="button" class="act" id="blank">Start with empty figures</button>
+  <button type="button" class="act" id="share">Copy a link to these figures</button>
+</div>
+<p class="muted" id="said" aria-live="polite"></p>
+
+<div class="card"><h2>Your business</h2><div class="fields">
+  <div><label for="name">Business name or type</label><input type="text" id="name" maxlength="60"></div>
+  <div><label for="unit">One sale is a… (cup, haircut, order)</label><input type="text" id="unit" maxlength="30"></div>
+  <div><label for="cur">Currency symbol</label><input type="text" id="cur" maxlength="4"></div>
+</div></div>
+
+<div class="card"><h2>Sales</h2><div class="fields">
+  <div><label for="cust">Sales on a typical day</label><input type="number" min="0" step="any" id="cust"></div>
+  <div><label for="custsd">Sales a day could be off by (±)</label><input type="number" min="0" step="any" id="custsd"></div>
+  <div><label for="spend">Average price of one sale</label><input type="number" min="0" step="any" id="spend"></div>
+  <div><label for="spendsd">Price could be off by (±)</label><input type="number" min="0" step="any" id="spendsd"></div>
+  <div><label for="stock">Cost of what you sell (% of price)</label><input type="number" min="0" max="100" step="any" id="stock"></div>
+  <div><label for="stocksd">That cost could be off by (± points)</label><input type="number" min="0" step="any" id="stocksd"></div>
+  <div><label for="days">Trading days a year</label><input type="number" min="1" max="366" step="1" id="days"></div>
+</div></div>
+
+<div class="card"><h2>Fixed costs a month</h2>
+  <p class="muted">Costs you pay whether or not you sell anything: rent, wages, power, loan repayments. Add your own pay if the business must support you.</p>
+  <div id="costs"></div>
+  <button type="button" class="act" id="addcost">Add a cost</button>
+  <p>Total a month: <b id="total"></b></p>
+</div>
+
+<p class="note" id="need" hidden>Enter your sales on a typical day, the price of one sale and your trading days to see the results.</p>
+<div id="results">
 <div class="tiles" aria-live="polite">
   <div class="tile"><span>Years that lose money</span><b id="loss"></b></div>
   <div class="tile"><span>Middle outcome (median)</span><b id="med"></b></div>
@@ -23,60 +62,124 @@
   <div class="tile"><span>1 in 20 years is better than</span><b id="p95"></b></div>
 </div>
 <div class="card"><h2>First-year profit across 10,000 simulated years</h2><div id="hist"></div><p class="muted">Dashed line: break-even. Red bars are losses.</p></div>
-<div class="card"><h2>The example: a coffee kiosk</h2>
-<p>Someone is thinking of opening a coffee kiosk. They expect to sell 90 cups a day at R32 each, six days a week (312 days a year). Beans, milk and cups take 35% of each sale. Fixed costs are R45,000 a month:</p>
-<table>
-<tr><th>Fixed cost</th><th>A month</th></tr>
-<tr><td>Rent for the spot</td><td>R12,000</td></tr>
-<tr><td>Two baristas</td><td>R24,000</td></tr>
-<tr><td>Power, water, card fees and other costs</td><td>R9,000</td></tr>
-</table>
-<h2>What this shows</h2>
-<p>On paper the kiosk sells R898,560 in a year, keeps R584,064 after ingredients and pays R540,000 in fixed costs. That leaves <b>R44,064</b>.</p>
-<p>Real years do not go exactly to plan, so a Monte Carlo simulation replays the first year 10,000 times. Each time it picks slightly different cup sales, price and ingredient cost, works out the profit, and counts the results. With these figures, about <b>1 year in 4 loses money</b>, even though the plan shows a profit.</p>
-<h2>How to read the results</h2>
-<ul>
-<li><b>Years that lose money:</b> the share of the 10,000 years that end below zero.</li>
-<li><b>Middle outcome:</b> half the years do better than this and half do worse.</li>
-<li><b>1 in 20 years:</b> a bad case and a good case. Nine years in ten fall between them.</li>
-<li><b>The chart:</b> taller bars are more common results. Red bars are losses.</li>
-</ul>
-<h2>What it means for the owner</h2>
-<p>Small changes matter a lot. Changing one starting figure at a time:</p>
-<table>
-<tr><th>Change</th><th>Years that lose money</th></tr>
-<tr><td>Starting figures</td><td>23.5%</td></tr>
-<tr><td>5 fewer cups a day (85)</td><td>43.3%</td></tr>
-<tr><td>R2 less a cup (R30)</td><td>45.8%</td></tr>
-<tr><td>Ingredients 3 points higher (38%)</td><td>39.0%</td></tr>
-<tr><td>Fixed costs R2,000 a month higher</td><td>37.6%</td></tr>
-<tr><td>5 more cups a day (95)</td><td>10.3%</td></tr>
-</table>
-<p>The kiosk breaks even at about 83 cups a day. Before signing a lease, the owner should count how many people pass the spot and test whether they will pay R32.</p>
-<p class="muted">Limits: the figures are illustrative, not research on real kiosks. Profit here is before the owner takes any pay, and before tax and the cost of setting up. Each simulated year has one average for sales and price, so it ignores seasons, growth and cash flow timing.</p>
+<div class="card"><h2 id="whead"></h2>
+  <p id="plan"></p>
+  <p id="verdict"></p>
+  <p id="even"></p>
+  <h2>What if one figure is different?</h2>
+  <table><thead><tr><th>Change</th><th>Years that lose money</th></tr></thead><tbody id="sens"></tbody></table>
 </div>
-<p class="muted">Each year draws average cups a day and price per cup from a normal spread, and an ingredient cost share evenly between 2 points below and above your figure. Profit = cups × price × trading days × (1 − ingredient share) − 12 × monthly fixed costs. The random seed is fixed, so the same inputs give the same result.</p>
+<div class="card"><h2>How to read the results</h2>
+  <ul>
+    <li><b>Years that lose money:</b> the share of the 10,000 years that end below zero.</li>
+    <li><b>Middle outcome:</b> half the years do better than this and half do worse.</li>
+    <li><b>1 in 20 years:</b> a bad case and a good case. Nine years in ten fall between them.</li>
+    <li><b>The chart:</b> taller bars are more common results.</li>
+  </ul>
+  <p class="muted">Limits: the results are only as good as your figures. Each simulated year has one average for sales and price, so it ignores seasons, growth and cash flow timing. Profit is before tax and set-up costs, and before your own pay unless you added it as a cost.</p>
+</div>
+</div>
+<p class="muted">Each year draws average daily sales and price from a normal spread (your "off by" figure is one standard deviation), and a cost share evenly within your range. Profit = sales × price × trading days × (1 − cost share) − 12 × monthly fixed costs. The random seed is fixed, so the same figures give the same result.</p>
 </main>
 <script>
-const F=[['cust','Cups sold per day',90],['custsd','Uncertainty in cups a day (±)',8],['spend','Average price per cup (R)',32],['spendsd','Uncertainty in price (± R)',1.5],['stock','Beans, milk and cups (% of sales)',35],['days','Trading days a year',312],['fixed','Fixed costs a month (R)',45000]];
-const $=id=>document.getElementById(id), rand=v=>(v<0?'-':'')+'R'+Math.abs(Math.round(v)).toLocaleString('en-US');
-$('fields').innerHTML=F.map(([k,l,v])=>'<div><label for="'+k+'">'+l+'</label><input type="number" min="0" step="any" id="'+k+'" value="'+v+'"></div>').join('');
-function run(){
-  const v={};F.forEach(([k])=>v[k]=Math.max(0,parseFloat($(k).value)||0));
+const NUM=['cust','custsd','spend','spendsd','stock','stocksd','days'], TEXT=['name','unit','cur'], KEY='mc-business';
+const EXAMPLE={name:'Coffee kiosk',unit:'cup',cur:'R',cust:'90',custsd:'8',spend:'32',spendsd:'1.5',stock:'35',stocksd:'2',days:'312',
+  costs:[['Rent for the spot','12000'],['Two baristas','24000'],['Power, water, card fees and other costs','9000']]};
+const BLANK={name:'My business',unit:'sale',cur:'R',cust:'',custsd:'0',spend:'',spendsd:'0',stock:'0',stocksd:'0',days:'312',costs:[['Rent',''],['Wages','']]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)&&n>0?Math.min(n,1e12):0;};
+
+function addRow(label,amount){
+  if($('costs').children.length>=30)return;
+  const row=document.createElement('div');row.className='row';
+  const a=document.createElement('input'),b=document.createElement('input'),x=document.createElement('button');
+  a.type='text';a.maxLength=60;a.value=label;a.placeholder='What it is';a.setAttribute('aria-label','Cost name');
+  b.type='number';b.min='0';b.step='any';b.value=amount;b.placeholder='A month';b.setAttribute('aria-label','Amount a month');
+  x.type='button';x.className='act';x.textContent='Remove';x.addEventListener('click',()=>{row.remove();run();});
+  row.append(a,b,x);$('costs').append(row);
+}
+function fill(s){
+  TEXT.concat(NUM).forEach(k=>$(k).value=typeof s[k]==='string'?s[k]:EXAMPLE[k]);
+  $('costs').textContent='';
+  (Array.isArray(s.costs)?s.costs:[]).forEach(c=>addRow(String(c?.[0]??'').slice(0,60),String(c?.[1]??'')));
+}
+function state(){
+  const s={};TEXT.concat(NUM).forEach(k=>s[k]=$(k).value);
+  s.costs=[...$('costs').children].map(r=>[r.children[0].value,r.children[1].value]);return s;
+}
+function simulate(v){
   let s=12345;const u=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^(s>>>15),1|s);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296;};
   const z=()=>Math.sqrt(-2*Math.log(1-u()))*Math.cos(2*Math.PI*u());
-  const out=[];for(let i=0;i<10000;i++){const c=Math.max(0,v.cust+v.custsd*z()),p=Math.max(0,v.spend+v.spendsd*z()),st=Math.min(100,Math.max(0,v.stock-2+4*u()))/100;out.push(c*p*v.days*(1-st)-12*v.fixed);}
-  out.sort((a,b)=>a-b);
-  $('loss').textContent=(out.filter(x=>x<0).length/100).toFixed(1)+'%';$('med').textContent=rand(out[5000]);$('p5').textContent=rand(out[500]);$('p95').textContent=rand(out[9500]);
-  const min=out[0],max=out[9999]>min?out[9999]:min+1,N=50,bins=Array(N).fill(0),w=(max-min)/N;out.forEach(x=>bins[Math.min(N-1,Math.floor((x-min)/w))]++);
+  const out=[];
+  for(let i=0;i<10000;i++){
+    const c=Math.max(0,v.cust+v.custsd*z()),p=Math.max(0,v.spend+v.spendsd*z()),st=Math.min(100,Math.max(0,v.stock-v.stocksd+2*v.stocksd*u()))/100;
+    out.push(c*p*v.days*(1-st)-12*v.fixed);
+  }
+  return out.sort((a,b)=>a-b);
+}
+const lossShare=out=>(out.filter(x=>x<0).length/100).toFixed(1)+'%';
+function chart(out,money){
+  const min=out[0],max=out[9999]>min?out[9999]:min+1,N=50,bins=Array(N).fill(0),w=(max-min)/N;
+  out.forEach(x=>bins[Math.min(N-1,Math.floor((x-min)/w))]++);
   const W=Math.max(260,Math.min(900,document.querySelector('main').clientWidth-82)),H=320,L=44,B=28,top=Math.max(...bins),X=x=>L+(x-min)/(max-min)*(W-L-10),Y=c=>10+(1-c/top)*(H-10-B);
-  let g='';for(let k=0;k<=4;k++){const c=Math.round(top*k/4);g+='<line x1="'+L+'" x2="'+(W-10)+'" y1="'+Y(c)+'" y2="'+Y(c)+'" stroke="var(--pf-line)"/><text x="'+(L-6)+'" y="'+(Y(c)+4)+'" text-anchor="end">'+c+'</text>';}
-  bins.forEach((c,i)=>{const a=min+i*w;g+='<rect x="'+(X(a)+1)+'" y="'+Y(c)+'" width="'+Math.max(1,X(a+w)-X(a)-2)+'" height="'+(H-B-Y(c))+'" fill="'+(a+w/2<0?'#dc5a4f':'var(--pf-accent)')+'"><title>'+rand(a)+' to '+rand(a+w)+': '+c+' years</title></rect>';});
-  for(let k=0;k<=4;k+=W<500?2:1){const x=min+(max-min)*k/4;g+='<text x="'+X(x)+'" y="'+(H-8)+'" text-anchor="'+(k===0?'start':k===4?'end':'middle')+'">'+rand(x)+'</text>';}
+  let g='';
+  for(let k=0;k<=4;k++){const c=Math.round(top*k/4);g+='<line x1="'+L+'" x2="'+(W-10)+'" y1="'+Y(c)+'" y2="'+Y(c)+'" stroke="var(--pf-line)"/><text x="'+(L-6)+'" y="'+(Y(c)+4)+'" text-anchor="end">'+c+'</text>';}
+  bins.forEach((c,i)=>{const a=min+i*w;g+='<rect x="'+(X(a)+1)+'" y="'+Y(c)+'" width="'+Math.max(1,X(a+w)-X(a)-2)+'" height="'+(H-B-Y(c))+'" fill="'+(a+w/2<0?'#dc5a4f':'var(--pf-accent)')+'"><title>'+esc(money(a)+' to '+money(a+w))+': '+c+' years</title></rect>';});
+  for(let k=0;k<=4;k+=W<500?2:1){const x=min+(max-min)*k/4;g+='<text x="'+X(x)+'" y="'+(H-8)+'" text-anchor="'+(k===0?'start':k===4?'end':'middle')+'">'+esc(money(x))+'</text>';}
   if(min<0&&max>0)g+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="10" y2="'+(H-B)+'" stroke="var(--pf-heading)" stroke-width="2" stroke-dasharray="6 4"/>';
   $('hist').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Histogram of simulated profit">'+g+'</svg>';
 }
-$('fields').addEventListener('input',run);addEventListener('resize',run);run();
+function run(){
+  const s=state(),cur=s.cur.trim(),unit=s.unit.trim()||'sale';
+  const money=v=>(v<0&&Math.round(v)!==0?'-':'')+cur+Math.abs(Math.round(v)).toLocaleString('en-US');
+  const v={};NUM.forEach(k=>v[k]=num(s[k]));
+  v.stock=Math.min(100,v.stock);v.days=Math.min(366,v.days);
+  v.fixed=s.costs.reduce((t,c)=>t+num(c[1]),0);
+  $('total').textContent=money(v.fixed);
+  try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  const ready=v.cust>0&&v.spend>0&&v.days>0;
+  $('need').hidden=ready;$('results').hidden=!ready;
+  if(!ready)return;
+  const out=simulate(v),share=out.filter(x=>x<0).length/10000;
+  $('loss').textContent=lossShare(out);$('med').textContent=money(out[5000]);$('p5').textContent=money(out[500]);$('p95').textContent=money(out[9500]);
+  chart(out,money);
+  const sales=v.cust*v.spend*v.days,keep=sales*(1-v.stock/100),profit=keep-12*v.fixed;
+  $('whead').textContent='What this means for '+(s.name.trim()||'your business');
+  $('plan').textContent='On paper you sell '+money(sales)+' in a year, keep '+money(keep)+' after the cost of what you sell, and pay '+money(12*v.fixed)+' in fixed costs. That leaves '+money(profit)+'.';
+  const chance=share===0?'none of the 10,000 simulated years loses money':share===1?'every simulated year loses money':share<0.05?'fewer than 1 year in 20 loses money':'about '+Math.round(share*100)+' years in 100 lose money';
+  $('verdict').textContent='When sales, price and costs vary as you described, '+chance+'.'+(profit>0&&share>0.1?' The plan shows a profit, but the risk of a loss is real.':profit<0?' The plan itself shows a loss, so look at price, costs or sales before going further.':'');
+  const each=v.spend*(1-v.stock/100)*v.days;
+  $('even').textContent=each>0?'To break even you need about '+(12*v.fixed/each).toLocaleString('en-US',{maximumFractionDigits:1})+' sales a day (one sale = one '+unit+'). You planned '+v.cust.toLocaleString('en-US')+'.':'At these figures each sale brings in nothing after its cost, so the business cannot break even.';
+  const rows=[['Your figures',{}],['5% fewer sales a day',{cust:v.cust*0.95}],['Price 5% lower',{spend:v.spend*0.95}],['Cost of what you sell 3 points higher',{stock:Math.min(100,v.stock+3)}],['Fixed costs 5% higher',{fixed:v.fixed*1.05}],['5% more sales a day',{cust:v.cust*1.05}]];
+  $('sens').innerHTML=rows.map(([label,change])=>'<tr><td>'+label+'</td><td>'+lossShare(simulate(Object.assign({},v,change)))+'</td></tr>').join('');
+}
+
+function fromLink(){
+  if(!location.hash.startsWith('#d='))return null;
+  try{const s=JSON.parse(decodeURIComponent(location.hash.slice(3)));return s&&typeof s==='object'?s:null;}catch(e){return null;}
+}
+function saved(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&typeof s==='object'?s:null;}catch(e){return null;}}
+function load(s){fill(s);run();}
+// Figure sets that nothing is lost by replacing.
+const pristine=[EXAMPLE,BLANK].map(s=>{const o={};TEXT.concat(NUM).forEach(k=>o[k]=s[k]);o.costs=s.costs;return JSON.stringify(o);});
+document.querySelector('main').addEventListener('input',()=>{$('said').textContent='';run();});
+$('addcost').addEventListener('click',()=>{addRow('','');run();});
+function reset(s,message){
+  const now=JSON.stringify(state());
+  if(!pristine.includes(now)&&!confirm('Replace the figures you have entered?'))return;
+  history.replaceState(null,'',location.pathname);load(s);pristine.push(JSON.stringify(state()));$('said').textContent=message;
+}
+$('example').addEventListener('click',()=>reset(EXAMPLE,'Coffee kiosk example loaded.'));
+$('blank').addEventListener('click',()=>reset(BLANK,'Fill in your figures below.'));
+$('share').addEventListener('click',async()=>{
+  const link=location.href.split('#')[0]+'#d='+encodeURIComponent(JSON.stringify(state()));
+  try{await navigator.clipboard.writeText(link);$('said').textContent='Link copied. Anyone you send it to can see these figures.';}
+  catch(e){history.replaceState(null,'',link);$('said').textContent='Copy the address from your browser bar. Anyone you send it to can see these figures.';}
+});
+addEventListener('resize',run);
+addEventListener('hashchange',()=>{const s=fromLink();if(s)load(s);});
+load(fromLink()||saved()||EXAMPLE);
 </script>
 </body>
 </html>
