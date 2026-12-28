@@ -178,8 +178,18 @@ $('share').addEventListener('click',async()=>{
   catch(e){history.replaceState(null,'',link);$('said').textContent='Copy the address from your browser bar. Anyone you send it to can see these figures.';}
 });
 addEventListener('resize',run);
-addEventListener('hashchange',()=>{const s=fromLink();if(s)load(s);});
-load(fromLink()||saved()||EXAMPLE);
+// A shared link never replaces figures you typed without asking. The link is then
+// dropped from the address, so reloading keeps your later changes.
+function start(){
+  const link=fromLink(),mine=saved();
+  if(mine)load(mine);else if(!link)load(EXAMPLE);
+  if(!link)return;
+  history.replaceState(null,'',location.pathname);
+  const own=mine&&!pristine.includes(JSON.stringify(state()));
+  if(!own||confirm('Open the figures from this link? They replace the ones you entered.'))load(link);
+}
+addEventListener('hashchange',start);
+start();
 </script>
 </body>
 </html>
