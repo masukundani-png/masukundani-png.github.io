@@ -1,3 +1,5 @@
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 import { zar, pct, times } from './format.js';
 import { BANK_MIN_FINANCE } from './finance.js';
 
@@ -38,13 +40,15 @@ function sections(s, model, rows) {
       ...savingsGap(bud)],
     ['Deal', ['Item', 'Value'],
       ['Vehicle price', zar(price)],
-      ['Deposit', `${zar(deal.deposit)} (${pct(s.depositPct, 1)})`],
+      ['Deposit', zar(deal.deposit)],
+      ['Deposit share of price', pct(s.depositPct, 1)],
       ['Balloon', zar(deal.balloon)],
       ['Interest rate and term', deal.isCash ? 'Cash purchase' : `${pct(s.rate, 2)} over ${s.term} months`],
       ['Monthly finance payment (incl. admin fee)', zar(deal.monthly)],
       ['Total interest', zar(deal.totalInterest)],
       ['Initiation fee (added to the loan)', zar(deal.initiation)],
-      ['Admin fees over the term', deal.isCash ? zar(0) : `${zar(deal.totalAdmin)} (${zar(deal.adminFee)} a month)`],
+      ['Admin fee per month', zar(deal.adminFee)],
+      ['Admin fees over the term', zar(deal.totalAdmin)],
       ['Total cost of car', zar(deal.totalCost)],
       ['Insurance per month', zar(s.insurance)],
       ['Fuel per month', zar(s.fuel)],
@@ -63,25 +67,59 @@ function sections(s, model, rows) {
   ];
 }
 
-const mdCell = (v) => String(v).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
+const TITLE = 'DriveSmart ZA: car affordability report';
+const NOTE = 'A planning estimate, not financial advice. Amounts are in rand.';
+
+// A cell that is only an amount becomes a plain number, so a spreadsheet can add it up.
+const csvValue = (v) => {
+  const m = /^(\u2212?)R ([\d,]+)$/.exec(v);
+  return m ? `${m[1] ? '-' : ''}${m[2].replace(/,/g, '')}` : v;
+};
 // Text starting with = + - @ would run as a formula in a spreadsheet, so it is prefixed.
 const csvCell = (v) => {
   let t = String(v);
-  if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`;
+  if (/^[=+\-@\t\r]/.test(t) && !/^-\d+$/.test(t)) t = `'${t}`;
   return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
 };
 
-export function toMarkdown(s, model, rows, date) {
-  const out = [`# DriveSmart ZA: car affordability report`, ``, `Generated ${date}. A planning estimate, not financial advice.`];
+export function toCsv(s, model, rows, date) {
+  const out = [[TITLE], ['Generated', date], [NOTE]];
   for (const [title, head, ...body] of sections(s, model, rows)) {
-    out.push('', `## ${title}`, '', `| ${head.join(' | ')} |`, `|${head.map(() => ' --- ').join('|')}|`);
-    for (const row of body) out.push(`| ${row.map(mdCell).join(' | ')} |`);
+    out.push([], [title], head, ...body.map((r) => r.map(csvValue)));
   }
-  return out.join('\n');
+  return out.map((r) => r.map(csvCell).join(',')).join('\r\n');
 }
 
-export function toCsv(s, model, rows, date) {
-  const out = [['DriveSmart ZA report', date]];
-  for (const [title, head, ...body] of sections(s, model, rows)) out.push([], [title], head, ...body);
-  return out.map((r) => r.map(csvCell).join(',')).join('\r\n');
+// The built-in PDF fonts only cover Western European characters.
+const pdfText = (v) => String(v).replace(/\u2212/g, '-').replace(/[^\x20-\x7e\xa0-\xff\u2013\u2014\u2018\u2019\u201c\u201d]/gu, '?');
+
+export function toPdf(s, model, rows, date) {
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const margin = 14;
+  doc.setFont('helvetica', 'bold').setFontSize(16).text(TITLE, margin, 18);
+  doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(90);
+  doc.text(pdfText(`Generated ${date}. ${NOTE}`), margin, 24);
+  let y = 32;
+  for (const [title, head, ...body] of sections(s, model, rows)) {
+    // Start a new page rather than strand a heading or split a short table.
+    if (y + 14 + body.length * 7 > doc.internal.pageSize.getHeight() - margin) { doc.addPage(); y = 18; }
+    doc.setFont('helvetica', 'bold').setFontSize(11).setTextColor(20).text(title, margin, y);
+    autoTable(doc, {
+      startY: y + 2,
+      margin: { left: margin, right: margin },
+      head: [head],
+      body: body.map((r) => r.map(pdfText)),
+      theme: 'striped',
+      styles: { fontSize: 9, cellPadding: 1.6 },
+      headStyles: { fillColor: [30, 95, 191] },
+      columnStyles: { 0: { cellWidth: head.length === 2 ? 75 : 50 } },
+    });
+    y = doc.lastAutoTable.finalY + 9;
+  }
+  const pages = doc.getNumberOfPages();
+  for (let i = 1; i <= pages; i++) {
+    doc.setPage(i).setFont('helvetica', 'normal').setFontSize(8).setTextColor(120);
+    doc.text(`Page ${i} of ${pages}`, doc.internal.pageSize.getWidth() - margin, doc.internal.pageSize.getHeight() - 8, { align: 'right' });
+  }
+  return doc;
 }
