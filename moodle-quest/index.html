@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="description" content="A browser game that teaches students to use the Moodle learning platform through short levels with realistic tasks.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/app-shell.css">
+<script src="../assets/app-shell.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodle Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root{
+    --ink:#1B1F3B;
+    --ink-soft:#5B5F7A;
+    --paper:#FAF6EF;
+    --paper-raised:#FFFFFF;
+    --coral:#FF6B4A;
+    --coral-dark:#E3502F;
+    --gold:#F0A202;
+    --sage:#3F8F5F;
+    --sage-bg:#E7F3EC;
+    --mist:#E7E2D6;
+    --mist-line:#D8D1C0;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#F3EFE6;
+      --ink-soft:#9A9DBE;
+      --paper:#14161F;
+      --paper-raised:#1D2030;
+      --coral:#FF8465;
+      --coral-dark:#FF6B4A;
+      --gold:#F2B33D;
+      --sage:#59B37F;
+      --sage-bg:#16301F;
+      --mist:#2C2F42;
+      --mist-line:#383B54;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#F3EFE6;
+    --ink-soft:#9A9DBE;
+    --paper:#14161F;
+    --paper-raised:#1D2030;
+    --coral:#FF8465;
+    --coral-dark:#FF6B4A;
+    --gold:#F2B33D;
+    --sage:#59B37F;
+    --sage-bg:#16301F;
+    --mist:#2C2F42;
+    --mist-line:#383B54;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  button{font-family:inherit;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',ui-sans-serif,system-ui,sans-serif;
+    padding-inline:16px;
+    padding-block:28px;
+    display:flex;
+    justify-content:center;
+  }
+  .console{
+    width:100%;
+    max-width:640px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;text-wrap:balance;}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+
+  /* ---------- HUD ---------- */
+  .hud{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--paper-raised);
+    border:1px solid var(--mist-line);
+    border-radius:14px;
+    padding:10px 14px;
+  }
+  .hud[hidden]{display:none;}
+  .hud .badge{
+    width:34px;height:34px;border-radius:10px;flex-shrink:0;
+    background:var(--coral);display:flex;align-items:center;justify-content:center;
+  }
+  .hud .title{font-size:14px;font-weight:600;line-height:1.2;}
+  .hud .sub{font-size:11px;color:var(--ink-soft);}
+  .xp-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;}
+  .xp-track{width:84px;height:8px;border-radius:5px;background:var(--mist);overflow:hidden;}
+  .xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--coral));width:0%;transition:width .6s cubic-bezier(.2,.8,.3,1);}
+  .xp-num{font-size:12px;font-weight:700;color:var(--gold);min-width:52px;text-align:right;white-space:nowrap;}
+  .hud > div:nth-child(2){min-width:0;}
+  .hud .title,.hud .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  @media (max-width:420px){
+    .xp-track{width:48px;}
+    .xp-num{min-width:0;}
+  }
+
+  /* ---------- generic panel ---------- */
+  .panel{
+    background:var(--paper-raised);
+    border:1px solid var(--mist-line);
+    border-radius:18px;
+    padding:20px;
+  }
+  .panel[hidden]{display:none;}
+  .stack{display:flex;flex-direction:column;gap:14px;}
+  .stack[hidden]{display:none;}
+
+  /* ---------- title screen ---------- */
+  #screen-title{
+    text-align:center;
+    padding:40px 22px 32px;
+    animation:rise .5s cubic-bezier(.2,.8,.3,1);
+  }
+  #screen-title .crest{
+    width:64px;height:64px;margin:0 auto 18px;
+  }
+  #screen-title h1{font-size:30px;font-weight:700;}
+  #screen-title .tag{color:var(--ink-soft);font-size:14px;margin-top:8px;}
+  #screen-title .pitch{
+    margin-top:22px;text-align:left;display:flex;flex-direction:column;gap:10px;
+    font-size:13px;color:var(--ink-soft);
+  }
+  #screen-title .pitch li{display:flex;gap:10px;align-items:flex-start;}
+  #screen-title .pitch .num{
+    font-family:'JetBrains Mono';font-weight:700;color:var(--coral);flex-shrink:0;
+  }
+  .btn{
+    font-family:'Work Sans';font-weight:600;font-size:14px;
+    border:none;border-radius:11px;padding:13px 22px;cursor:pointer;
+    background:var(--coral);color:#fff;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{background:var(--coral-dark);}
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:transparent;border:1.5px solid var(--mist-line);color:var(--ink);}
+  .btn.ghost:hover{border-color:var(--coral);color:var(--coral);}
+  .btn.block{width:100%;}
+  #screen-title .btn{margin-top:26px;padding:14px 30px;font-size:15px;}
+
+  /* ---------- mascot bubble ---------- */
+  .mascot-row{display:flex;gap:10px;align-items:flex-start;}
+  .mascot-avatar{width:38px;height:38px;flex-shrink:0;}
+  .bubble{
+    background:var(--sage-bg);
+    border:1px solid color-mix(in srgb, var(--sage) 30%, transparent);
+    border-radius:12px 12px 12px 3px;
+    padding:10px 13px;
+    font-size:13px;
+    line-height:1.45;
+    flex:1;
+  }
+  .bubble b{color:var(--sage);}
+
+  /* ---------- objective banner ---------- */
+  .objective{
+    display:flex;gap:10px;align-items:center;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--coral) 12%, var(--paper-raised)), var(--paper-raised));
+    border:1px solid var(--mist-line);
+    border-left:4px solid var(--coral);
+    border-radius:10px;
+    padding:11px 14px;
+    font-size:13px;
+  }
+  .objective .label{
+    font-family:'JetBrains Mono';font-size:10px;font-weight:700;letter-spacing:.06em;
+    color:var(--coral);text-transform:uppercase;display:block;margin-bottom:2px;
+  }
+
+  /* ---------- mock LMS chrome ---------- */
+  .lms{
+    border:1px solid var(--mist-line);
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--paper-raised);
+  }
+  .lms-top{
+    background:var(--ink);
+    color:var(--paper);
+    padding:12px 16px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .lms-top .crumb{font-size:10px;opacity:.6;font-family:'JetBrains Mono';}
+  .lms-top .course{font-family:'Fraunces';font-weight:600;font-size:16px;}
+  .lms-body{padding:6px;}
+
+  .section{border-bottom:1px solid var(--mist-line);}
+  .section:last-child{border-bottom:none;}
+  .section-head{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    display:flex;align-items:center;gap:10px;
+    padding:13px 10px;font-family:'Work Sans';font-size:14px;font-weight:600;color:var(--ink);
+  }
+  .section-head .chev{margin-left:auto;color:var(--ink-soft);transition:transform .2s ease;font-size:12px;}
+  .section-head[aria-expanded="true"] .chev{transform:rotate(90deg);}
+  .section-head:hover{color:var(--coral);}
+  .section-items{list-style:none;margin:0;padding:0 10px 10px 10px;display:flex;flex-direction:column;gap:2px;}
+  .section-items[hidden]{display:none;}
+  .item{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:9px;cursor:pointer;
+    font-size:13px;background:none;border:none;width:100%;text-align:left;color:var(--ink);
+  }
+  .item:hover{background:var(--mist);}
+  .item .icon{
+    width:26px;height:26px;border-radius:7px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .item .icon.assign{background:var(--coral);}
+  .item .icon.forum{background:#6B7FD7;}
+  .item .icon.resource{background:var(--ink-soft);}
+  .item .meta{margin-left:auto;font-size:10px;color:var(--ink-soft);font-family:'JetBrains Mono';}
+  .item.target{outline:2px dashed color-mix(in srgb, var(--coral) 45%, transparent);outline-offset:-2px;}
+
+  .toast{
+    font-size:12px;color:var(--coral-dark);background:color-mix(in srgb, var(--coral) 12%, var(--paper-raised));
+    border:1px solid color-mix(in srgb, var(--coral) 30%, transparent);
+    border-radius:9px;padding:8px 11px;margin:0 10px 10px;
+    animation:pop .25s cubic-bezier(.2,.8,.3,1);
+  }
+  .toast[hidden]{display:none;}
+
+  /* ---------- assignment detail ---------- */
+  .assign-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+  .assign-head .icon{width:40px;height:40px;border-radius:10px;background:var(--coral);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;}
+  .due-chip{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:'JetBrains Mono';font-size:11px;font-weight:700;
+    background:color-mix(in srgb, var(--gold) 18%, var(--paper-raised));
+    color:var(--gold);border:1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+    padding:3px 9px;border-radius:20px;margin-top:5px;
+  }
+  .assign-desc{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:14px 0 18px;}
+  .upload{
+    border:1.5px dashed var(--mist-line);border-radius:13px;
+    padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .upload.attached{border-color:var(--sage);background:var(--sage-bg);border-style:solid;}
+  .upload .filename{font-family:'JetBrains Mono';font-size:12px;color:var(--sage);font-weight:700;}
+  .upload .hint{font-size:12px;color:var(--ink-soft);}
+  .assign-actions{display:flex;gap:10px;margin-top:18px;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .back-link{
+    background:none;border:none;color:var(--ink-soft);font-size:12px;cursor:pointer;
+    display:flex;align-items:center;gap:5px;margin-bottom:14px;padding:0;font-family:'Work Sans';
+  }
+  .back-link:hover{color:var(--coral);}
+
+  /* ---------- complete screen ---------- */
+  #screen-complete{text-align:center;padding:30px 22px;}
+  #screen-complete .stamp{
+    width:56px;height:56px;border-radius:50%;background:var(--sage);margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    animation:pop .4s cubic-bezier(.2,.8,.3,1);
+  }
+  #screen-complete h2{font-size:24px;}
+  #screen-complete .xp-gain{color:var(--gold);font-family:'JetBrains Mono';font-weight:700;font-size:15px;margin-top:6px;}
+
+  .level-map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;text-align:left;}
+  @media (max-width:420px){.level-map{grid-template-columns:1fr;}}
+  .level-card{
+    border:1px solid var(--mist-line);border-radius:12px;padding:12px;
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--paper-raised);
+  }
+  .level-card.done{border-color:var(--sage);background:var(--sage-bg);}
+  .level-card.locked{opacity:.55;}
+  .level-card .n{
+    font-family:'JetBrains Mono';font-size:11px;font-weight:700;
+    width:22px;height:22px;border-radius:6px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--mist);color:var(--ink-soft);
+  }
+  .level-card.done .n{background:var(--sage);color:#fff;}
+  .level-card .lt{font-size:12px;font-weight:700;}
+  .level-card .ld{font-size:11px;color:var(--ink-soft);margin-top:2px;line-height:1.4;}
+  .complete-actions{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .level-card.active{border-color:var(--coral);opacity:1;background:color-mix(in srgb, var(--coral) 8%, var(--paper-raised));position:relative;}
+  .level-card.active .n{background:var(--coral);color:#fff;}
+  .level-card.active .tag-next{position:absolute;top:9px;right:10px;font-family:'JetBrains Mono';font-size:9px;font-weight:700;letter-spacing:.05em;color:var(--coral);}
+
+  /* ---------- deadlines board (level 2) ---------- */
+  .deadline-list{display:flex;flex-direction:column;gap:2px;padding:8px;}
+  .deadline-item{
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    padding:13px 12px;border-radius:11px;cursor:pointer;
+    background:none;border:none;width:100%;text-align:left;color:var(--ink);
+  }
+  .deadline-item:hover{background:var(--mist);}
+  .deadline-item.closed{cursor:default;}
+  .deadline-item .icon{
+    width:34px;height:34px;border-radius:9px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;background:var(--coral);
+  }
+  .deadline-item.closed .icon{opacity:.55;filter:grayscale(1);}
+  .deadline-item .body{flex:1;min-width:150px;}
+  .deadline-item .t{display:block;font-size:13px;font-weight:600;}
+  .deadline-item .s{display:block;font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .deadline-item.target{outline:2px dashed color-mix(in srgb, var(--coral) 45%, transparent);outline-offset:-2px;}
+
+  .due-chip.overdue{
+    background:color-mix(in srgb, var(--coral) 16%, var(--paper-raised));
+    color:var(--coral-dark);border-color:color-mix(in srgb, var(--coral) 40%, transparent);
+  }
+  .due-chip.closed{background:var(--mist);color:var(--ink-soft);border-color:var(--mist-line);}
+  .due-chip.live{
+    background:color-mix(in srgb, var(--sage) 16%, var(--paper-raised));
+    color:var(--sage);border-color:color-mix(in srgb, var(--sage) 40%, transparent);
+  }
+  .due-chip.urgent{animation:pulse 1s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+
+  .late-banner{
+    display:flex;gap:9px;align-items:flex-start;
+    background:color-mix(in srgb, var(--gold) 14%, var(--paper-raised));
+    border:1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+    border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;
+    color:var(--ink);margin-bottom:14px;
+  }
+  .late-banner b{color:var(--gold);}
+
+  /* ---------- forum (level 3) ---------- */
+  .post{display:flex;gap:10px;padding:12px 10px;border-bottom:1px solid var(--mist-line);}
+  .post:last-child{border-bottom:none;}
+  .post .avatar{
+    width:30px;height:30px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    background:var(--ink-soft);font-family:'JetBrains Mono';font-size:11px;font-weight:700;
+  }
+  .post .who{font-size:12.5px;font-weight:700;}
+  .post .when{font-size:10.5px;color:var(--ink-soft);font-family:'JetBrains Mono';margin-left:6px;font-weight:500;}
+  .post .msg{font-size:13px;margin-top:4px;line-height:1.5;}
+  .post .actions{display:flex;gap:16px;margin-top:8px;}
+  .post .action-btn{background:none;border:none;padding:0;font-size:11.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+  .post .action-btn:hover{color:var(--coral);}
+  .post .action-btn.done{color:var(--sage);cursor:default;}
+  .reply-block{margin-top:10px;padding-left:14px;border-left:2px solid var(--mist-line);}
+  .composer{padding:12px 10px;border-bottom:1px solid var(--mist-line);}
+  .chip-row{display:flex;flex-direction:column;gap:7px;margin-top:8px;}
+  .chip{
+    border:1.5px solid var(--mist-line);background:var(--paper-raised);color:var(--ink);
+    font-size:12px;border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;line-height:1.4;
+  }
+  .chip:hover{border-color:var(--coral);}
+  .chip.selected{border-color:var(--coral);background:color-mix(in srgb, var(--coral) 12%, var(--paper-raised));color:var(--coral-dark);font-weight:600;}
+  .progress-note{font-family:'JetBrains Mono';font-size:11px;color:var(--ink-soft);padding:9px 10px 0;}
+
+  /* ---------- quiz (level 4) ---------- */
+  .q-card{border:1px solid var(--mist-line);border-radius:13px;padding:14px;margin-bottom:12px;}
+  .q-card .q-num{font-family:'JetBrains Mono';font-size:10px;color:var(--ink-soft);font-weight:700;letter-spacing:.05em;}
+  .q-card .q-text{font-size:13.5px;font-weight:600;margin-top:4px;margin-bottom:10px;}
+  .q-opts{display:flex;flex-direction:column;gap:7px;}
+  .q-opt{
+    border:1.5px solid var(--mist-line);border-radius:9px;padding:9px 12px;font-size:12.5px;
+    cursor:pointer;background:var(--paper-raised);color:var(--ink);text-align:left;
+  }
+  .q-opt:hover{border-color:var(--coral);}
+  .q-opt.selected{border-color:var(--coral);background:color-mix(in srgb, var(--coral) 10%, var(--paper-raised));}
+  .q-opt.correct{border-color:var(--sage);background:var(--sage-bg);color:var(--sage);font-weight:600;}
+  .q-opt.wrong{border-color:var(--coral);background:color-mix(in srgb, var(--coral) 14%, var(--paper-raised));color:var(--coral-dark);}
+  .q-opt:disabled{cursor:default;}
+  .exam-timer{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .exam-timer .clock{font-family:'JetBrains Mono';font-weight:700;font-size:17px;color:var(--coral);}
+  .exam-timer .clock.urgent{color:var(--coral-dark);animation:pulse 1s ease-in-out infinite;}
+
+  /* ---------- LockDown Browser gate ---------- */
+  .gate .lockbig{
+    width:42px;height:42px;border-radius:11px;background:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:12px;
+  }
+  .gate h4{font-size:14px;margin-bottom:4px;}
+  .gate p{font-size:12.5px;color:var(--ink-soft);margin-bottom:4px;line-height:1.5;}
+  .gate-warning{
+    display:flex;gap:9px;align-items:flex-start;
+    background:color-mix(in srgb, var(--coral) 12%, var(--paper-raised));
+    border:1px solid color-mix(in srgb, var(--coral) 35%, transparent);
+    border-radius:10px;padding:11px 13px;font-size:12.5px;line-height:1.5;
+    color:var(--ink);margin:14px 0;
+  }
+  .gate-warning b{color:var(--coral-dark);}
+  .gate-status{font-family:'JetBrains Mono';font-size:11.5px;color:var(--ink-soft);margin:14px 0;display:flex;flex-direction:column;gap:6px;min-height:20px;}
+  .gate-status .line{opacity:0;animation:rise .3s ease forwards;}
+  .gate-status .line.done::before{content:'✓ ';color:var(--sage);}
+  .lockdown-badge{
+    display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono';font-size:10px;font-weight:700;
+    background:var(--sage-bg);color:var(--sage);border:1px solid color-mix(in srgb, var(--sage) 40%, transparent);
+    padding:3px 8px;border-radius:20px;letter-spacing:.03em;
+  }
+  .lockdown-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sage);flex-shrink:0;}
+
+  /* ---------- gradebook (level 5) ---------- */
+  .table-wrap{overflow-x:auto;}
+  .gtable{width:100%;border-collapse:collapse;font-size:12.5px;min-width:280px;}
+  .gtable th{text-align:left;font-family:'JetBrains Mono';font-size:10px;color:var(--ink-soft);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--mist-line);}
+  .gtable td{padding:11px 10px;border-bottom:1px solid var(--mist-line);}
+  .grow{cursor:pointer;}
+  .grow:hover td{background:var(--mist);}
+  .gscore{font-family:'JetBrains Mono';font-variant-numeric:tabular-nums;}
+  .gscore.missing{color:var(--coral-dark);font-weight:700;}
+  .gscore.ok{color:var(--sage);}
+  .gtotal td{background:var(--mist);font-weight:700;border-bottom:none;}
+
+  /* ---------- notifications (level 6) ---------- */
+  .notif{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-bottom:1px solid var(--mist-line);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left;}
+  .notif:hover{background:var(--mist);}
+  .notif:last-child{border-bottom:none;}
+  .notif .icon{width:32px;height:32px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--ink-soft);}
+  .notif .body{flex:1;}
+  .notif .t{font-size:12.5px;font-weight:600;color:var(--ink);}
+  .notif .t.unread::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-left:7px;vertical-align:middle;}
+  .notif .s{font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .notif.read{opacity:.6;}
+
+  /* ---------- groups (level 7) ---------- */
+  .group-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;}
+  @media (max-width:420px){.group-grid{grid-template-columns:1fr;}}
+  .group-card{border:1.5px solid var(--mist-line);border-radius:11px;padding:12px;cursor:pointer;background:var(--paper-raised);}
+  .group-card:hover{border-color:var(--coral);}
+  .group-card .gt{font-size:13px;font-weight:700;}
+  .group-card .gm{font-size:11px;color:var(--ink-soft);margin-top:3px;}
+  .team-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;}
+  .team-chip{display:flex;align-items:center;gap:6px;background:var(--mist);border-radius:20px;padding:5px 11px 5px 5px;font-size:11.5px;}
+  .team-chip .av{width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;font-family:'JetBrains Mono';flex-shrink:0;}
+
+  /* ---------- final exam (level 8) ---------- */
+  .exam-steps{display:flex;gap:6px;margin-bottom:14px;}
+  .exam-dot{flex:1;height:5px;border-radius:3px;background:var(--mist);}
+  .exam-dot.done{background:var(--sage);}
+  .exam-dot.active{background:var(--coral);}
+  .exam-fail{text-align:center;padding:20px 8px;}
+  .exam-fail .sad{
+    width:44px;height:44px;border-radius:50%;background:var(--coral);margin:0 auto 12px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+
+  /* ---------- confetti ---------- */
+  .confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50;}
+  .confetto{position:absolute;top:-10px;border-radius:2px;animation:fall linear forwards;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes pop{0%{transform:scale(.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.9;}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;}
+  }
+
+  /* portfolio palette and header */
+  :root:root,:root:root[data-theme]{
+    --ink:var(--pf-ink); --ink-soft:var(--pf-muted); --paper:var(--pf-bg); --paper-raised:var(--pf-surface);
+    --mist:var(--pf-soft); --mist-line:var(--pf-line); --coral:var(--pf-accent); --coral-dark:var(--pf-accent);
+  }
+  body{margin:0;padding:0;flex-direction:column;align-items:center;}
+  .pf-site{align-self:stretch;}
+  .console{margin:28px auto;padding-inline:16px;max-width:672px;}
+  h1,h2,h3{font-family:var(--pf-serif);color:var(--pf-heading);}
+  .btn,.btn:hover{color:var(--pf-accent-ink);}
+  .btn.ghost,.btn.ghost:hover{color:var(--pf-heading);}
+  .lms-top .course{font-family:var(--pf-serif);}
+</style>
+</head>
+<body>
+
+
+<div class="console">
+
+  <div class="hud" id="hud" hidden>
+    <div class="badge">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 8-4.2V15h1.5V8L12 3Z" fill="#fff"/><path d="M6 12.2V16c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-3.8l-6 3.1-6-3.1Z" fill="#fff" opacity=".85"/></svg>
+    </div>
+    <div>
+      <div class="title">Moodle Quest</div>
+      <div class="sub" id="hud-sub">Level 1 · Navigation Basics</div>
+    </div>
+    <div class="xp-wrap">
+      <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+      <div class="xp-num mono" id="xp-num">0 XP</div>
+    </div>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <section class="panel" id="screen-title">
+    <svg class="crest" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="31" fill="var(--coral)"/>
+      <path d="M32 15 12 24l20 9 16-7.2V37h3V24L32 15Z" fill="#fff"/>
+      <path d="M20 29v8c0 4 5.4 6.5 12 6.5s12-2.5 12-6.5v-8l-12 5.4L20 29Z" fill="#fff" opacity=".85"/>
+    </svg>
+    <h1>Moodle Quest</h1>
+    <div class="tag">Learn your LMS by playing it, not by reading about it.</div>
+    <ul class="pitch">
+      <li><span class="num">01</span><span>Real tasks — find an assignment, beat a deadline, post in a forum — inside a safe, click-anything sandbox.</span></li>
+      <li><span class="num">02</span><span>A mascot coaches you through wrong turns instead of a manual explaining them.</span></li>
+      <li><span class="num">03</span><span>8 short levels, ending in the Final Exam: everything at once, against the clock.</span></li>
+    </ul>
+    <button class="btn" id="btn-start">Start Level 1 — Navigation Basics</button>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="stack" hidden>
+
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text">Your <b>Week 3 Lab Report</b> is due soon. Open the right week and get it submitted before it locks.</div>
+    </div>
+
+    <div class="objective">
+      <div>
+        <span class="label">Objective</span>
+        Submit the Week 3 Lab Report
+      </div>
+    </div>
+
+    <!-- course overview -->
+    <div class="lms panel" id="view-course" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">MY COURSES / BIO 101</span>
+        <span class="course">BIO 101 — Cell Biology</span>
+      </div>
+      <div class="lms-body" id="sections"></div>
+    </div>
+
+    <!-- assignment detail -->
+    <div class="panel" id="view-assignment" hidden>
+      <button class="back-link" id="btn-back">← Back to course</button>
+      <div class="assign-head">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="1.6"/><path d="M9 12h6M9 16h6M9 8h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3>Week 3 Lab Report</h3>
+          <div class="due-chip">DUE IN 2 DAYS · 11:59 PM</div>
+        </div>
+      </div>
+      <div class="assign-desc">Upload your write-up for the osmosis lab. Include your data table and a short discussion of results. Accepted format: PDF.</div>
+      <div class="upload" id="upload-box">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" id="upload-icon"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke="var(--ink-soft)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="var(--ink-soft)" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div class="hint" id="upload-hint">No file attached yet</div>
+        <button class="btn ghost" id="btn-attach">Attach file</button>
+      </div>
+      <div class="assign-actions">
+        <button class="btn block" id="btn-submit" disabled>Submit assignment</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ COMPLETE ============ -->
+  <section class="panel" id="screen-complete" hidden>
+    <div class="stamp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Level 1 Complete</h2>
+    <div class="xp-gain">+50 XP — Lab Report submitted on time</div>
+
+    <div class="level-map" id="level-map"></div>
+
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay">Replay Level 1</button>
+      <button class="btn" id="btn-next">Level 2 — Deadlines &amp; Submissions</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 2 ============ -->
+  <section id="screen-play2" class="stack" hidden>
+
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text2">Three things are due. One's already locked, one's late-but-open, and one is still ticking. Submit the <b>Essay Draft</b> before its timer runs out.</div>
+    </div>
+
+    <div class="objective">
+      <div>
+        <span class="label">Objective</span>
+        Submit the Essay Draft before the countdown hits zero
+      </div>
+    </div>
+
+    <!-- deadlines board -->
+    <div class="lms panel" id="view-deadlines" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">DASHBOARD / TIMELINE</span>
+        <span class="course">Upcoming activities</span>
+      </div>
+      <div class="deadline-list" id="deadline-list"></div>
+    </div>
+
+    <!-- decoy: overdue-but-open assignment -->
+    <div class="panel" id="view-assignment2b" hidden>
+      <button class="back-link" id="btn-back2b">← Back to deadlines</button>
+      <div class="assign-head">
+        <div class="icon" style="background:var(--coral-dark);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="1.6"/><path d="M9 12h6M9 16h6M9 8h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3>Problem Set 4</h3>
+          <div class="due-chip overdue">WAS DUE YESTERDAY</div>
+        </div>
+      </div>
+      <div class="late-banner"><b>Overdue.</b> The due date passed, but the cut-off hasn't — Moodle still accepts this, just flagged late in the gradebook.</div>
+      <div class="assign-desc">Six problems on membrane transport. This one's a decoy — it's not tonight's objective, but you can still see how a late-but-open submission behaves.</div>
+      <div class="assign-actions">
+        <button class="btn block ghost" id="btn-submit2b">Submit late anyway</button>
+      </div>
+    </div>
+
+    <!-- target: essay draft with live countdown -->
+    <div class="panel" id="view-assignment2" hidden>
+      <button class="back-link" id="btn-back2">← Back to deadlines</button>
+      <div class="assign-head">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="1.6"/><path d="M9 12h6M9 16h6M9 8h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3>Essay Draft</h3>
+          <div class="due-chip live urgent" id="chip-detail">DUE 00:40</div>
+        </div>
+      </div>
+      <div class="assign-desc">First draft of your comparative essay. 800 words minimum. The countdown is this activity's actual lock time — submit before it hits zero to avoid a late flag.</div>
+      <div class="upload" id="upload-box2">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke="var(--ink-soft)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="var(--ink-soft)" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <div class="hint" id="upload-hint2">No file attached yet</div>
+        <button class="btn ghost" id="btn-attach2">Attach file</button>
+      </div>
+      <div class="assign-actions">
+        <button class="btn block" id="btn-submit2" disabled>Submit assignment</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ COMPLETE 2 ============ -->
+  <section class="panel" id="screen-complete2" hidden>
+    <div class="stamp" id="stamp2">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Level 2 Complete</h2>
+    <div class="xp-gain" id="xp-gain2">+50 XP — Essay Draft submitted on time</div>
+
+    <div class="level-map" id="level-map2"></div>
+
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay2">Replay Level 2</button>
+      <button class="btn" id="btn-next2">Level 3 — Discussion Forums</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 3 : FORUMS ============ -->
+  <section id="screen-play3" class="stack" hidden>
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text3">Jump into this week's discussion: share your own take, then reply to two classmates. Don't just like and run.</div>
+    </div>
+    <div class="objective">
+      <div><span class="label">Objective</span>Post once, then reply to two classmates</div>
+    </div>
+    <div class="lms panel" id="view-forum" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">BIO 101 / FORUMS</span>
+        <span class="course">Week 3 Discussion: Osmosis</span>
+      </div>
+      <div id="forum-thread"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="screen-complete3" hidden>
+    <div class="stamp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Level 3 Complete</h2>
+    <div class="xp-gain" id="xp-gain3">+50 XP — joined the discussion</div>
+    <div class="level-map" id="level-map3"></div>
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay3">Replay Level 3</button>
+      <button class="btn" id="btn-next3">Level 4 — Quizzes</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 4 : QUIZZES ============ -->
+  <section id="screen-play4" class="stack" hidden>
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text4">Open the quiz. It won't just let you start — read what it tells you.</div>
+    </div>
+    <div class="objective">
+      <div><span class="label">Objective</span>Get into the quiz, then submit before the timer runs out</div>
+    </div>
+    <div class="lms panel" id="view-quiz" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">BIO 101 / QUIZZES</span>
+        <span class="course">Reading Quiz: Osmosis &amp; Transport</span>
+      </div>
+      <div style="padding:14px;">
+        <div id="quiz-gate"></div>
+        <div id="quiz-body" hidden>
+          <div class="exam-timer">
+            <span class="lockdown-badge">LOCKDOWN BROWSER ACTIVE</span>
+            <span class="clock mono" id="quiz-clock">01:00</span>
+          </div>
+          <div id="quiz-questions"></div>
+          <button class="btn block" id="btn-quiz-submit">Submit quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="screen-complete4" hidden>
+    <div class="stamp" id="stamp4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Level 4 Complete</h2>
+    <div class="xp-gain" id="xp-gain4">+50 XP — 3 of 3 correct</div>
+    <div class="level-map" id="level-map4"></div>
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay4">Replay Level 4</button>
+      <button class="btn" id="btn-next4">Level 5 — Grades</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 5 : GRADES ============ -->
+  <section id="screen-play5" class="stack" hidden>
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text5">Your average looks lower than you expected. Open your gradebook and find what's actually going on.</div>
+    </div>
+    <div class="objective">
+      <div><span class="label">Objective</span>Find the assignment that's missing, not just the lowest score</div>
+    </div>
+    <div class="lms panel" id="view-grades" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">BIO 101 / GRADES</span>
+        <span class="course">Gradebook</span>
+      </div>
+      <div class="table-wrap" style="padding:10px;"><table class="gtable" id="grade-table"></table></div>
+      <div class="assign-desc" style="padding:0 10px 12px;">Your course total only reflects graded work — a missing submission isn't counted as a zero until it's graded.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="screen-complete5" hidden>
+    <div class="stamp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Level 5 Complete</h2>
+    <div class="xp-gain" id="xp-gain5">+50 XP — found the missing submission</div>
+    <div class="level-map" id="level-map5"></div>
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay5">Replay Level 5</button>
+      <button class="btn" id="btn-next5">Level 6 — Notifications</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 6 : NOTIFICATIONS ============ -->
+  <section id="screen-play6" class="stack" hidden>
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text6">Your bell has a few unread items. One of them actually changes your plans for tomorrow.</div>
+    </div>
+    <div class="objective">
+      <div><span class="label">Objective</span>Find the announcement about the exam room change</div>
+    </div>
+    <div class="lms panel" id="view-notifs" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">NOTIFICATIONS</span>
+        <span class="course">Inbox</span>
+      </div>
+      <div id="notif-list"></div>
+    </div>
+    <div class="panel" id="view-notif-detail" hidden>
+      <button class="back-link" id="btn-back6">← Back to inbox</button>
+      <h3 id="notif-detail-title"></h3>
+      <div class="assign-desc" id="notif-detail-body"></div>
+      <button class="btn block" id="btn-ack6">Got it</button>
+    </div>
+  </section>
+
+  <section class="panel" id="screen-complete6" hidden>
+    <div class="stamp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Level 6 Complete</h2>
+    <div class="xp-gain">+50 XP — caught the room change</div>
+    <div class="level-map" id="level-map6"></div>
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay6">Replay Level 6</button>
+      <button class="btn" id="btn-next6">Level 7 — Group Work</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 7 : GROUP WORK ============ -->
+  <section id="screen-play7" class="stack" hidden>
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text7">Your instructor split the class into project groups. You're in <b>Group C</b> — go find your team's space.</div>
+    </div>
+    <div class="objective">
+      <div><span class="label">Objective</span>Open Group C's shared workspace</div>
+    </div>
+    <div class="lms panel" id="view-groups" style="padding:0;">
+      <div class="lms-top">
+        <span class="crumb">BIO 101 / GROUPS</span>
+        <span class="course">Project Groups</span>
+      </div>
+      <div class="group-grid" id="group-grid"></div>
+    </div>
+    <div class="panel" id="view-group-space" hidden>
+      <button class="back-link" id="btn-back7">← Back to groups</button>
+      <h3>Group C — Osmosis Project Team</h3>
+      <div class="team-row" id="team-row"></div>
+      <div id="group-items"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="screen-complete7" hidden>
+    <div class="stamp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Level 7 Complete</h2>
+    <div class="xp-gain">+50 XP — found your team's files</div>
+    <div class="level-map" id="level-map7"></div>
+    <div class="complete-actions">
+      <button class="btn ghost" id="btn-replay7">Replay Level 7</button>
+      <button class="btn" id="btn-next7">Level 8 — Final Exam</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY 8 : FINAL EXAM ============ -->
+  <section id="screen-play8" class="stack" hidden>
+    <div class="mascot-row">
+      <svg class="mascot-avatar" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="var(--sage)"/><circle cx="14" cy="19" r="3.4" fill="#fff"/><circle cx="26" cy="19" r="3.4" fill="#fff"/><circle cx="14" cy="19" r="1.5" fill="var(--ink)"/><circle cx="26" cy="19" r="1.5" fill="var(--ink)"/><path d="M13 27c2 2 12 2 14 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M20 8 15 13h10L20 8Z" fill="#fff"/></svg>
+      <div class="bubble" id="mascot-text8">This is it — the Moodle Gauntlet. Four tasks, one clock. Go.</div>
+    </div>
+    <div class="objective">
+      <div><span class="label">Objective</span>Complete all 4 tasks before time runs out</div>
+    </div>
+    <div class="panel" id="view-exam">
+      <div class="exam-steps" id="exam-dots"></div>
+      <div class="exam-timer">
+        <span class="mono" style="font-size:11px;color:var(--ink-soft);">TIME REMAINING</span>
+        <span class="clock mono" id="exam-clock">01:15</span>
+      </div>
+      <div id="exam-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ VICTORY ============ -->
+  <section class="panel" id="screen-victory" hidden>
+    <div class="stamp" id="stamp-victory" style="width:64px;height:64px;">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 style="font-size:26px;">Course Complete</h2>
+    <div class="xp-gain" id="xp-gain-victory">All 8 levels cleared</div>
+    <div class="level-map" id="level-map8"></div>
+    <div class="complete-actions">
+      <button class="btn" id="btn-play-again">Play Moodle Quest Again</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var state = { xp:0, weekOpen:null, attached:false, completed:false };
+
+  var hud = document.getElementById('hud');
+  var xpFill = document.getElementById('xp-fill');
+  var xpNum = document.getElementById('xp-num');
+  var mascotText = document.getElementById('mascot-text');
+
+  var screenTitle = document.getElementById('screen-title');
+  var screenPlay = document.getElementById('screen-play');
+  var screenComplete = document.getElementById('screen-complete');
+  var screenPlay2 = document.getElementById('screen-play2');
+  var screenComplete2 = document.getElementById('screen-complete2');
+  var viewCourse = document.getElementById('view-course');
+  var viewAssignment = document.getElementById('view-assignment');
+  var hudSub = document.getElementById('hud-sub');
+
+  var TOTAL_XP_MAX = 480;
+  function addXP(delta){
+    state.xp = Math.max(0, state.xp + delta);
+    xpFill.style.width = Math.min(100, state.xp/TOTAL_XP_MAX*100) + '%';
+    xpNum.textContent = state.xp + ' XP';
+  }
+  function setXP(v){ state.xp = 0; addXP(v); }
+  var levelXP = {};
+  function awardXP(key, amount){ addXP(amount - (levelXP[key] || 0)); levelXP[key] = amount; }
+  setXP(0);
+
+  var sections = [
+    { id:'general', label:'General', target:false,
+      items:[ {icon:'forum', label:'Course announcements', meta:''} ] },
+    { id:'w1', label:'Week 1 — Intro to the Cell', target:false,
+      items:[ {icon:'resource', label:'Reading: Chapter 1 PDF', meta:''}, {icon:'assign', label:'Week 1 worksheet', meta:'closed'} ] },
+    { id:'w2', label:'Week 2 — Membranes', target:false,
+      items:[ {icon:'resource', label:'Reading: Chapter 3 PDF', meta:''}, {icon:'forum', label:'Discussion: transport', meta:''} ] },
+    { id:'w3', label:'Week 3 — Osmosis Lab', target:true,
+      items:[
+        {icon:'forum', label:'Lab safety reminder', meta:''},
+        {icon:'assign', label:'Week 3 Lab Report', meta:'due soon', isTarget:true},
+        {icon:'resource', label:'Reading: Chapter 5 PDF', meta:''}
+      ] },
+    { id:'w4', label:'Week 4 — Cell Signaling', target:false,
+      items:[ {icon:'resource', label:'Reading: Chapter 6 PDF', meta:''} ] }
+  ];
+
+  var iconSvg = {
+    assign:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="2"/><path d="M9 12h6M9 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+    forum:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>',
+    resource:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="2"/></svg>'
+  };
+
+  var sectionsEl = document.getElementById('sections');
+
+  sections.forEach(function(sec){
+    var wrap = document.createElement('div');
+    wrap.className = 'section';
+
+    var head = document.createElement('button');
+    head.className = 'section-head';
+    head.setAttribute('aria-expanded','false');
+    head.innerHTML = '<span>'+sec.label+'</span><span class="chev">▸</span>';
+
+    var list = document.createElement('ul');
+    list.className = 'section-items';
+    list.hidden = true;
+
+    sec.items.forEach(function(it){
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.className = 'item' + (it.isTarget ? ' target' : '');
+      btn.innerHTML = '<span class="icon '+it.icon+'">'+iconSvg[it.icon]+'</span><span>'+it.label+'</span>' + (it.meta ? '<span class="meta">'+it.meta+'</span>' : '');
+      btn.addEventListener('click', function(){
+        if(it.isTarget){ openAssignment(); }
+        else { showToast(wrap, "That's not it — assignments have the folded-page icon."); }
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+
+    head.addEventListener('click', function(){
+      var opening = list.hidden;
+      document.querySelectorAll('.section-items').forEach(function(l){ l.hidden = true; });
+      document.querySelectorAll('.section-head').forEach(function(h){ h.setAttribute('aria-expanded','false'); });
+      list.hidden = !opening;
+      head.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      removeToast(wrap);
+      if(opening){
+        mascotText.innerHTML = sec.target
+          ? "There it is — <b>Week 3</b>. Now find the Lab Report."
+          : "Hmm, check the week number again. It's not this one.";
+      }
+    });
+
+    wrap.appendChild(head);
+    wrap.appendChild(list);
+    sectionsEl.appendChild(wrap);
+  });
+
+  function showToast(sectionWrap, msg){
+    removeToast(sectionWrap);
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    sectionWrap.appendChild(t);
+    mascotText.textContent = msg;
+  }
+  function removeToast(sectionWrap){
+    var old = sectionWrap.querySelector('.toast');
+    if(old) old.remove();
+  }
+
+  function openAssignment(){
+    viewCourse.hidden = true;
+    viewAssignment.hidden = false;
+    mascotText.innerHTML = "Attach your report, then hit <b>Submit</b>.";
+  }
+  document.getElementById('btn-back').addEventListener('click', function(){
+    viewAssignment.hidden = true;
+    viewCourse.hidden = false;
+  });
+
+  var uploadBox = document.getElementById('upload-box');
+  var uploadHint = document.getElementById('upload-hint');
+  var btnAttach = document.getElementById('btn-attach');
+  var btnSubmit = document.getElementById('btn-submit');
+
+  btnAttach.addEventListener('click', function(){
+    state.attached = true;
+    uploadBox.classList.add('attached');
+    uploadHint.innerHTML = '<span class="filename">lab_report_final.pdf</span>';
+    btnAttach.textContent = 'Replace file';
+    btnSubmit.disabled = false;
+  });
+
+  btnSubmit.addEventListener('click', function(){
+    if(!state.attached) return;
+    fireConfetti();
+    awardXP('l1', 50);
+    mascotText.innerHTML = "Nice work — <b>submitted on time</b>.";
+    setTimeout(function(){
+      screenPlay.hidden = true;
+      screenComplete.hidden = false;
+      hud.hidden = true;
+    }, 900);
+  });
+
+  document.getElementById('btn-start').addEventListener('click', function(){
+    screenTitle.hidden = true;
+    screenPlay.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 1 · Navigation Basics';
+  });
+
+  function resetLevel1(){
+    state.attached = false;
+    uploadBox.classList.remove('attached');
+    uploadHint.textContent = 'No file attached yet';
+    btnAttach.textContent = 'Attach file';
+    btnSubmit.disabled = true;
+    viewAssignment.hidden = true;
+    viewCourse.hidden = false;
+    document.querySelectorAll('.section-items').forEach(function(l){ l.hidden = true; });
+    document.querySelectorAll('.section-head').forEach(function(h){ h.setAttribute('aria-expanded','false'); });
+    mascotText.innerHTML = "Your <b>Week 3 Lab Report</b> is due soon. Open the right week and get it submitted before it locks.";
+  }
+
+  document.getElementById('btn-replay').addEventListener('click', function(){
+    resetLevel1();
+    screenComplete.hidden = true;
+    screenPlay.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 1 · Navigation Basics';
+  });
+
+  var levels = [
+    {t:'Navigation Basics', d:'Find the right week, the right item.'},
+    {t:'Deadlines & Submissions', d:'Beat the clock on a locking assignment.'},
+    {t:'Discussion Forums', d:'Post once, reply twice, no drive-bys.'},
+    {t:'Quizzes', d:'Timed attempt, one shot, review after.'},
+    {t:'Grades', d:'Read a gradebook without panicking.'},
+    {t:'Notifications', d:"Catch the announcement that matters."},
+    {t:'Group Work', d:'Find your team\'s shared space.'},
+    {t:'Final Exam', d:'Everything above, one course, against time.'}
+  ];
+  var checkSvg = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function buildLevelMap(container, doneCount){
+    container.innerHTML = '';
+    levels.forEach(function(lv, i){
+      var status = i < doneCount ? 'done' : (i === doneCount ? 'active' : 'locked');
+      var card = document.createElement('div');
+      card.className = 'level-card ' + status;
+      var n = status === 'done' ? checkSvg : (i+1);
+      card.innerHTML =
+        (status === 'active' ? '<span class="tag-next">NEXT</span>' : '') +
+        '<div class="n">'+ n +'</div>' +
+        '<div><div class="lt">'+lv.t+'</div><div class="ld">'+lv.d+'</div></div>';
+      container.appendChild(card);
+    });
+  }
+  buildLevelMap(document.getElementById('level-map'), 1);
+
+  /* ---------------- LEVEL 2 : Deadlines & Submissions ---------------- */
+
+  var mascotText2 = document.getElementById('mascot-text2');
+  var viewDeadlines = document.getElementById('view-deadlines');
+  var viewAssignment2b = document.getElementById('view-assignment2b');
+  var viewAssignment2 = document.getElementById('view-assignment2');
+  var deadlineListEl = document.getElementById('deadline-list');
+  var chipDetail = document.getElementById('chip-detail');
+  var uploadBox2 = document.getElementById('upload-box2');
+  var uploadHint2 = document.getElementById('upload-hint2');
+  var btnAttach2 = document.getElementById('btn-attach2');
+  var btnSubmit2 = document.getElementById('btn-submit2');
+  var btnSubmit2b = document.getElementById('btn-submit2b');
+  var chipBoardEssay = null;
+
+  var l2 = { seconds:40, timer:null, attached:false, decoySubmitted:false };
+
+  var assignIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="#fff" stroke-width="2"/><path d="M9 12h6M9 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+  var lockIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2"/></svg>';
+
+  function fmtClock(s){
+    s = Math.max(0, s);
+    var m = Math.floor(s/60), sec = s%60;
+    return (m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+  }
+
+  function renderDeadlines(){
+    deadlineListEl.innerHTML = '';
+
+    var closed = document.createElement('button');
+    closed.className = 'deadline-item closed';
+    closed.innerHTML =
+      '<span class="icon" style="background:var(--ink-soft);">'+lockIconSvg+'</span>' +
+      '<span class="body"><span class="t">Reading Quiz</span><span class="s">BIO 101 · cut-off passed</span></span>' +
+      '<span class="due-chip closed">CLOSED</span>';
+    closed.addEventListener('click', function(){
+      mascotText2.innerHTML = "That one's <b>closed</b> — the cut-off already passed. Nothing to do there now.";
+    });
+    deadlineListEl.appendChild(closed);
+
+    var overdue = document.createElement('button');
+    overdue.className = 'deadline-item';
+    overdue.innerHTML =
+      '<span class="icon" style="background:var(--coral-dark);">'+assignIconSvg+'</span>' +
+      '<span class="body"><span class="t">Problem Set 4</span><span class="s">BIO 101 · was due yesterday</span></span>' +
+      '<span class="due-chip overdue">OVERDUE</span>';
+    overdue.addEventListener('click', function(){
+      viewDeadlines.hidden = true;
+      viewAssignment2b.hidden = false;
+      mascotText2.innerHTML = "This one's <b>late but still open</b> — not your objective, just worth a look.";
+    });
+    deadlineListEl.appendChild(overdue);
+
+    var essay = document.createElement('button');
+    essay.className = 'deadline-item target';
+    essay.innerHTML =
+      '<span class="icon">'+assignIconSvg+'</span>' +
+      '<span class="body"><span class="t">Essay Draft</span><span class="s">BIO 101 · comparative essay</span></span>' +
+      '<span class="due-chip live urgent" id="chip-board">DUE '+fmtClock(l2.seconds)+'</span>';
+    essay.addEventListener('click', function(){
+      viewDeadlines.hidden = true;
+      viewAssignment2.hidden = false;
+      mascotText2.innerHTML = "Attach your draft, then hit <b>Submit</b> before the timer runs out.";
+    });
+    deadlineListEl.appendChild(essay);
+
+    chipBoardEssay = document.getElementById('chip-board');
+    updateCountdownUI();
+  }
+
+  function updateCountdownUI(){
+    var late = l2.seconds <= 0;
+    var text = late ? 'LATE' : ('DUE ' + fmtClock(l2.seconds));
+    [chipBoardEssay, chipDetail].forEach(function(chip){
+      if(!chip) return;
+      chip.textContent = text;
+      chip.classList.toggle('live', !late);
+      chip.classList.toggle('overdue', late);
+      chip.classList.toggle('urgent', !late && l2.seconds <= 10);
+    });
+  }
+
+  function tickTimer(){
+    l2.seconds -= 1;
+    if(l2.seconds <= 0){
+      l2.seconds = 0;
+      clearInterval(l2.timer);
+      l2.timer = null;
+      if(!viewAssignment2.hidden){
+        mascotText2.innerHTML = "Timer's up — it's <b>late</b> now. Still worth submitting.";
+      }
+    }
+    updateCountdownUI();
+  }
+
+  function resetLevel2(){
+    if(l2.timer) clearInterval(l2.timer);
+    l2 = { seconds:40, timer:null, attached:false, decoySubmitted:false };
+    uploadBox2.classList.remove('attached');
+    uploadHint2.textContent = 'No file attached yet';
+    btnAttach2.textContent = 'Attach file';
+    btnSubmit2.disabled = true;
+    btnSubmit2b.disabled = false;
+    btnSubmit2b.textContent = 'Submit late anyway';
+    viewAssignment2.hidden = true;
+    viewAssignment2b.hidden = true;
+    viewDeadlines.hidden = false;
+    mascotText2.innerHTML = "Three things are due. One's already locked, one's late-but-open, and one is still ticking. Submit the <b>Essay Draft</b> before its timer runs out.";
+    renderDeadlines();
+    l2.timer = setInterval(tickTimer, 1000);
+  }
+
+  function startLevel2(){
+    screenComplete.hidden = true;
+    screenPlay2.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 2 · Deadlines & Submissions';
+    resetLevel2();
+  }
+
+  document.getElementById('btn-next').addEventListener('click', startLevel2);
+
+  document.getElementById('btn-back2').addEventListener('click', function(){
+    viewAssignment2.hidden = true;
+    viewDeadlines.hidden = false;
+  });
+  document.getElementById('btn-back2b').addEventListener('click', function(){
+    viewAssignment2b.hidden = true;
+    viewDeadlines.hidden = false;
+  });
+
+  btnSubmit2b.addEventListener('click', function(){
+    if(l2.decoySubmitted) return;
+    l2.decoySubmitted = true;
+    awardXP('l2b', 10);
+    btnSubmit2b.disabled = true;
+    btnSubmit2b.textContent = 'Submitted (flagged late)';
+    mascotText2.innerHTML = "Filed. It'll show as <b>late</b> in the gradebook — but it counts. Now go finish the Essay Draft.";
+  });
+
+  btnAttach2.addEventListener('click', function(){
+    l2.attached = true;
+    uploadBox2.classList.add('attached');
+    uploadHint2.innerHTML = '<span class="filename">essay_draft_v1.pdf</span>';
+    btnAttach2.textContent = 'Replace file';
+    btnSubmit2.disabled = false;
+  });
+
+  btnSubmit2.addEventListener('click', function(){
+    if(!l2.attached) return;
+    var onTime = l2.seconds > 0;
+    if(l2.timer){ clearInterval(l2.timer); l2.timer = null; }
+    fireConfetti();
+    awardXP('l2', onTime ? 50 : 30);
+    mascotText2.innerHTML = onTime
+      ? "Submitted <b>on time</b> — clean, no flag."
+      : "Submitted <b>late</b> — accepted, but it's flagged in the gradebook.";
+
+    document.getElementById('xp-gain2').textContent = onTime
+      ? '+50 XP — Essay Draft submitted on time'
+      : '+30 XP — Essay Draft submitted late (still accepted)';
+    var stamp2 = document.getElementById('stamp2');
+    stamp2.style.background = onTime ? 'var(--sage)' : 'var(--gold)';
+
+    setTimeout(function(){
+      screenPlay2.hidden = true;
+      screenComplete2.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map2'), 2);
+    }, 900);
+  });
+
+  document.getElementById('btn-replay2').addEventListener('click', function(){
+    screenComplete2.hidden = true;
+    screenPlay2.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 2 · Deadlines & Submissions';
+    resetLevel2();
+  });
+
+  /* ---------------- LEVEL 3 : Discussion Forums ---------------- */
+
+  var mascotText3 = document.getElementById('mascot-text3');
+  var forumThread = document.getElementById('forum-thread');
+  var screenPlay3 = document.getElementById('screen-play3');
+  var screenComplete3 = document.getElementById('screen-complete3');
+
+  var forumPosts = [
+    { who:'Maria C.', when:'2h ago', msg:"I think osmosis is just diffusion of water specifically, right? Still fuzzy on why it matters for the lab." },
+    { who:'Jordan P.', when:'1h ago', msg:"Our group's data showed the cell shrank in the hypertonic solution — matches what the reading predicted." }
+  ];
+  var ownChips = [
+    "I think it's about water moving toward higher solute concentration — matches what we saw in lab.",
+    "Good question — I had the same one until I reread section 5.2.",
+    "Not fully sure yet, but here's my guess based on today's lab:"
+  ];
+  var replyChips = [
+    "Same here — our results lined up too.",
+    "Makes sense, that explains the shrinkage we saw."
+  ];
+
+  var l3 = { ownPosted:false, ownComposerOpen:false, ownChipIndex:-1, replied:[false,false], replyText:[null,null], replyOpenIndex:-1, replyChipIndex:-1 };
+
+  function initials(name){ return name.split(' ').map(function(w){return w[0];}).join('').slice(0,2).toUpperCase(); }
+
+  function forumProgressCount(){
+    return (l3.ownPosted?1:0) + l3.replied.filter(Boolean).length;
+  }
+
+  function renderForum(){
+    forumThread.innerHTML = '';
+
+    var prog = document.createElement('div');
+    prog.className = 'progress-note';
+    prog.textContent = forumProgressCount() + ' of 3 done — your post + 2 replies';
+    forumThread.appendChild(prog);
+
+    var composer = document.createElement('div');
+    composer.className = 'composer';
+    if(l3.ownPosted){
+      var yourPost = document.createElement('div');
+      yourPost.className = 'post';
+      yourPost.innerHTML =
+        '<div class="avatar" style="background:var(--coral);">YOU</div>' +
+        '<div class="body"><span class="who">You</span><span class="when">just now</span>' +
+        '<div class="msg">'+ownChips[l3.ownChipIndex]+'</div></div>';
+      forumThread.appendChild(yourPost);
+    } else if(l3.ownComposerOpen){
+      var head = document.createElement('div');
+      head.style.fontSize = '12px'; head.style.fontWeight = '700'; head.textContent = 'Add your post';
+      composer.appendChild(head);
+      var rows = document.createElement('div');
+      rows.className = 'chip-row';
+      ownChips.forEach(function(txt, ci){
+        var c = document.createElement('button');
+        c.className = 'chip' + (l3.ownChipIndex === ci ? ' selected' : '');
+        c.textContent = txt;
+        c.addEventListener('click', function(){ l3.ownChipIndex = ci; renderForum(); });
+        rows.appendChild(c);
+      });
+      composer.appendChild(rows);
+      var postBtn = document.createElement('button');
+      postBtn.className = 'btn block';
+      postBtn.style.marginTop = '10px';
+      postBtn.textContent = 'Post';
+      postBtn.disabled = l3.ownChipIndex < 0;
+      postBtn.addEventListener('click', function(){
+        l3.ownPosted = true;
+        l3.ownComposerOpen = false;
+        mascotText3.innerHTML = "Posted. Now reply to <b>two classmates</b> below.";
+        renderForum();
+        checkForumComplete();
+      });
+      composer.appendChild(postBtn);
+      forumThread.appendChild(composer);
+    } else {
+      var addBtn = document.createElement('button');
+      addBtn.className = 'btn ghost block';
+      addBtn.textContent = 'Add your post';
+      addBtn.addEventListener('click', function(){ l3.ownComposerOpen = true; renderForum(); });
+      composer.appendChild(addBtn);
+      forumThread.appendChild(composer);
+    }
+
+    forumPosts.forEach(function(p, i){
+      var post = document.createElement('div');
+      post.className = 'post';
+      var bodyHtml =
+        '<span class="who">'+p.who+'</span><span class="when">'+p.when+'</span>' +
+        '<div class="msg">'+p.msg+'</div>';
+
+      if(l3.replied[i]){
+        bodyHtml += '<div class="reply-block"><div class="msg"><b>You:</b> '+l3.replyText[i]+'</div></div>' +
+          '<div class="actions"><button class="action-btn done">✓ Replied</button></div>';
+      } else if(l3.replyOpenIndex === i){
+        bodyHtml += '<div class="reply-block" id="reply-composer-'+i+'"></div>';
+      } else {
+        bodyHtml += '<div class="actions"><button class="action-btn" data-reply="'+i+'">Reply</button><button class="action-btn" data-like="'+i+'">Like</button></div>';
+      }
+
+      post.innerHTML = '<div class="avatar">'+initials(p.who)+'</div><div class="body">'+bodyHtml+'</div>';
+      forumThread.appendChild(post);
+
+      if(l3.replyOpenIndex === i){
+        var slot = post.querySelector('#reply-composer-'+i);
+        var rr = document.createElement('div');
+        rr.className = 'chip-row';
+        replyChips.forEach(function(txt, ci){
+          var c = document.createElement('button');
+          c.className = 'chip' + (l3.replyChipIndex === ci ? ' selected' : '');
+          c.textContent = txt;
+          c.addEventListener('click', function(){ l3.replyChipIndex = ci; renderForum(); });
+          rr.appendChild(c);
+        });
+        slot.appendChild(rr);
+        var sendBtn = document.createElement('button');
+        sendBtn.className = 'btn block';
+        sendBtn.style.marginTop = '8px';
+        sendBtn.textContent = 'Send reply';
+        sendBtn.disabled = l3.replyChipIndex < 0;
+        sendBtn.addEventListener('click', function(){
+          l3.replied[i] = true;
+          l3.replyText[i] = replyChips[l3.replyChipIndex];
+          l3.replyOpenIndex = -1;
+          renderForum();
+          checkForumComplete();
+        });
+        slot.appendChild(sendBtn);
+      }
+
+      var replyLink = post.querySelector('[data-reply]');
+      if(replyLink){
+        replyLink.addEventListener('click', function(){
+          l3.replyOpenIndex = i;
+          l3.replyChipIndex = -1;
+          renderForum();
+        });
+      }
+      var likeLink = post.querySelector('[data-like]');
+      if(likeLink){
+        likeLink.addEventListener('click', function(){
+          mascotText3.innerHTML = "Liking isn't the same as replying — leave a real reply.";
+        });
+      }
+    });
+  }
+
+  function checkForumComplete(){
+    if(l3.ownPosted && l3.replied[0] && l3.replied[1]) completeLevel3();
+  }
+
+  function completeLevel3(){
+    fireConfetti();
+    awardXP('l3', 50);
+    mascotText3.innerHTML = "Nice — that's a real discussion, not a drive-by.";
+    setTimeout(function(){
+      screenPlay3.hidden = true;
+      screenComplete3.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map3'), 3);
+    }, 900);
+  }
+
+  function resetLevel3(){
+    l3 = { ownPosted:false, ownComposerOpen:false, ownChipIndex:-1, replied:[false,false], replyText:[null,null], replyOpenIndex:-1, replyChipIndex:-1 };
+    mascotText3.innerHTML = "Jump into this week's discussion: share your own take, then reply to two classmates. Don't just like and run.";
+    renderForum();
+    screenComplete3.hidden = true;
+    screenPlay3.hidden = false;
+  }
+
+  function startLevel3(){
+    screenComplete2.hidden = true;
+    screenPlay3.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 3 · Discussion Forums';
+    resetLevel3();
+  }
+  document.getElementById('btn-next2').addEventListener('click', startLevel3);
+  document.getElementById('btn-replay3').addEventListener('click', function(){
+    resetLevel3();
+    hud.hidden = false;
+    hudSub.textContent = 'Level 3 · Discussion Forums';
+  });
+
+  /* ---------------- LEVEL 4 : Quizzes ---------------- */
+
+  var mascotText4 = document.getElementById('mascot-text4');
+  var screenPlay4 = document.getElementById('screen-play4');
+  var screenComplete4 = document.getElementById('screen-complete4');
+  var quizGateEl = document.getElementById('quiz-gate');
+  var quizBodyEl = document.getElementById('quiz-body');
+  var quizQuestionsEl = document.getElementById('quiz-questions');
+  var quizClock = document.getElementById('quiz-clock');
+  var btnQuizSubmit = document.getElementById('btn-quiz-submit');
+
+  var quizQuestions = [
+    { q:"What does osmosis specifically describe the movement of?", opts:["Any dissolved solute","Water across a membrane","Proteins across a membrane","Gas exchange in the lungs"], correct:1 },
+    { q:"In a hypertonic solution, what happens to an animal cell?", opts:["It swells and may burst","It stays exactly the same","It shrinks as water leaves","It divides faster"], correct:2 },
+    { q:"Which of these did this week's lab actually measure?", opts:["Cell division rate","Change in cell size over time","Protein concentration","pH of the solution"], correct:1 }
+  ];
+  var l4 = { answers:[-1,-1,-1], seconds:60, timer:null, submitted:false, gateState:'initial' };
+
+  var lockdownSequence = ['Launching LockDown Browser…', 'Closing other applications…', 'Confirming secure environment…', 'Ready.'];
+
+  function renderQuizGate(){
+    quizGateEl.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'gate';
+
+    var head = document.createElement('div');
+    head.className = 'lockbig';
+    head.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#fff" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2"/></svg>';
+    wrap.appendChild(head);
+
+    var h4 = document.createElement('h4'); h4.textContent = 'Reading Quiz: Osmosis & Transport';
+    var p = document.createElement('p'); p.textContent = '3 questions · 1 attempt · 60 seconds once started.';
+    wrap.appendChild(h4); wrap.appendChild(p);
+
+    if(l4.gateState === 'initial'){
+      var startBtn = document.createElement('button');
+      startBtn.className = 'btn block';
+      startBtn.style.marginTop = '10px';
+      startBtn.textContent = 'Attempt quiz now';
+      startBtn.addEventListener('click', function(){
+        l4.gateState = 'blocked';
+        mascotText4.innerHTML = "That's the message every student sees once. Read it, then do what it says.";
+        renderQuizGate();
+      });
+      wrap.appendChild(startBtn);
+    } else if(l4.gateState === 'blocked'){
+      var warn = document.createElement('div');
+      warn.className = 'gate-warning';
+      warn.innerHTML = '<span><b>This quiz requires LockDown Browser.</b> Attempts submitted outside LockDown Browser will not be accepted. Install and launch it to begin.</span>';
+      wrap.appendChild(warn);
+      var launchBtn = document.createElement('button');
+      launchBtn.className = 'btn block';
+      launchBtn.textContent = 'Launch LockDown Browser';
+      launchBtn.addEventListener('click', runLockdownSequence);
+      wrap.appendChild(launchBtn);
+    } else if(l4.gateState === 'launching'){
+      var status = document.createElement('div');
+      status.className = 'gate-status';
+      status.id = 'gate-status-lines';
+      wrap.appendChild(status);
+    }
+
+    quizGateEl.appendChild(wrap);
+  }
+
+  function runLockdownSequence(){
+    l4.gateState = 'launching';
+    renderQuizGate();
+    var statusEl = document.getElementById('gate-status-lines');
+    lockdownSequence.forEach(function(line, i){
+      setTimeout(function(){
+        var d = document.createElement('div');
+        d.className = 'line' + (i === lockdownSequence.length - 1 ? ' done' : '');
+        d.textContent = line;
+        if(statusEl) statusEl.appendChild(d);
+        if(i === lockdownSequence.length - 1){
+          setTimeout(beginQuizAttempt, 500);
+        }
+      }, i * 450);
+    });
+  }
+
+  function beginQuizAttempt(){
+    quizGateEl.hidden = true;
+    quizBodyEl.hidden = false;
+    mascotText4.innerHTML = "One attempt, one clock. Answer what you can — an unanswered question just counts as wrong, so don't leave one blank.";
+    renderQuiz(false);
+    quizClock.textContent = fmtClock(l4.seconds);
+    quizClock.classList.remove('urgent');
+    l4.timer = setInterval(function(){
+      l4.seconds -= 1;
+      quizClock.textContent = fmtClock(l4.seconds);
+      quizClock.classList.toggle('urgent', l4.seconds <= 10 && l4.seconds > 0);
+      if(l4.seconds <= 0){ submitQuiz(true); }
+    }, 1000);
+  }
+
+  function renderQuiz(review){
+    quizQuestionsEl.innerHTML = '';
+    quizQuestions.forEach(function(q, qi){
+      var card = document.createElement('div');
+      card.className = 'q-card';
+      var num = document.createElement('div');
+      num.className = 'q-num'; num.textContent = 'QUESTION '+(qi+1)+' OF '+quizQuestions.length;
+      var text = document.createElement('div');
+      text.className = 'q-text'; text.textContent = q.q;
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      q.opts.forEach(function(opt, oi){
+        var b = document.createElement('button');
+        b.className = 'q-opt';
+        b.textContent = opt;
+        if(review){
+          b.disabled = true;
+          if(oi === q.correct) b.classList.add('correct');
+          else if(oi === l4.answers[qi]) b.classList.add('wrong');
+        } else {
+          if(l4.answers[qi] === oi) b.classList.add('selected');
+          b.addEventListener('click', function(){ l4.answers[qi] = oi; renderQuiz(false); });
+        }
+        opts.appendChild(b);
+      });
+      card.appendChild(num); card.appendChild(text); card.appendChild(opts);
+      quizQuestionsEl.appendChild(card);
+    });
+  }
+
+  function fmtClock(s){
+    s = Math.max(0, s);
+    var m = Math.floor(s/60), sec = s%60;
+    return (m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+  }
+
+  function submitQuiz(auto){
+    if(l4.submitted) return;
+    l4.submitted = true;
+    if(l4.timer){ clearInterval(l4.timer); l4.timer = null; }
+    var correctCount = 0;
+    quizQuestions.forEach(function(q, i){ if(l4.answers[i] === q.correct) correctCount++; });
+    renderQuiz(true);
+    btnQuizSubmit.disabled = true;
+    btnQuizSubmit.textContent = 'Submitted';
+    var xp = correctCount === 3 ? 50 : correctCount === 2 ? 40 : correctCount === 1 ? 25 : 10;
+    awardXP('l4', xp);
+    mascotText4.innerHTML = auto
+      ? "Time's up — submitted what you had."
+      : (correctCount === 3 ? "Clean sweep." : "Submitted — check the highlights below.");
+    document.getElementById('xp-gain4').textContent = '+'+xp+' XP — '+correctCount+' of '+quizQuestions.length+' correct' + (auto ? ' (time ran out)' : '');
+    setTimeout(function(){
+      screenPlay4.hidden = true;
+      screenComplete4.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map4'), 4);
+    }, 1600);
+  }
+
+  btnQuizSubmit.addEventListener('click', function(){ submitQuiz(false); });
+
+  function resetLevel4(){
+    if(l4.timer) clearInterval(l4.timer);
+    l4 = { answers:[-1,-1,-1], seconds:60, timer:null, submitted:false, gateState:'initial' };
+    btnQuizSubmit.disabled = false;
+    btnQuizSubmit.textContent = 'Submit quiz';
+    mascotText4.innerHTML = "Open the quiz. It won't just let you start — read what it tells you.";
+    quizGateEl.hidden = false;
+    quizBodyEl.hidden = true;
+    renderQuizGate();
+    screenComplete4.hidden = true;
+    screenPlay4.hidden = false;
+  }
+
+  function startLevel4(){
+    screenComplete3.hidden = true;
+    screenPlay4.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 4 · Quizzes';
+    resetLevel4();
+  }
+  document.getElementById('btn-next3').addEventListener('click', startLevel4);
+  document.getElementById('btn-replay4').addEventListener('click', function(){
+    resetLevel4();
+    hud.hidden = false;
+    hudSub.textContent = 'Level 4 · Quizzes';
+  });
+
+  /* ---------------- LEVEL 5 : Grades ---------------- */
+
+  var mascotText5 = document.getElementById('mascot-text5');
+  var screenPlay5 = document.getElementById('screen-play5');
+  var screenComplete5 = document.getElementById('screen-complete5');
+  var gradeTable = document.getElementById('grade-table');
+
+  var gradeRows = [
+    { name:'Week 1 Worksheet', score:'8 / 10', missing:false },
+    { name:'Week 3 Lab Report', score:'45 / 50', missing:false },
+    { name:'Quiz 1: Cell Basics', score:'9 / 10', missing:false },
+    { name:'Problem Set 4', score:'— / 30', missing:true }
+  ];
+
+  function renderGrades(){
+    gradeTable.innerHTML = '';
+    var thead = document.createElement('thead');
+    thead.innerHTML = '<tr><th>Item</th><th>Score</th></tr>';
+    gradeTable.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    gradeRows.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.className = 'grow';
+      tr.innerHTML = '<td>'+r.name+'</td><td class="gscore '+(r.missing?'missing':'ok')+'">'+r.score+'</td>';
+      tr.addEventListener('click', function(){
+        if(r.missing) completeLevel5();
+        else mascotText5.innerHTML = "That one's fine — look for what's <b>missing</b>, not what's lowest.";
+      });
+      tbody.appendChild(tr);
+    });
+    var total = document.createElement('tr');
+    total.className = 'gtotal';
+    total.innerHTML = '<td>Course total</td><td class="gscore">74%</td>';
+    tbody.appendChild(total);
+    gradeTable.appendChild(tbody);
+  }
+
+  function completeLevel5(){
+    fireConfetti();
+    awardXP('l5', 50);
+    mascotText5.innerHTML = "Found it — <b>Problem Set 4</b> was never submitted. That's what's dragging your total down.";
+    setTimeout(function(){
+      screenPlay5.hidden = true;
+      screenComplete5.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map5'), 5);
+    }, 900);
+  }
+
+  function resetLevel5(){
+    mascotText5.innerHTML = "Your average looks lower than you expected. Open your gradebook and find what's actually going on.";
+    renderGrades();
+    screenComplete5.hidden = true;
+    screenPlay5.hidden = false;
+  }
+
+  function startLevel5(){
+    screenComplete4.hidden = true;
+    screenPlay5.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 5 · Grades';
+    resetLevel5();
+  }
+  document.getElementById('btn-next4').addEventListener('click', startLevel5);
+  document.getElementById('btn-replay5').addEventListener('click', function(){
+    resetLevel5();
+    hud.hidden = false;
+    hudSub.textContent = 'Level 5 · Grades';
+  });
+
+  /* ---------------- LEVEL 6 : Notifications ---------------- */
+
+  var mascotText6 = document.getElementById('mascot-text6');
+  var screenPlay6 = document.getElementById('screen-play6');
+  var screenComplete6 = document.getElementById('screen-complete6');
+  var notifListEl = document.getElementById('notif-list');
+  var viewNotifs = document.getElementById('view-notifs');
+  var viewNotifDetail = document.getElementById('view-notif-detail');
+  var notifDetailTitle = document.getElementById('notif-detail-title');
+  var notifDetailBody = document.getElementById('notif-detail-body');
+  var btnAck6 = document.getElementById('btn-ack6');
+
+  var notifIcons = {
+    forum: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>',
+    grade: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4 10-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    alert: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#fff"/></svg>',
+    clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  };
+
+  var notifData = [
+    { icon:'forum', title:'Jordan replied to your forum post', body:'"Same here — our results lined up too."', read:false, target:false },
+    { icon:'grade', title:'Grade posted: Week 3 Lab Report — 45/50', body:'Your submission has been graded. Feedback is attached in the gradebook.', read:false, target:false },
+    { icon:'alert', title:'IMPORTANT: Final exam moved to Room 214', body:"Room 118 is unavailable for the final. The exam is now in Room 214, same time. Bring a photo ID.", read:false, target:true },
+    { icon:'clock', title:'Reminder: Essay Draft due in 1 day', body:"Don't forget to submit before the deadline.", read:false, target:false }
+  ];
+
+  function renderNotifs(){
+    notifListEl.innerHTML = '';
+    notifData.forEach(function(n, i){
+      var row = document.createElement('button');
+      row.className = 'notif' + (n.read ? ' read' : '');
+      row.innerHTML =
+        '<span class="icon">'+notifIcons[n.icon]+'</span>' +
+        '<span class="body"><span class="t'+(n.read?'':' unread')+'">'+n.title+'</span></span>';
+      row.addEventListener('click', function(){
+        n.read = true;
+        renderNotifs();
+        viewNotifs.hidden = true;
+        viewNotifDetail.hidden = false;
+        notifDetailTitle.textContent = n.title;
+        notifDetailBody.textContent = n.body;
+        btnAck6.textContent = n.target ? 'Acknowledge — I\'ll be there' : 'Back to inbox';
+        btnAck6.onclick = function(){
+          if(n.target){ completeLevel6(); }
+          else {
+            viewNotifDetail.hidden = true;
+            viewNotifs.hidden = false;
+            mascotText6.innerHTML = "Good to know, but that's not the room change. Keep looking.";
+          }
+        };
+      });
+      notifListEl.appendChild(row);
+    });
+  }
+
+  function completeLevel6(){
+    fireConfetti();
+    awardXP('l6', 50);
+    mascotText6.innerHTML = "Room 214 — noted. That's exactly the kind of thing you can't afford to miss.";
+    setTimeout(function(){
+      screenPlay6.hidden = true;
+      screenComplete6.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map6'), 6);
+    }, 900);
+  }
+
+  function resetLevel6(){
+    notifData.forEach(function(n){ n.read = false; });
+    mascotText6.innerHTML = "Your bell has a few unread items. One of them actually changes your plans for tomorrow.";
+    viewNotifDetail.hidden = true;
+    viewNotifs.hidden = false;
+    renderNotifs();
+    screenComplete6.hidden = true;
+    screenPlay6.hidden = false;
+  }
+
+  function startLevel6(){
+    screenComplete5.hidden = true;
+    screenPlay6.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 6 · Notifications';
+    resetLevel6();
+  }
+  document.getElementById('btn-next5').addEventListener('click', startLevel6);
+  document.getElementById('btn-back6').addEventListener('click', function(){
+    viewNotifDetail.hidden = true;
+    viewNotifs.hidden = false;
+  });
+  document.getElementById('btn-replay6').addEventListener('click', function(){
+    resetLevel6();
+    hud.hidden = false;
+    hudSub.textContent = 'Level 6 · Notifications';
+  });
+
+  /* ---------------- LEVEL 7 : Group Work ---------------- */
+
+  var mascotText7 = document.getElementById('mascot-text7');
+  var screenPlay7 = document.getElementById('screen-play7');
+  var screenComplete7 = document.getElementById('screen-complete7');
+  var groupGrid = document.getElementById('group-grid');
+  var viewGroups = document.getElementById('view-groups');
+  var viewGroupSpace = document.getElementById('view-group-space');
+  var teamRow = document.getElementById('team-row');
+  var groupItems = document.getElementById('group-items');
+
+  var groupList = [
+    { name:'Group A', members:4 }, { name:'Group B', members:3 }, { name:'Group C', members:4, mine:true },
+    { name:'Group D', members:3 }, { name:'Group E', members:4 }
+  ];
+  var teammates = ['You','Priya','Sam','Devon'];
+
+  function renderGroups(){
+    groupGrid.innerHTML = '';
+    groupList.forEach(function(g){
+      var card = document.createElement('div');
+      card.className = 'group-card';
+      card.innerHTML = '<div class="gt">'+g.name+'</div><div class="gm">'+g.members+' members</div>';
+      card.addEventListener('click', function(){
+        if(g.mine){
+          viewGroups.hidden = true;
+          viewGroupSpace.hidden = false;
+          renderGroupSpace();
+        } else {
+          mascotText7.innerHTML = "Check the roster — you're not on this team.";
+        }
+      });
+      groupGrid.appendChild(card);
+    });
+  }
+
+  function renderGroupSpace(){
+    teamRow.innerHTML = '';
+    teammates.forEach(function(name){
+      var chip = document.createElement('div');
+      chip.className = 'team-chip';
+      chip.innerHTML = '<span class="av">'+initials(name)+'</span>'+name;
+      teamRow.appendChild(chip);
+    });
+    groupItems.innerHTML = '';
+    var folder = document.createElement('button');
+    folder.className = 'item';
+    folder.innerHTML = '<span class="icon resource">'+
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="#fff" stroke-width="2"/></svg>'+
+      '</span><span>Shared folder</span>';
+    folder.addEventListener('click', completeLevel7);
+    var chat = document.createElement('button');
+    chat.className = 'item';
+    chat.innerHTML = '<span class="icon forum">'+
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H8l-4 4V5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'+
+      '</span><span>Group chat</span>';
+    chat.addEventListener('click', function(){
+      mascotText7.innerHTML = "That's for messaging your team — the <b>shared folder</b> is what you need right now.";
+    });
+    groupItems.appendChild(folder);
+    groupItems.appendChild(chat);
+  }
+
+  function completeLevel7(){
+    fireConfetti();
+    awardXP('l7', 50);
+    mascotText7.innerHTML = "Found it — that's where your team's files live.";
+    setTimeout(function(){
+      screenPlay7.hidden = true;
+      screenComplete7.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map7'), 7);
+    }, 900);
+  }
+
+  function resetLevel7(){
+    mascotText7.innerHTML = "Your instructor split the class into project groups. You're in <b>Group C</b> — go find your team's space.";
+    viewGroupSpace.hidden = true;
+    viewGroups.hidden = false;
+    renderGroups();
+    screenComplete7.hidden = true;
+    screenPlay7.hidden = false;
+  }
+
+  function startLevel7(){
+    screenComplete6.hidden = true;
+    screenPlay7.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 7 · Group Work';
+    resetLevel7();
+  }
+  document.getElementById('btn-next6').addEventListener('click', startLevel7);
+  document.getElementById('btn-back7').addEventListener('click', function(){
+    viewGroupSpace.hidden = true;
+    viewGroups.hidden = false;
+  });
+  document.getElementById('btn-replay7').addEventListener('click', function(){
+    resetLevel7();
+    hud.hidden = false;
+    hudSub.textContent = 'Level 7 · Group Work';
+  });
+
+  /* ---------------- LEVEL 8 : Final Exam ---------------- */
+
+  var mascotText8 = document.getElementById('mascot-text8');
+  var screenPlay8 = document.getElementById('screen-play8');
+  var screenVictory = document.getElementById('screen-victory');
+  var examDots = document.getElementById('exam-dots');
+  var examClock = document.getElementById('exam-clock');
+  var examContent = document.getElementById('exam-content');
+
+  var examStepMeta = ['Find it', 'Beat the clock', 'Reply', 'Answer'];
+  var ex = { step:0, seconds:75, timer:null, quizGatePassed:false };
+
+  function renderExamDots(){
+    examDots.innerHTML = '';
+    examStepMeta.forEach(function(_, i){
+      var d = document.createElement('div');
+      d.className = 'exam-dot' + (i < ex.step ? ' done' : (i === ex.step ? ' active' : ''));
+      examDots.appendChild(d);
+    });
+  }
+
+  function advanceExam(){
+    ex.step += 1;
+    renderExamStep();
+  }
+
+  function renderExamStep(){
+    renderExamDots();
+    examContent.innerHTML = '';
+    if(ex.step === 0){
+      mascotText8.innerHTML = "Step 1 of 4 — find the <b>Review Worksheet</b>.";
+      var items = [
+        { label:'Week 2 reading (PDF)', icon:'resource', target:false },
+        { label:'Discussion: cell transport', icon:'forum', target:false },
+        { label:'Review Worksheet', icon:'assign', target:true },
+        { label:'Week 5 announcement', icon:'forum', target:false }
+      ];
+      items.forEach(function(it){
+        var b = document.createElement('button');
+        b.className = 'item';
+        b.innerHTML = '<span class="icon '+it.icon+'">'+iconSvg[it.icon]+'</span><span>'+it.label+'</span>';
+        b.addEventListener('click', function(){
+          if(it.target) advanceExam();
+          else mascotText8.innerHTML = "Not that one — keep scanning for the worksheet.";
+        });
+        examContent.appendChild(b);
+      });
+    } else if(ex.step === 1){
+      mascotText8.innerHTML = "Step 2 of 4 — attach and submit the <b>Final Reflection</b> before the clock beats you.";
+      var upload = document.createElement('div');
+      upload.className = 'upload';
+      upload.innerHTML =
+        '<div class="hint" id="exam-upload-hint">No file attached yet</div>' +
+        '<button class="btn ghost" id="exam-attach">Attach file</button>';
+      var submitBtn = document.createElement('button');
+      submitBtn.className = 'btn block';
+      submitBtn.style.marginTop = '12px';
+      submitBtn.textContent = 'Submit assignment';
+      submitBtn.disabled = true;
+      examContent.appendChild(upload);
+      examContent.appendChild(submitBtn);
+      upload.querySelector('#exam-attach').addEventListener('click', function(){
+        upload.classList.add('attached');
+        upload.querySelector('#exam-upload-hint').innerHTML = '<span class="filename">final_reflection.pdf</span>';
+        submitBtn.disabled = false;
+      });
+      submitBtn.addEventListener('click', advanceExam);
+    } else if(ex.step === 2){
+      mascotText8.innerHTML = "Step 3 of 4 — reply to Casey's post.";
+      var post = document.createElement('div');
+      post.className = 'post';
+      post.style.border = '1px solid var(--mist-line)';
+      post.style.borderRadius = '12px';
+      post.innerHTML =
+        '<div class="avatar">CB</div><div class="body"><span class="who">Casey B.</span><span class="when">now</span>' +
+        '<div class="msg">Recapping the whole unit for review — anyone else think transport proteins are the trickiest part?</div>' +
+        '<div class="chip-row" id="exam-reply-chips"></div></div>';
+      examContent.appendChild(post);
+      var chipRow = post.querySelector('#exam-reply-chips');
+      ['Yeah, active vs passive transport still trips me up.', "I've got that one down, membranes were harder for me."].forEach(function(txt){
+        var c = document.createElement('button');
+        c.className = 'chip';
+        c.textContent = txt;
+        c.addEventListener('click', function(){ advanceExam(); });
+        chipRow.appendChild(c);
+      });
+    } else if(ex.step === 3 && !ex.quizGatePassed){
+      mascotText8.innerHTML = "Step 4 of 4 — locked behind LockDown Browser again. You know the drill.";
+      var gate = document.createElement('div');
+      gate.className = 'gate';
+      gate.innerHTML = '<p style="margin-bottom:12px;">This question is a real quiz item — it requires LockDown Browser too.</p>';
+      var launchBtn = document.createElement('button');
+      launchBtn.className = 'btn block';
+      launchBtn.textContent = 'Launch LockDown Browser';
+      launchBtn.addEventListener('click', function(){
+        launchBtn.disabled = true;
+        launchBtn.textContent = 'Launching…';
+        setTimeout(function(){ ex.quizGatePassed = true; renderExamStep(); }, 550);
+      });
+      gate.appendChild(launchBtn);
+      examContent.appendChild(gate);
+    } else if(ex.step === 3){
+      mascotText8.innerHTML = "Step 4 of 4 — last question.";
+      var q = { q:"What's the difference between passive and active transport?", opts:["There is no difference","Active transport requires energy, passive doesn't","Passive transport only moves proteins","Active transport only happens in plants"], correct:1 };
+      var card = document.createElement('div');
+      card.className = 'q-card';
+      card.innerHTML = '<div class="q-text">'+q.q+'</div>';
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      q.opts.forEach(function(opt, oi){
+        var b = document.createElement('button');
+        b.className = 'q-opt';
+        b.textContent = opt;
+        b.addEventListener('click', function(){ finishExam(oi === q.correct); });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      examContent.appendChild(card);
+    }
+  }
+
+  function finishExam(bonusCorrect){
+    if(ex.timer){ clearInterval(ex.timer); ex.timer = null; }
+    ex.step = 4;
+    renderExamDots();
+    fireConfetti();
+    var xp = 100 + (bonusCorrect ? 20 : 0);
+    awardXP('l8', xp);
+    document.getElementById('xp-gain-victory').textContent = 'All 8 levels cleared — ' + xp + ' XP from the final exam';
+    setTimeout(function(){
+      screenPlay8.hidden = true;
+      screenVictory.hidden = false;
+      hud.hidden = true;
+      buildLevelMap(document.getElementById('level-map8'), 8);
+    }, 900);
+  }
+
+  function examFail(){
+    if(ex.timer){ clearInterval(ex.timer); ex.timer = null; }
+    mascotText8.innerHTML = "Time ran out — happens to everyone once. Try again?";
+    examContent.innerHTML =
+      '<div class="exam-fail"><div class="sad">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="10" r="1.3" fill="#fff"/><circle cx="15" cy="10" r="1.3" fill="#fff"/><path d="M8 16c1.2-1.3 6.8-1.3 8 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</div><h3 style="font-size:16px;">Time\'s up</h3>' +
+      '<div style="font-size:12.5px;color:var(--ink-soft);margin:6px 0 16px;">You reached step '+(ex.step+1)+' of 4. A rushed attempt beats none — but let\'s go again.</div>' +
+      '<button class="btn" id="exam-retry">Retry Final Exam</button></div>';
+    document.getElementById('exam-retry').addEventListener('click', resetLevel8);
+  }
+
+  function resetLevel8(){
+    if(ex.timer) clearInterval(ex.timer);
+    ex = { step:0, seconds:75, timer:null, quizGatePassed:false };
+    mascotText8.innerHTML = "This is it — the Moodle Gauntlet. Four tasks, one clock. Go.";
+    examClock.textContent = fmtClock(ex.seconds);
+    examClock.classList.remove('urgent');
+    renderExamStep();
+    ex.timer = setInterval(function(){
+      ex.seconds -= 1;
+      examClock.textContent = fmtClock(ex.seconds);
+      examClock.classList.toggle('urgent', ex.seconds <= 15 && ex.seconds > 0);
+      if(ex.seconds <= 0){ examClock.textContent = '00:00'; examFail(); }
+    }, 1000);
+    screenVictory.hidden = true;
+    screenPlay8.hidden = false;
+  }
+
+  function startLevel8(){
+    screenComplete7.hidden = true;
+    screenPlay8.hidden = false;
+    hud.hidden = false;
+    hudSub.textContent = 'Level 8 · Final Exam';
+    resetLevel8();
+  }
+  document.getElementById('btn-next7').addEventListener('click', startLevel8);
+
+  /* ---------------- FULL GAME RESET ---------------- */
+
+  document.getElementById('btn-play-again').addEventListener('click', function(){
+    resetLevel1();
+    resetLevel3();
+    resetLevel4();
+    resetLevel5();
+    resetLevel6();
+    resetLevel7();
+    if(l2.timer) clearInterval(l2.timer);
+    if(l4.timer) clearInterval(l4.timer);
+    if(ex.timer) clearInterval(ex.timer);
+    levelXP = {};
+    setXP(0);
+    [screenPlay, screenComplete, screenPlay2, screenComplete2, screenPlay3, screenComplete3,
+     screenPlay4, screenComplete4, screenPlay5, screenComplete5, screenPlay6, screenComplete6,
+     screenPlay7, screenComplete7, screenPlay8, screenVictory].forEach(function(s){ if(s) s.hidden = true; });
+    screenTitle.hidden = false;
+    hud.hidden = true;
+  });
+
+  function fireConfetti(){
+    var layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+    var colors = ['var(--coral)','var(--gold)','var(--sage)','#6B7FD7'];
+    for(var i=0;i<28;i++){
+      var c = document.createElement('div');
+      c.className = 'confetto';
+      var size = 6 + Math.random()*5;
+      c.style.width = size+'px';
+      c.style.height = (size*0.6)+'px';
+      c.style.left = (Math.random()*100)+'%';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (1.1 + Math.random()*0.8)+'s';
+      c.style.animationDelay = (Math.random()*0.25)+'s';
+      layer.appendChild(c);
+    }
+    setTimeout(function(){ layer.remove(); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
