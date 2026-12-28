@@ -1,0 +1,23 @@
+/* The portfolio's header and palette for the standalone apps. Mirrors styles.css. */
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --pf-bg: #0a0a0a; --pf-surface: #121212; --pf-soft: #1d1d1d; --pf-ink: #d6d2c7; --pf-heading: #f1ede2;
+  --pf-muted: #a5a29a; --pf-line: #2b2b2b; --pf-accent: #c9a45c; --pf-accent-ink: #000000;
+  --pf-serif: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --pf-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] {
+  --pf-bg: #f7f3ea; --pf-surface: #fcfaf5; --pf-soft: #efe9da; --pf-ink: #1b2432; --pf-heading: #0f1b2d;
+  --pf-muted: #5a6372; --pf-line: #ddd5c3; --pf-accent: #7b5a22; --pf-accent-ink: #ffffff;
+}
+.pf-site { border-bottom: 1px solid var(--pf-line); background: var(--pf-bg); font: 14px/1.5 var(--pf-sans); }
+.pf-site div { max-width: 1152px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.pf-site .pf-brand { font: 600 20px var(--pf-serif); color: var(--pf-heading); text-decoration: none; }
+.pf-site .pf-brand span { color: var(--pf-accent); }
+.pf-site nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.pf-site nav a { color: var(--pf-muted); text-decoration: none; }
+.pf-site nav a:hover { color: var(--pf-heading); }
+.pf-site button, .pf-site nav a.pf-cv { font: 500 14px var(--pf-sans); color: var(--pf-heading); background: none; border: 1px solid var(--pf-line); border-radius: 0; padding: 5px 12px; cursor: pointer; }
+.pf-site nav a.pf-cv { border-color: var(--pf-heading); }
+@media print { .pf-site { display: none; } }

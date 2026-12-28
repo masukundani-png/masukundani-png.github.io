@@ -16,18 +16,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/app-shell.css">
+    <script src="../assets/app-shell.js" data-toggle="none"></script>
     <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('cardguard-theme');
-          document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
+      // The app reads its own key at start-up, so hand it the portfolio's choice.
+      try { localStorage.setItem('cardguard-theme', document.documentElement.getAttribute('data-theme')); } catch (e) {}
     </script>
     <script type="module" crossorigin src="/cardguard-ledger/assets/index-DphG1XnC.js"></script>
     <link rel="stylesheet" crossorigin href="/cardguard-ledger/assets/index-j8dUgkvQ.css">
+    <link rel="stylesheet" href="portfolio.css">
   </head>
   <body class="antialiased">
     <div id="root"></div>

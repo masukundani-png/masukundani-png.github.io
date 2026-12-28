@@ -17,23 +17,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app-shell.css">
+<script src="../assets/app-shell.js" data-toggle="none"></script>
 <style>
 /* Layout idea: two columns. Inputs on the left like a worksheet, statements on the right on ruled ledger paper. */
 :root{
-  --bg:#f3f5f7; --panel:#ffffff; --ink:#111b2e; --muted:#5b6679; --line:#dde2ea; --rule:#e9edf3;
-  --accent:#27478f; --accent-ink:#ffffff; --accent-soft:#e6ecf8;
-  --good:#17784a; --good-soft:#e3f4eb; --bad:#b42318; --bad-soft:#fbe9e7; --warn:#8a5a00; --warn-soft:#fdf1d9;
-  --font:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:light;
+  --bg:var(--pf-bg); --panel:var(--pf-surface); --ink:var(--pf-ink); --muted:var(--pf-muted); --line:var(--pf-line); --rule:var(--pf-line);
+  --accent:var(--pf-accent); --accent-ink:var(--pf-accent-ink); --accent-soft:var(--pf-soft);
+  --good:#52c58a; --good-soft:#143124; --bad:#ff8a7d; --bad-soft:#3a1c19; --warn:#f0c15a; --warn-soft:#38300f;
+  --font:var(--pf-sans); --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e131b; --panel:#161d29; --ink:#e7ecf4; --muted:#93a0b5; --line:#2a3445; --rule:#222b39;
-  --accent:#8fb0ff; --accent-ink:#0c1530; --accent-soft:#1d2a47;
-  --good:#52c58a; --good-soft:#143124; --bad:#ff8a7d; --bad-soft:#3a1c19; --warn:#f0c15a; --warn-soft:#38300f; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0e131b; --panel:#161d29; --ink:#e7ecf4; --muted:#93a0b5; --line:#2a3445; --rule:#222b39;
-  --accent:#8fb0ff; --accent-ink:#0c1530; --accent-soft:#1d2a47;
-  --good:#52c58a; --good-soft:#143124; --bad:#ff8a7d; --bad-soft:#3a1c19; --warn:#f0c15a; --warn-soft:#38300f; color-scheme:dark;}
+:root[data-theme="light"]{
+  --good:#17784a; --good-soft:#e3f4eb; --bad:#b42318; --bad-soft:#fbe9e7; --warn:#8a5a00; --warn-soft:#fdf1d9; color-scheme:light;}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -221,6 +217,20 @@ body:has(#kme-gate.on){overflow:hidden}
 #kme-gate aside .f{border-top:1px solid #1e293b;padding-top:16px;font:11px "JetBrains Mono",ui-monospace,monospace;color:#38bdf8}
 /* running text is justified */
 p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+/* portfolio styling over the app and its sign-in screen */
+.brand,.sheet h3{font-family:var(--pf-serif);font-weight:500}
+.top{position:static}
+#kme-gate{background:var(--pf-bg);color:var(--pf-ink);font-family:var(--pf-sans)}
+#kme-gate .gh{background:var(--pf-bg);border-color:var(--pf-line)}
+#kme-gate h2,#kme-gate .gh b{font-family:var(--pf-serif);font-weight:500;color:var(--pf-heading)}
+#kme-gate .gh a,#kme-gate .go,#kme-gate .go:hover{background:var(--pf-accent);color:var(--pf-accent-ink);border-radius:2px}
+#kme-gate .eye,#kme-gate .demo,#kme-gate aside .f,#kme-gate .accts button{color:var(--pf-accent)}
+#kme-gate .lead,#kme-gate label,#kme-gate .accts,#kme-gate aside .t{color:var(--pf-muted)}
+#kme-gate aside,#kme-gate input{background:var(--pf-surface);border-color:var(--pf-line);color:var(--pf-ink);border-radius:2px}
+#kme-gate aside .u,#kme-gate aside a.r{color:var(--pf-heading);border-color:var(--pf-line)}
+#kme-gate aside i{border-color:var(--pf-accent)}
+#kme-gate aside .f{border-color:var(--pf-line)}
+#kme-gate :focus-visible{outline-color:var(--pf-accent)}
 </style>
 </head>
 <body>
@@ -1275,7 +1285,7 @@ function renderOut(){
   $('#out').innerHTML=h;
   if(tab==='inv')invRefresh();
 }
-const root=document.documentElement,TK='salary-expense-calc-theme',mq=window.matchMedia('(prefers-color-scheme: dark)');
+const root=document.documentElement,TK='theme',mq=window.matchMedia('(prefers-color-scheme: dark)');
 try{const s=localStorage.getItem(TK);if(s==='dark'||s==='light')root.setAttribute('data-theme',s);}catch(e){}
 const eff=()=>root.getAttribute('data-theme')||(mq.matches?'dark':'light');
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
